@@ -2586,7 +2586,7 @@ function notifs(){const st=ST(),y=YEAR(),d=new Date(),out=[];
 /* ---------- Lumi parle (l'IA joue Lumi) ---------- */
 const lchKey=(t)=>'lc-'+(t||TODAY()).slice(0,7);
 function lchMsgs(){const ks=Object.keys(D).filter(k=>/^lc-\d{4}-\d\d$/.test(k)&&D[k]).sort().slice(-2);return ks.flatMap(k=>(D[k].m||[]).map((m,i)=>Object.assign({k,i},m))).sort((a,b)=>a.at-b.at).slice(-80)}
-function lchPush(m){const k=lchKey();D[k]=D[k]||{m:[]};D[k].m=(D[k].m||[]).concat(Object.assign({at:Date.now()},m)).slice(-200);save(k);return k}
+function lchPush(m){const k=lchKey();D[k]=D[k]||{m:[]};{const L=(D[k].m||[]);const p=L[L.length-1]||L[L.length-2];const dup=L.slice(-3).find(x=>x.r===m.r&&x.t===m.t&&Date.now()-x.at<3000);if(dup)return k}D[k].m=(D[k].m||[]).concat(Object.assign({at:Date.now()},m)).slice(-200);save(k);return k}
 function lchSeen(){const lm=lchMsgs().filter(m=>m.r==='l');const last=lm[lm.length-1];if(last&&last.at>(ST().lchRead||0))setS(x=>{x.lchRead=last.at});const l=$('#lchList');if(l)l.scrollTop=l.scrollHeight}
 function lchCtx(){const st=ST(),t=TODAY(),j=D['j-'+t]||{};const nxt=[];for(let i=0;i<7;i++){const x=addDays(t,i);events(x.slice(0,7)).filter(e=>e.d===x).sort((a,b)=>a.t.localeCompare(b.t)).forEach(e=>nxt.push(`${JOURS[pd(x).getDay()]} ${x} ${e.t} ${e.title}${e.done?' (fait)':''}`))}
  const gs=goals().map(g=>`${g.t} (${Math.round(prog(g)*100)} %${target(g)?', épargne '+saved(g)+'/'+target(g)+' €':''})`);const ws=wishes().map(w=>`${w.t}${w.prix?' '+w.prix+' €':''}`).filter(Boolean);
@@ -3049,7 +3049,9 @@ function localPlan(d,low,ev){const busy=ev.map(e=>e.t);const slots=low?['10:30',
  return items}
 function txt(el,s){if(el)el.textContent=s}
 
+let lastAct={a:'',t:0,el:null};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;const st=ST();
+ {const now=Date.now();if(/^(lch|bdg(ask|do)|askplan|suggest|boredai)/.test(a)&&lastAct.a===a&&lastAct.i===b.dataset.i&&now-lastAct.t<1200){e.preventDefault();return}lastAct={a,i:b.dataset.i,t:now}}
  if(a!=='open'&&b.tagName==='A')return;
  switch(a){
  case'open':e.preventDefault();openGoal(id);break;
