@@ -917,7 +917,7 @@ body[data-hd=libre] nav.main,body[data-hd=libre] .modes{background:color-mix(in 
 .wbody{padding:10px 12px 12px}@media(max-width:520px){.wgrid,.potgrid{grid-template-columns:1fr 1fr;gap:10px}.wbody{padding:8px}.wimg{padding:8px}.potjar{width:96px;height:114px}.potic{width:52px;height:52px}.monsum{grid-template-columns:1fr!important}.monsum .cash img{height:80px!important}}.wt{display:block;line-height:1.25}.wt a{color:inherit;text-decoration:none}
 .etscene{position:relative;width:100%;aspect-ratio:4/3;max-height:62vh;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--pink) 25%,transparent),transparent 70%);background-size:cover;background-position:center;touch-action:none}
 @media(max-width:760px){.etscene{aspect-ratio:3/4}}
-.etside{min-width:0}.ettabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--a2) 16%,var(--card));margin-bottom:12px;position:sticky;top:6px;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.etside{min-width:0}.ettabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--a2) 16%,var(--card));margin-bottom:12px;position:sticky;top:6px;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .ettab{border:0;background:transparent;border-radius:14px;padding:6px 2px;font:700 12px var(--body);color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:48px}.ettab span{font-size:19px}.ettab.on{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.1);color:var(--a1)}
 .etstage{position:relative}.etlvb{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(6px);border-radius:14px;padding:6px 10px;font-size:12.5px;color:var(--ink,inherit)}.etlvb .pxp{margin-top:3px}.etlvt{margin:0;text-align:center}
 .etgrid{align-items:start}.etgrid>.etstage{position:sticky;top:8px}
@@ -1113,7 +1113,7 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 .lspk{position:absolute;color:#f3c64f;font-style:normal;text-shadow:0 0 8px #fff6;pointer-events:none;animation:lspk 2.6s ease-in-out infinite;z-index:2}
 .lspk.s1{top:-2px;right:42%;font-size:24px}.lspk.s2{bottom:6px;left:20px;font-size:20px;animation-delay:.8s}.lspk.s3{top:44%;right:6px;font-size:16px;animation-delay:1.4s}.lspk.s4{bottom:10px;right:38%;font-size:14px;animation-delay:.4s;color:#f39ac0}
 @keyframes lspk{50%{transform:scale(.6) rotate(20deg);opacity:.5}}
-.lchwin{--wt1:#6f86e6;--wt2:#b7c4fb;--wbg:#f6eefc;--wln:#9aa9ee;--her:#e3ecff;--herl:#7f95e8;--herT:#3d55b8;--me:#ffe1ee;--mel:#ee8db5;--meT:#d0447f;position:relative;z-index:1;display:flex;flex-direction:column;height:calc(100dvh - 270px);min-height:440px;background:var(--wbg);border:3px solid var(--wln);border-radius:14px;box-shadow:4px 4px 0 color-mix(in srgb,var(--wln) 55%,transparent),0 18px 40px -20px #3b2a6b;overflow:hidden;color:#3a3150}
+.lchwin{--wt1:#6f86e6;--wt2:#b7c4fb;--wbg:#f6eefc;--wln:#9aa9ee;--her:#e3ecff;--herl:#7f95e8;--herT:#3d55b8;--me:#ffe1ee;--mel:#ee8db5;--meT:#d0447f;--lw:#fff;--lt:#3a3150;position:relative;z-index:1;display:flex;flex-direction:column;height:calc(100dvh - 270px);min-height:440px;background:var(--wbg);border:3px solid var(--wln);border-radius:14px;box-shadow:4px 4px 0 color-mix(in srgb,var(--wln) 55%,transparent),0 18px 40px -20px #3b2a6b;overflow:hidden;color:var(--lt)}
 .lchstage.max .lchwin{height:100%;min-height:0}
 @media(min-width:861px){.lchwin{height:calc(100dvh - 240px)}}
 .lchwin.w-rose{--wt1:#ec7fae;--wt2:#ffc1da;--wln:#eaa0c3;--wbg:#fff2f7;--her:#ffe6f0;--herl:#ee9cc0;--herT:#c2427a;--me:#e8e6ff;--mel:#a59bea;--meT:#5c4fc0}
@@ -1124,22 +1124,22 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 .lchtitle{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;background:linear-gradient(90deg,var(--wt1),var(--wt2));color:#fff;font-size:17px;text-shadow:1px 1px 0 color-mix(in srgb,var(--wt1) 70%,#000)}
 .lchtitle>img{width:24px;height:24px;object-fit:contain;animation:lchFloat 3s ease-in-out infinite}
 .lchtitle b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lchwb{display:flex;gap:4px}.lchwb button{width:26px;height:24px;border:2px solid #fff;background:color-mix(in srgb,#fff 25%,var(--wt2));color:#3a3150;font:700 14px/1 'Pixelify Sans',monospace;border-radius:4px;box-shadow:inset -2px -2px 0 #0002;cursor:pointer;display:grid;place-items:center;padding:0}
+.lchwb{display:flex;gap:4px}.lchwb button{width:26px;height:24px;border:2px solid #fff;background:color-mix(in srgb,#fff 25%,var(--wt2));color:var(--lt);font:700 14px/1 'Pixelify Sans',monospace;border-radius:4px;box-shadow:inset -2px -2px 0 #0002;cursor:pointer;display:grid;place-items:center;padding:0}
 .lchwb button:active{box-shadow:inset 2px 2px 0 #0002}
 @keyframes lchFloat{50%{transform:translateY(-3px) rotate(-4deg)}}
-.lchtool{display:flex;gap:4px;padding:6px 8px;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--wt2) 30%,#fff));border-bottom:2px solid var(--wln);overflow-x:auto;scrollbar-width:none}
-.lchtool button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:4px 6px;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;color:#3a3150}
-.lchtool button:hover,.lchtool button.on{border-color:var(--wln);background:#fff}
+.lchtool{display:flex;gap:4px;padding:6px 8px;background:linear-gradient(180deg,var(--lw),color-mix(in srgb,var(--wt2) 30%,#fff));border-bottom:2px solid var(--wln);overflow-x:auto;scrollbar-width:none}
+.lchtool button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:4px 6px;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;color:var(--lt)}
+.lchtool button:hover,.lchtool button.on{border-color:var(--wln);background:var(--lw)}
 .lchtool button:active img{transform:scale(.85)}
 .lchtool img{width:30px;height:30px;object-fit:contain;transition:transform .15s}.lchtool span{font-size:13px}
 .lchwin.mini .lchtool,.lchwin.mini .lchchips{display:none}
-.lchbgp{padding:10px;border-bottom:2px solid var(--wln);background:#fff;display:grid;gap:8px;max-height:46%;overflow-y:auto}
+.lchbgp{padding:10px;border-bottom:2px solid var(--wln);background:var(--lw);display:grid;gap:8px;max-height:46%;overflow-y:auto}
 .lchbgp .lsw{display:flex;gap:6px;flex-wrap:wrap}
 .lchbgp .lsw button{width:46px;height:46px;border-radius:10px;border:2px solid var(--wln);cursor:pointer;background-size:cover;background-position:center;padding:0}
 .lchbgp .lsw button.on{outline:3px solid var(--wt1);outline-offset:2px}
-.lchbgp .lsw .wc{width:auto;height:auto;padding:5px 10px;font:600 13px 'Pixelify Sans',var(--body);color:#3a3150;background:var(--her)}
+.lchbgp .lsw .wc{width:auto;height:auto;padding:5px 10px;font:600 13px 'Pixelify Sans',var(--body);color:var(--lt);background:var(--her)}
 .lchbgp b{font:600 14px 'Pixelify Sans',var(--body);color:var(--herT)}
-.lchlist{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;background:#fff;margin:6px 6px 0;border:2px solid var(--wln);border-radius:6px;scrollbar-color:var(--wln) var(--her)}
+.lchlist{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;background:var(--lw);margin:6px 6px 0;border:2px solid var(--wln);border-radius:6px;scrollbar-color:var(--wln) var(--her)}
 .lchday{align-self:center;font-size:12px;color:var(--herT);background:var(--her);padding:2px 12px;border-radius:99px;border:2px solid var(--herl)}
 .lchb{display:flex;gap:8px;align-items:flex-start;max-width:96%;animation:lchIn .35s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes lchIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
@@ -1148,31 +1148,40 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 .lchb.me .lchav{border-color:var(--mel);background:var(--me);box-shadow:2px 2px 0 color-mix(in srgb,var(--mel) 40%,transparent)}
 .lchm{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .lchwho{font-size:14px;color:var(--herT);font-weight:600;margin:0 0 3px 2px}.lchb.me .lchwho{color:var(--meT)}
-.lchbb{padding:8px 14px;border-radius:16px;background:var(--her);border:2px solid var(--herl);font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;color:#2f2a45;max-width:100%}
+.lchbb{padding:8px 14px;border-radius:16px;background:var(--her);border:2px solid var(--herl);font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;color:var(--lt);max-width:100%}
 .lchb.me .lchbb{background:var(--me);border-color:var(--mel)}
 .lchb.err .lchbb{opacity:.75;font-style:italic}
 .lchtime{display:flex;gap:8px;font-size:11px;opacity:.65;margin:3px 0 0 4px}.lchcp{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
-.lchev{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff;border:2px dashed var(--herl);display:grid;gap:6px;white-space:normal}.lchok{color:var(--herT);font-weight:800}
+.lchev{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--lw);border:2px dashed var(--herl);display:grid;gap:6px;white-space:normal}.lchok{color:var(--herT);font-weight:800}
 .lchmsg p{margin:0;font-style:italic}
 .lchdots{display:flex;gap:5px;padding:12px 16px}.lchdots i{width:8px;height:8px;border-radius:2px;background:var(--herT);opacity:.4;animation:lchDot 1s infinite}.lchdots i:nth-child(2){animation-delay:.15s}.lchdots i:nth-child(3){animation-delay:.3s}
 @keyframes lchDot{50%{opacity:1;transform:translateY(-4px)}}
 .lchchips{display:flex;gap:6px;overflow-x:auto;padding:8px 8px 0;scrollbar-width:none}.lchchips::-webkit-scrollbar{display:none}
-.lchchips .chip{flex:0 0 auto;border-radius:8px;border:2px solid var(--wln);background:#fff;color:#3a3150;font-family:'Pixelify Sans',var(--body);font-size:14px}
+.lchchips .chip{flex:0 0 auto;border-radius:8px;border:2px solid var(--wln);background:var(--lw);color:var(--lt);font-family:'Pixelify Sans',var(--body);font-size:14px}
 .lchnokey{margin:6px 10px 0;color:var(--meT);font-weight:700}
 .lchimg{display:flex;gap:8px;align-items:center;margin:8px 8px 0;padding:6px;border-radius:10px;background:var(--me);border:2px solid var(--mel)}.lchimg img{width:54px;height:54px;object-fit:cover;border-radius:6px}
 .lchin{display:flex;gap:6px;align-items:stretch;padding:8px 6px 6px}
-.lchbox{flex:1;display:flex;background:#fff;border:2px solid var(--wln);border-radius:6px;box-shadow:inset 2px 2px 0 #0001}
-.lchbox textarea{flex:1;min-height:58px;max-height:140px;resize:none;border:0;background:none;border-radius:6px;padding:9px 12px;line-height:1.35;color:#2f2a45;box-shadow:none}
+.lchbox{flex:1;display:flex;background:var(--lw);border:2px solid var(--wln);border-radius:6px;box-shadow:inset 2px 2px 0 #0001}
+.lchbox textarea{flex:1;min-height:58px;max-height:140px;resize:none;border:0;background:none;border-radius:6px;padding:9px 12px;line-height:1.35;color:var(--lt);box-shadow:none}
 .lchbox textarea:focus{outline:none}
 .lchbtns{display:flex;flex-direction:column;gap:5px;width:96px}
-.lchsend{flex:1;border:2px solid var(--wln);border-radius:6px;background:linear-gradient(180deg,#fff,var(--wt2));color:#2f2a45;font-size:16px;font-weight:600;cursor:pointer;box-shadow:inset -2px -2px 0 #0001;min-height:36px}
+.lchsend{flex:1;border:2px solid var(--wln);border-radius:6px;background:linear-gradient(180deg,var(--lw),var(--wt2));color:var(--lt);font-size:16px;font-weight:600;cursor:pointer;box-shadow:inset -2px -2px 0 #0001;min-height:36px}
 .lchsend:active{transform:translateY(1px)}
-.lchsm{display:flex;gap:5px}.lchsm button{flex:1;height:34px;border:2px solid var(--wln);border-radius:6px;background:#fff;cursor:pointer;padding:2px}.lchsm img{width:100%;height:100%;object-fit:contain}
+.lchsm{display:flex;gap:5px}.lchsm button{flex:1;height:34px;border:2px solid var(--wln);border-radius:6px;background:var(--lw);cursor:pointer;padding:2px}.lchsm img{width:100%;height:100%;object-fit:contain}
 .lchstatus{padding:4px 12px 6px;font-size:13px;color:#6b6290;border-top:2px solid color-mix(in srgb,var(--wln) 50%,transparent);background:color-mix(in srgb,var(--wt2) 18%,#fff);display:flex;justify-content:space-between}
 .lchstatus i{font-style:normal;color:var(--herT)}
 @media(max-width:600px){.lchstage{padding:10px 6px 16px;border-radius:20px}.lchtool{padding:3px 4px}.lchtool button{min-width:50px;padding:2px;gap:0}.lchtool img{width:24px;height:24px}.lchtool span{font-size:11px}.lchbtns{width:80px}.lchwin{height:calc(100dvh - 300px);min-height:400px}.lchbox textarea{min-height:46px}.lchbgp{max-height:52%}}
 .lchtitle,.lchtool,.lchin,.lchstatus,.lchchips,.lchimg,.lchnokey{flex:none}.lchlist{min-height:120px}
 .lchev .btn{border-radius:8px;background:var(--herT);border-color:var(--herT);font-family:'Pixelify Sans',var(--body);font-weight:600}
+
+.lchwin.w-app{--wt1:var(--a1);--wt2:color-mix(in srgb,var(--a1) 45%,var(--card));--wbg:color-mix(in srgb,var(--pink) 12%,var(--card));--wln:color-mix(in srgb,var(--a1) 35%,var(--line));--her:color-mix(in srgb,var(--sky1) 30%,var(--card));--herl:color-mix(in srgb,var(--sky1) 70%,var(--line));--herT:var(--a1);--me:color-mix(in srgb,var(--pink) 35%,var(--card));--mel:color-mix(in srgb,var(--pink) 80%,var(--line));--meT:var(--a1);--lw:var(--card);--lt:var(--ink);border-width:2px;border-radius:22px;box-shadow:0 14px 30px -20px var(--a1);color:var(--ink)}
+.lchwin.w-app .lchtitle,.lchwin.w-app .lchwho{font-family:var(--disp)}.lchwin.w-app .lchtool span,.lchwin.w-app .lchstatus,.lchwin.w-app .lchsend,.lchwin.w-app .lchday,.lchwin.w-app .lchchips .chip,.lchwin.w-app .lchbgp b,.lchwin.w-app .lchbgp .wc{font-family:var(--body)}
+.lchwin.w-app .lchlist{border-radius:16px}.lchwin.w-app .lchbox,.lchwin.w-app .lchsend,.lchwin.w-app .lchsm button,.lchwin.w-app .lchchips .chip{border-radius:14px}.lchwin.w-app .lchbb{border-radius:18px}.lchwin.w-app .lchav{border-radius:50%}
+.lchwin.w-app .lchsend{background:var(--a1);color:#fff;border-color:var(--a1)}.lchwin.w-app .lchwb button{border-radius:50%;color:var(--ink)}
+.lbg-app{background:transparent;box-shadow:none;padding:0 !important}.lbg-app .lspk{display:none}
+.etgrid.chatm .lchwin{height:calc(100dvh - 190px);min-height:460px}
+@media(max-width:760px){.etgrid.chatm>.etstage{position:relative;top:auto}.etgrid.chatm .etscene{max-height:24vh}.etgrid.chatm .etsay{display:none}.etgrid.chatm .ettabs{position:relative;top:auto}.etgrid.chatm .lchwin{height:calc(100dvh - 170px)}}
+.lchbgp .lsw .lbg-app{background:linear-gradient(135deg,var(--card) 50%,var(--a1) 50%)}
 </style>
 </head>
 <body>
@@ -2331,18 +2340,18 @@ function petRoomDrag(){const sc=$('#petScene');if(!sc||sc.__d)return;sc.__d=1;le
  sc.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;if(st.acc){if(!st.mv&&Math.hypot(e.clientX-st.x,e.clientY-st.y)<4)return;st.mv=true;e.preventDefault();st.nx=st.ax+(e.clientX-st.x)/st.el.offsetWidth*100;st.ny=st.ay+(e.clientY-st.y)/st.el.offsetHeight*100;st.el.style.setProperty('--ax',st.nx+'%');st.el.style.setProperty('--ay',st.ny+'%');return}if(!st.mv&&Math.hypot(e.clientX-st.x,e.clientY-st.y)<8)return;st.mv=true;e.preventDefault();const r=sc.getBoundingClientRect();const x=Math.min(95,Math.max(5,(e.clientX-r.left)/r.width*100)),y=Math.min(95,Math.max(12,(e.clientY-r.top)/r.height*100));const bg=$('#petBig');bg.style.left=x+'%';bg.style.top=y+'%';st.px=x;st.py=y});
  const end=()=>{if(st&&st.acc){if(st.mv){petDragged=true;setTimeout(()=>petDragged=false,80);const id=st.acc,k=adjKey(id),cur=adjOf(id),nx=+st.nx.toFixed(1),ny=+st.ny.toFixed(1);setS(s=>{s.accAdj=s.accAdj||{};s.accAdj[k]=Object.assign({},cur,{x:nx,y:ny})});render()}st=null;return}if(st&&st.mv&&st.px!=null){petDragged=true;setTimeout(()=>petDragged=false,80);setS(s=>{s.petRoom={x:+st.px.toFixed(1),y:+st.py.toFixed(1)}})}st=null};
  sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);sc.addEventListener('touchmove',e=>{if(st&&st.mv)e.preventDefault()},{passive:false})}
-function vEtoile(){const st=ST();const p=petLvl();const nm=st.petName||'Lumi';const fr=petFriends();const fed=petFedToday();const mood=petMood();const tab=['chat','soin','robe','decor','look'].includes(state.lumiTab)?state.lumiTab:'chat';
+function vEtoile(){const st=ST();const p=petLvl();const nm=st.petName||'Lumi';const fr=petFriends();const fed=petFedToday();const mood=petMood();const tab=['soin','chat','robe','decor','look'].includes(state.lumiTab)?state.lumiTab:'soin';
  const MOODN={calm:'tranquille',sleepy:'endormie',study:'en révision',dance:'elle danse',rain:'sous son parapluie',morning:'elle se réveille',happy:'joyeuse',laugh:'elle rigole',blush:'toute rouge',yum:'elle se régale'};
- const TB=[['chat','l-chat','Parler'],['soin','l-soin','Câlins'],['robe','l-robe','Garde-robe'],['decor','l-decor','Décors'],['look','l-look','Apparence']];
- const body=tab==='robe'?lumiRobeHTML():tab==='decor'?lumiDecorHTML():tab==='look'?petSettingsHTML(st)+lumiPacksHTML()+`<section class="card"><h3>Petites attentions</h3><div class="row"><button class="chip ${st.petWearAuto!==false?'on':''}" data-act="acauto">✨ Écharpe en hiver, lunettes en révisions, casque en musique</button></div><label for="petbd" style="margin-top:10px;display:block">Mon anniversaire (chapeau de fête et fête au salon)</label><input id="petbd" type="date" data-petbday="1" value="${esc(st.bday||'')}" style="max-width:200px"></section>`
+ const TB=[['soin','l-soin','Câlins'],['chat','l-chat','Parler'],['robe','l-robe','Garde-robe'],['decor','l-decor','Décors'],['look','l-look','Apparence']];
+ const body=tab==='chat'?lchHTML():tab==='robe'?lumiRobeHTML():tab==='decor'?lumiDecorHTML():tab==='look'?petSettingsHTML(st)+lumiPacksHTML()+`<section class="card"><h3>Petites attentions</h3><div class="row"><button class="chip ${st.petWearAuto!==false?'on':''}" data-act="acauto">✨ Écharpe en hiver, lunettes en révisions, casque en musique</button></div><label for="petbd" style="margin-top:10px;display:block">Mon anniversaire (chapeau de fête et fête au salon)</label><input id="petbd" type="date" data-petbday="1" value="${esc(st.bday||'')}" style="max-width:200px"></section>`
  :`<section class="card etcare"><div class="etrow"><div><b>🌸 Repas du jour</b><div class="etdots">${[0,1,2,3,4].map(i=>`<i class="${i<fed?'on':''}">🌸</i>`).join('')}</div><span class="small muted">5 pétales max, +4 chacun</span></div>${petFeedBtn()}</div>
  <div class="etrow"><div><b>✦ Ses étoiles amies</b><span class="small muted">une par objectif réussi (7 max)</span></div><span class="etfr">${fr?'✦'.repeat(fr):'<span class="small muted">bientôt</span>'}</span></div>
  <div class="etrow"><div><b>💭 Humeur</b><span class="small muted">elle change selon l’heure, la météo et ce que tu fais</span></div><span class="etmood">${MOODN[mood]||mood}</span></div>
  <details class="etmore"><summary>Comment la faire grandir</summary><ul class="small etul"><li>💧 une perle d’habitude : +2</li><li>📖 une page de journal : +3</li><li>🌱 une séance de focus : +2</li><li>🫙 un bonheur dans le bocal : +2</li><li>🌸 un pétale donné : +4</li></ul></details>
  <p class="small muted" style="margin:8px 0 0">👆 Touche-la pour qu’elle réagisse, caresse-la (va-et-vient ou appui long), fais-la glisser dans la pièce.</p></section>`;
- if(tab==='chat'){setTimeout(lchSeen,50);return`<div class="lchwrap"><nav class="ettabs lchtabs">${TB.map(([k,e,n])=>`<button class="ettab ${tab===k?'on':''}" data-act="lumitab" data-v="${k}"><span><img src="${iconSrc(icon(e))}" alt=""></span>${n}</button>`).join('')}</nav>${lchHTML()}</div>`}
+ if(tab==='chat')setTimeout(lchSeen,50);
  return`<div class="row between page-title"><h2>${esc(VIEWS.find(v=>v[0]==='etoile')[1])}</h2><a class="chip" href="#petales">🌸 ${Math.max(0,points().left)} pétales</a></div>
- <div class="etgrid ${tab!=='soin'?'compact':''}"><section class="card etstage sc-${petBday()?'bday':mood}">${(()=>{const[sc,nt,ex]=sceneOf(mood);const bg=dcPick(sc,nt);const pr=st.petRoom||{x:50,y:62};return`<div id="petScene" class="etscene ${bg?'hasbg':''} ${nt?'night':''}" style="${bg?`background-image:url('${bg}')`:''}">${ex==='bday'?'<span class="balloons">🎈🎉🎈</span>':''}<div id="petBig" style="left:${pr.x}%;top:${pr.y}%;--rs:${num(st.petRoomSize)||1}">${petFig(2.2,true)}</div><div class="etlvb"><b>${esc(nm)} · niv. ${p.l}</b><div class="pxp"><i style="width:${Math.round(p.cur/p.need*100)}%"></i></div></div></div><p class="etsay" id="petSay">${esc(petMsg()||'Touche-moi, caresse-moi, je suis là ✨')}</p><div class="row etphoto"><button class="chip" data-act="lumiphoto" data-v="photo">📸 Photo souvenir</button><button class="chip" data-act="lumiphoto" data-v="fond">📱 Fond d’écran</button></div><p class="small muted etlvt">${p.l>=9?'Elle a fini de grandir, mais elle continue de briller ✨':`${p.cur} / ${p.need} pour le niveau ${p.l+1}`}</p>`})()}</section>
+ <div class="etgrid ${tab!=='soin'?'compact':''} ${tab==='chat'?'chatm':''}"><section class="card etstage sc-${petBday()?'bday':mood}">${(()=>{const[sc,nt,ex]=sceneOf(mood);const bg=dcPick(sc,nt);const pr=st.petRoom||{x:50,y:62};return`<div id="petScene" class="etscene ${bg?'hasbg':''} ${nt?'night':''}" style="${bg?`background-image:url('${bg}')`:''}">${ex==='bday'?'<span class="balloons">🎈🎉🎈</span>':''}<div id="petBig" style="left:${pr.x}%;top:${pr.y}%;--rs:${num(st.petRoomSize)||1}">${petFig(2.2,true)}</div><div class="etlvb"><b>${esc(nm)} · niv. ${p.l}</b><div class="pxp"><i style="width:${Math.round(p.cur/p.need*100)}%"></i></div></div></div><p class="etsay" id="petSay">${esc(petMsg()||'Touche-moi, caresse-moi, je suis là ✨')}</p><div class="row etphoto"><button class="chip" data-act="lumiphoto" data-v="photo">📸 Photo souvenir</button><button class="chip" data-act="lumiphoto" data-v="fond">📱 Fond d’écran</button></div><p class="small muted etlvt">${p.l>=9?'Elle a fini de grandir, mais elle continue de briller ✨':`${p.cur} / ${p.need} pour le niveau ${p.l+1}`}</p>`})()}</section>
  <div class="etside"><nav class="ettabs">${TB.map(([k,e,n])=>`<button class="ettab ${tab===k?'on':''}" data-act="lumitab" data-v="${k}"><span><img src="${iconSrc(icon(e))}" alt=""></span>${n}</button>`).join('')}</nav>${body}</div></div>`}
 function petReact(m,a,ms){state.petReact={m,a,until:Date.now()+(ms||1600)};petRender();clearTimeout(window.__petR);window.__petR=setTimeout(()=>{state.petReact=null;petRender()},(ms||1600)+50)}
 function petSparks(big){const b=$(big?'#petBig .petb':'#petL .petb');if(!b)return;for(let i=0;i<8;i++){const sp=document.createElement('span');sp.className='pspark';sp.textContent=i%2?'✦':'✧';const a=i/8*Math.PI*2;sp.style.setProperty('--dx',Math.cos(a)*40+'px');sp.style.setProperty('--dy',Math.sin(a)*40+'px');b.append(sp);setTimeout(()=>sp.remove(),850)}}
@@ -2589,7 +2598,8 @@ Tu peux proposer d’ajouter des moments à son planning (elle confirme d’un t
 Réponds uniquement en JSON : {"texte":"ta réponse (moins de 120 mots sauf fiches de révision)","ajouts":[{"date":"AAAA-MM-JJ","heure":"HH:MM","titre":"...","duree":30,"type":"sport|rev|art|rdv|repos|","semaines":0}],"recette":null ou {"t":"titre","ing":"ingrédients, un par ligne","steps":"étapes, une par ligne","time":"20 min"},"message":null ou {"pour":"prénom","texte":"le message prêt à envoyer"},"depenses":[{"n":"quoi","a":12.5}]}`}
 function lchParse(t){const m=String(t||'').match(/\{[\s\S]*\}/);if(m){try{const o=JSON.parse(m[0]);if(o&&typeof o.texte==='string')return o}catch(e){}}return{texte:String(t||'').trim()}}
 let lchBusy=false;
-async function lchAsk(userText,opt){opt=opt||{};if(!apiKey()){toast('Ajoute ta clé IA dans Perso › Compte et données pour que '+(ST().petName||'Lumi')+' te réponde');return}
+function lchOpenApp(userText){const nm=ST().petName||'Lumi';const p=`Joue ${nm}, ma petite étoile compagnon : tutoie-moi, douce, drôle, phrases courtes, jamais culpabilisante (j’ai un TDAH, aide-moi en toutes petites étapes).\nCe que tu sais de moi : ${lchCtx()}\n\n${userText}`;openClaude(p.slice(0,6000))}
+async function lchAsk(userText,opt){opt=opt||{};if(!apiKey()){if(opt.silent||!userText)return;lchPush({r:'u',t:userText});lchPush({r:'l',t:'Je t’ai ouvert Claude avec ta question et tout ce que je sais de ta journée ✦ Sans clé IA, je ne peux pas te répondre ici, mais là-bas, si !',auto:1});lchRefresh();lchOpenApp(userText);return}
  if(lchBusy)return;lchBusy=true;
  if(userText&&!opt.silent)lchPush({r:'u',t:userText,img:opt.img?1:0});state.lchTyping=true;lchRefresh();
  const hist=lchMsgs().slice(-14).map(m=>(m.r==='u'?'Elle':'Toi')+' : '+m.t).join('\n');
@@ -2603,16 +2613,16 @@ async function lchAsk(userText,opt){opt=opt||{};if(!apiKey()){toast('Ajoute ta c
   lchPush({r:'l',t:o.texte||'…',ev:ev.length?ev:undefined,dep:dep.length?dep:undefined,rec:rec||undefined,msg:msg||undefined,auto:opt.silent?1:0});petReact('happy','jump',1200)}
  catch(err){lchPush({r:'l',t:aiErr(err),err:1})}
  finally{lchBusy=false;state.lchTyping=false;lchRefresh()}}
-function lchRefresh(){if(route()==='etoile'&&(state.lumiTab||'chat')==='chat'){const l=$('#lchList');if(l){l.innerHTML=lchListHTML();l.scrollTop=l.scrollHeight;const q=$('#lchSt');if(q)q.innerHTML=lchStatus();lchSeen();return}}softRender()}
+function lchRefresh(){if(route()==='etoile'&&state.lumiTab==='chat'){const l=$('#lchList');if(l){l.innerHTML=lchListHTML();l.scrollTop=l.scrollHeight;const q=$('#lchSt');if(q)q.innerHTML=lchStatus();lchSeen();return}}softRender()}
 const LCHIPS=[['Débloque-moi','Je bloque sur une tâche, aide-moi à commencer : demande-moi laquelle si je ne l’ai pas dit, puis donne-moi UNE micro-étape de 2 minutes.'],['Ma journée','Regarde ma journée et dis-moi par quoi commencer, gentiment.'],['Idée de contenu','Donne-moi 3 idées de TikTok ou de cosplay faciles à faire cette semaine, en lien avec mes projets.'],['Frigo magique','Je te dis ce que j’ai dans le frigo et tu me proposes une recette simple. Demande-moi ce que j’ai si je ne l’ai pas dit.'],['Coach épargne','Aide-moi à savoir combien mettre de côté ce mois-ci pour mes cagnottes et ma wishlist, sans pression.'],['Mot de chinois','Apprends-moi un mot ou une petite phrase de chinois (caractères, pinyin, sens, petite astuce pour retenir).'],['Bilan de ma semaine','Fais-moi un petit bilan doux de ma semaine : ce dont je peux être fière, et une idée pour la semaine prochaine.']];
-const LCHBG=[['iris','Irisé'],['ciel','Ciel'],['lavande','Lavande'],['peche','Pêche'],['menthe','Menthe'],['fraise','Pois fraise'],['vichy','Vichy rose'],['nuit','Nuit étoilée']];
-const LCHWIN=[['bleu','Bleu rétro'],['rose','Rose bonbon'],['lilas','Lilas'],['menthe','Menthe']];
-function lchBgCls(){const v=ST().lchBg||'g:iris';if(v.startsWith('g:'))return'lbg-'+v.slice(2);return'lbg-img'}
-function lchBgStyle(){const v=ST().lchBg||'g:iris';if(v.startsWith('w:')){const w=WALLS.find(x=>x[0]===v.slice(2));if(w)return`background-image:url('bg/${w[0]}.jpg')`}if(v.startsWith('ref:img-')){const u=safeImg(v);if(u)return`background-image:url('${u}')`}return''}
-function lchBgPanel(){const st=ST(),cur=st.lchBg||'g:iris';const mine=Object.keys(D).filter(k=>/^img-/.test(k)&&D[k]&&D[k].kind==='chatbg');
+const LCHBG=[['app','Comme mon app'],['iris','Irisé'],['ciel','Ciel'],['lavande','Lavande'],['peche','Pêche'],['menthe','Menthe'],['fraise','Pois fraise'],['vichy','Vichy rose'],['nuit','Nuit étoilée']];
+const LCHWIN=[['app','Comme mon app'],['bleu','Bleu rétro'],['rose','Rose bonbon'],['lilas','Lilas'],['menthe','Menthe']];
+function lchBgCls(){const v=ST().lchBg||'g:app';if(v.startsWith('g:'))return'lbg-'+v.slice(2);return'lbg-img'}
+function lchBgStyle(){const v=ST().lchBg||'g:app';if(v.startsWith('w:')){const w=WALLS.find(x=>x[0]===v.slice(2));if(w)return`background-image:url('bg/${w[0]}.jpg')`}if(v.startsWith('ref:img-')){const u=safeImg(v);if(u)return`background-image:url('${u}')`}return''}
+function lchBgPanel(){const st=ST(),cur=st.lchBg||'g:app';const mine=Object.keys(D).filter(k=>/^img-/.test(k)&&D[k]&&D[k].kind==='chatbg');
  return`<div class="lchbgp"><b>Fond de la conversation</b><div class="lsw">${LCHBG.map(([k,n])=>`<button class="lbg-${k} ${cur==='g:'+k?'on':''}" data-act="lchbgset" data-v="g:${k}" title="${n}" aria-label="${n}"></button>`).join('')}</div>
  <b>Mes fonds d’écran</b><div class="lsw">${WALLS.map(w=>`<button class="${cur==='w:'+w[0]?'on':''}" style="background-image:url('bg/${w[0]}-mini.jpg')" data-act="lchbgset" data-v="w:${w[0]}" title="${esc(w[1])}" aria-label="${esc(w[1])}"></button>`).join('')}${mine.map(k=>`<button class="${cur==='ref:'+k?'on':''}" style="background-image:url('${safeImg(D[k].data)}')" data-act="lchbgset" data-v="ref:${k}" aria-label="Mon image"></button>`).join('')}<button class="wc" data-act="lchbgimg">+ Mon image</button></div>
- <b>Couleur de la fenêtre</b><div class="lsw">${LCHWIN.map(([k,n])=>`<button class="wc ${(st.lchWin||'bleu')===k?'on':''}" data-act="lchwin" data-v="${k}">${n}</button>`).join('')}<button class="wc ${st.lchPix?'on':''}" data-act="lchpix">Écriture pixel</button></div></div>`}
+ <b>Couleur de la fenêtre</b><div class="lsw">${LCHWIN.map(([k,n])=>`<button class="wc ${(st.lchWin||'app')===k?'on':''}" data-act="lchwin" data-v="${k}">${n}</button>`).join('')}<button class="wc ${st.lchPix?'on':''}" data-act="lchpix">Écriture pixel</button></div></div>`}
 function lchBubble(m){const nm=ST().petName||'Lumi';const me=m.r==='u';const time=new Date(m.at).toTimeString().slice(0,5);
  let x='';if(m.ev&&m.ev.length)x+=`<div class="lchev">${m.ev.map(e=>`<div><b>${esc(e.t)}</b> ${esc(e.title)} <span class="small muted">${JOURS[pd(e.d).getDay()]} ${fdate(e.d)} · ${e.dur} min${e.rep>1?' · '+e.rep+' sem.':''}</span></div>`).join('')}${m.ok?'<span class="small lchok">Ajouté à ton planning ✓</span>':`<button class="btn sm" data-act="lchev" data-k="${m.k}" data-i="${m.i}">Ajouter au planning</button>`}</div>`;
  if(m.dep&&m.dep.length)x+=`<div class="lchev">${m.dep.map(e=>`<div>${esc(e.n)} <b>${eur2(e.a)}</b></div>`).join('')}${m.depOk?'<span class="small lchok">Noté dans mon budget ✓</span>':`<button class="btn sm" data-act="lchdep" data-k="${m.k}" data-i="${m.i}">Noter dans mon budget</button>`}</div>`;
@@ -2628,12 +2638,12 @@ function lchHTML(){const st=ST();const nm=st.petName||'Lumi';const key=!!apiKey(
  const chips=[...(bd.length?[['Message pour '+(bd[0].name||'un proche'),`Écris-moi un joli message d’anniversaire pour ${bd[0].name||'mon proche'} (${bd[0].rel||'proche'}, aime : ${bd[0].likes||'?'}), dans mon style, à envoyer ${bdIn(bd[0])===0?'aujourd’hui':'bientôt'}.`]]:[]),...LCHIPS];
  const T=[['lchbgo','lch-fond','Fond',state.lchBgOpen],['lchphoto','lch-photo','Photo'],['lchideas','lch-idees','Idées',st.lchChips!==false],['lchplan','lch-plan','Planning'],['lchhug','lch-hug','Câlin']];
  return`<div class="lchstage ${lchBgCls()} ${state.lchMax?'max':''}" style="${lchBgStyle()}"><i class="lspk s1">✦</i><i class="lspk s2">✧</i><i class="lspk s3">✦</i><i class="lspk s4">♡</i>
- <section class="lchwin w-${esc(st.lchWin||'bleu')} ${st.lchPix?'pix':''} ${state.lchMin?'mini':''}">
+ <section class="lchwin w-${esc(st.lchWin||'app')} ${st.lchPix?'pix':''} ${state.lchMin?'mini':''}">
  <div class="lchtitle"><img src="${esc(petSrc())}" alt=""><b>${esc(nm)} &lt;3</b><span class="lchwb"><button data-act="lchmin" aria-label="Réduire la barre d’outils" title="Réduire">_</button><button data-act="lchmax" aria-label="Plein écran" title="Plein écran">${state.lchMax?'▣':'□'}</button><button data-act="lchclose" aria-label="Fermer" title="Fermer">×</button></span></div>
  <div class="lchtool">${T.map(([a,ic,n,on])=>`<button data-act="${a}" class="${on?'on':''}"><img src="${iconSrc(icon(ic))}" alt=""><span>${n}</span></button>`).join('')}</div>
  ${state.lchBgOpen?lchBgPanel():''}
  <div class="lchlist" id="lchList">${lchListHTML()}</div>
- ${key?'':`<p class="small lchnokey">Pour que ${esc(nm)} te réponde, ajoute ta clé IA dans Perso › Compte et données.</p>`}
+ ${key?'':`<p class="small lchnokey">Sans clé IA, tes messages s’ouvrent dans l’appli Claude, avec tout le contexte.</p>`}
  ${st.lchChips!==false?`<div class="lchchips">${chips.map((c,i)=>`<button class="chip" data-act="lchchip" data-i="${i}">${esc(c[0])}</button>`).join('')}</div>`:''}
  ${state.lchImg?`<div class="lchimg"><img src="${state.lchImg}" alt=""><button class="x" data-act="lchimgx" aria-label="Retirer">×</button><span class="small muted">Photo de cours : je t’en fais des fiches et un quiz</span></div>`:''}
  <div class="lchin"><div class="lchbox"><textarea id="lchIn" rows="2" placeholder="Écris à ${esc(nm)}…" enterkeyhint="send"></textarea></div><div class="lchbtns"><button class="lchsend" data-act="lchsend">Envoyer</button><div class="lchsm"><button data-act="lchphoto" title="Envoyer une photo (cours, frigo…)" aria-label="Photo"><img src="${iconSrc(icon('lch-photo'))}" alt=""></button><button data-act="lchbgo" title="Changer le fond" aria-label="Fond"><img src="${iconSrc(icon('lch-fond'))}" alt=""></button></div></div></div>
@@ -3091,9 +3101,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'lchideas':setS(x=>{x.lchChips=x.lchChips===false});render();break;
  case'lchmin':state.lchMin=!state.lchMin;render();break;
  case'lchmax':state.lchMax=!state.lchMax;render();break;
- case'lchclose':state.lchMax=false;location.hash='#accueil';break;
+ case'lchclose':state.lchMax=false;state.lumiTab='soin';render();break;
  case'lchplan':location.hash='#planning';break;
- case'lchhug':petReact('blush','blush',2200);await lchAsk('Un gros câlin pour toi ♡');break;
+ case'lchhug':if(!apiKey()){petCaress();lchPush({r:'u',t:'Un gros câlin pour toi ♡'});lchPush({r:'l',t:rnd(['Hihi, merci ! Câlin tout doux en retour ♡','Je te serre fort fort ✦','Ça me réchauffe toute ma lumière ♡'])});lchRefresh();break}petReact('blush','blush',2200);await lchAsk('Un gros câlin pour toi ♡');break;
  case'lchdep':{const m=(D[b.dataset.k]||{}).m||[];const x=m[+b.dataset.i];if(!x||!x.dep)break;x.dep.forEach(e=>bdgAdd('var',e.n,e.a));x.depOk=1;save(b.dataset.k);toast('Noté dans ton budget ✿');lchRefresh();break}
  case'bdgdel':bdgEdit(x=>{x[b.dataset.l]=(x[b.dataset.l]||[]).filter(y=>y.id!==b.dataset.id);x.plan=null});render();break;
  case'bdgcopy':{const p=bdgOf(bdgPrev());bdgEdit(x=>{x.fix=p.fix.map(y=>({...y,id:uid()}));if(!(x.rev||[]).length)x.rev=p.rev.map(y=>({...y,id:uid()}))});render();break}
@@ -3105,7 +3115,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'lchrec':{const m=(D[b.dataset.k]||{}).m||[];const x=m[+b.dataset.i];if(!x||!x.rec)break;const k='r-'+uid();D[k]={t:x.rec.t,tags:'Idée de '+(ST().petName||'Lumi'),ing:x.rec.ing,steps:x.rec.steps,time:x.rec.time,serv:'',font:'leckerli',col:'',img:'',at:Date.now()};save(k);x.recOk=1;save(b.dataset.k);toast('Rangée dans Mes recettes 🍓');lchRefresh();break}
  case'lchcopy':{const m=(D[b.dataset.k]||{}).m||[];const x=m[+b.dataset.i];if(!x)break;try{await navigator.clipboard.writeText(b.dataset.f==='msg'&&x.msg?x.msg.texte:x.t);toast('Copié ✓')}catch(err){toast('Copie impossible ici')}break}
  case'askplan':{const q=(($('#askPl')||{}).value||'').trim();const out=$('#askOut');if(!q){toast('Écris d’abord ce que tu veux ajouter');break}
-  if(!apiKey()){out.innerHTML='<p class="small">Pour que je remplisse ton planning toute seule, ajoute ta clé IA dans Perso › Compte et données › L’IA dans l’app.</p>';break}
+  if(!apiKey()){openClaude('Aide-moi à organiser ceci dans mon planning (jour, heure, durée), en petites étapes douces : '+q);out.innerHTML='<p class="small">Je t’ai ouvert Claude avec ta demande. Ensuite, ajoute les moments ici à la main.</p>';break}
   out.innerHTML='<p class="small muted">Je regarde ton planning…</p>';const t0=TODAY();const wk=[];for(let i=0;i<14;i++){const x=addDays(t0,i);events(x.slice(0,7)).filter(e=>e.d===x).forEach(e=>wk.push(x+' '+e.t+' '+e.title+' ('+(e.dur||0)+' min)'))}
   try{const r=await claudeJSON(`Tu es l’assistante douce d’un planning (étudiante française, TDAH). Aujourd’hui : ${JOURS[pd(t0).getDay()]} ${t0}, il est ${new Date().toTimeString().slice(0,5)}. Elle demande : « ${q} ». Déjà prévu ces 14 jours : ${wk.join(' ; ')||'rien'}. Ses objectifs : ${goals().map(g=>g.t).join(' ; ')}. Transforme sa demande en créneaux à ajouter (dates exactes AAAA-MM-JJ, heures HH:MM, durée en minutes ; si l’heure manque, choisis une heure libre raisonnable ; signale gentiment un chevauchement). type parmi : sport, rev (révisions), art (dessin/créa), rdv, repos, ou vide. semaines = nombre de semaines si elle veut répéter (0 sinon, 12 max). Réponds uniquement en JSON : {"reponse":"une phrase courte et chaleureuse","ajouts":[{"date":"AAAA-MM-JJ","heure":"HH:MM","titre":"...","duree":30,"type":"","semaines":0}]}`);
   const arr=((r&&r.ajouts)||[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&/^\d{1,2}:\d\d$/.test(x.heure)).slice(0,20).map(x=>({d:x.date,t:x.heure.padStart(5,'0'),title:String(x.titre||'Moment').slice(0,80),dur:Math.min(600,num(x.duree)||30),kind:EVK[x.type]?x.type:'',rep:Math.min(12,Math.max(0,Math.round(num(x.semaines))))}));state.askPl=arr;
