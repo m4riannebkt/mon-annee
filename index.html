@@ -767,7 +767,26 @@ body[data-hd=libre] nav.main,body[data-hd=libre] .modes{background:color-mix(in 
 .mmcol input{width:46px;height:40px;padding:2px;border-radius:10px}
 .mmsheet{max-width:560px}
 /* carte */
-.mapw{position:relative}#dmap{height:min(62vh,560px);border-radius:24px;overflow:hidden;border:1.5px solid var(--line);z-index:1}
+.mapw{position:relative;padding:8px;border-radius:30px;background:linear-gradient(135deg,#f6c9d8,#fbe6b8 35%,#cfe6d2 65%,#f6c9d8);box-shadow:0 10px 30px rgba(194,84,126,.18)}
+#dmap{height:min(62vh,560px);border-radius:24px;overflow:hidden;border:2px solid #fff;z-index:1;background:#f5ecdf}
+.mapw:after{content:'';position:absolute;inset:14px;border-radius:20px;border:1.5px dashed rgba(201,154,46,.7);pointer-events:none;z-index:2}
+.mapcorner{position:absolute;width:26px;height:26px;z-index:3;pointer-events:none;background:radial-gradient(circle,#fff 0 3px,#e3b23c 4px 6px,transparent 7px),conic-gradient(from 0deg,#f27aa6 0 25%,transparent 0 50%,#f27aa6 0 75%,transparent 0);border-radius:50%;opacity:.9}
+.mapcorner.tl{top:-4px;left:-4px}.mapcorner.tr{top:-4px;right:-4px}.mapcorner.bl{bottom:-4px;left:-4px}.mapcorner.br{bottom:-4px;right:-4px}
+.mapw .leaflet-tile-pane{transition:filter .4s}
+.look-aqua .leaflet-tile-pane{filter:sepia(.35) saturate(1.35) hue-rotate(-12deg) brightness(1.04) contrast(.95)}
+.look-pastel .leaflet-tile-pane{filter:saturate(.75) brightness(1.1) contrast(.88) hue-rotate(-20deg)}
+.look-dore .leaflet-tile-pane{filter:sepia(.75) saturate(1.5) brightness(1.03) contrast(.95)}
+.look-nuit .leaflet-tile-pane{filter:invert(.92) hue-rotate(195deg) saturate(1.6) brightness(.95) contrast(.9)}
+.look-nuit #dmap{background:#1d1838}
+.mapw .leaflet-container{font-family:inherit}
+.mapw .leaflet-control-zoom a{background:#fff8f0;color:#c2547e;border-color:#f3d3df;font-weight:800}
+.mapw .leaflet-control-attribution{background:rgba(255,248,240,.8);border-radius:10px 0 0 0;font-size:10px}
+.lpin{position:relative;animation:pinIn .5s cubic-bezier(.2,1.6,.4,1) both}
+.lpin.reve{background:radial-gradient(circle at 35% 30%,#ffd0e1,#f27aa6 55%,#c2547e)}
+.lpin.fait{background:radial-gradient(circle at 35% 30%,#fff3c4,#e3b23c 55%,#b8861d)}
+.lpin:not(:has(img)):after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+.lpin.fait:not(:has(img)):after{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transform:rotate(45deg)}
+@keyframes pinIn{from{transform:rotate(-45deg) translateY(-18px) scale(.4);opacity:0}to{transform:rotate(-45deg);opacity:1}}
 .pinnew{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:500;width:min(460px,92%);display:flex;flex-direction:column;gap:8px}
 .lpin{display:block;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);overflow:hidden}
 .lpin img{width:140%;height:140%;object-fit:cover;transform:rotate(45deg) translate(-8%,-8%)}
@@ -2138,10 +2157,11 @@ function applyMonthTheme(){const m=moodM();if(!m||!m.apply||!m.pal)return;const 
 const pins=()=>Object.keys(D).filter(k=>k.startsWith('pin-')&&D[k]).map(k=>Object.assign({k},D[k]));
 let LMAP=null,LLOAD=null;
 function leaflet(){if(window.L)return Promise.resolve();if(LLOAD)return LLOAD;const css=document.createElement('link');css.rel='stylesheet';css.href='lib/leaflet/leaflet.css';document.head.append(css);LLOAD=loadScript('lib/leaflet/leaflet.js');return LLOAD}
+const MAPLOOKS=[['aqua','Aquarelle'],['pastel','Pastel'],['dore','Doré'],['nuit','Nuit étoilée'],['nature','Naturel']];
 function vCarte(){const ps=pins();const rv=ps.filter(p=>p.st!=='fait'),ft=ps.filter(p=>p.st==='fait');const cur=state.pin&&D[state.pin]?Object.assign({k:state.pin},D[state.pin]):null;
  return`<div class="row between page-title"><h2>🗺️ Ma carte des rêves</h2><div class="row"><span class="chip"><i class="pdot reve"></i> ${rv.length} à visiter</span><span class="chip"><i class="pdot fait"></i> ${ft.length} visité${ft.length>1?'s':''}</span></div></div>
  <form id="mapq" class="row" style="margin-bottom:10px;gap:8px"><input id="mapqi" placeholder="Chercher un lieu : Kyoto, Lisbonne, Séoul…" style="flex:1"><button class="btn">Chercher</button></form><p class="small" style="margin:-4px 0 8px;display:inline-block;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:12px;padding:3px 10px">Ou touche la carte là où tu veux poser une épingle.</p>
- <div class="mapw"><div id="dmap"></div>${state.pinNew?`<div class="pinnew card"><b>Nouvelle épingle</b><input id="pinname" value="${esc(state.pinNew.n||'')}" placeholder="Nom du lieu"><div class="row" style="gap:6px"><button class="btn sm" data-act="pinadd" data-v="reve">📍 Je veux y aller</button><button class="btn sm gold" data-act="pinadd" data-v="fait">⭐ J’y suis allée</button><button class="btn sm ghost" data-act="pincancel">Annuler</button></div></div>`:''}</div>
+ <div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap"><span class="small">Style :</span>${MAPLOOKS.map(([k,n])=>`<button class="chip ${(ST().mapLook||'aqua')===k?'on':''}" data-act="maplook" data-v="${k}">${n}</button>`).join('')}</div><div class="mapw look-${esc(ST().mapLook||'aqua')}"><div id="dmap"></div><i class="mapcorner tl"></i><i class="mapcorner tr"></i><i class="mapcorner bl"></i><i class="mapcorner br"></i>${state.pinNew?`<div class="pinnew card"><b>Nouvelle épingle</b><input id="pinname" value="${esc(state.pinNew.n||'')}" placeholder="Nom du lieu"><div class="row" style="gap:6px"><button class="btn sm" data-act="pinadd" data-v="reve">📍 Je veux y aller</button><button class="btn sm gold" data-act="pinadd" data-v="fait">⭐ J’y suis allée</button><button class="btn sm ghost" data-act="pincancel">Annuler</button></div></div>`:''}</div>
  ${cur?`<section class="card pincard" style="margin-top:14px"><div class="row between"><input data-pin="n" value="${esc(cur.n||'')}" style="font-family:var(--disp);font-size:24px;font-weight:800;border:0;background:transparent;flex:1"><button class="x" data-act="pinclose" aria-label="Fermer">×</button></div>
   <div class="row" style="gap:6px"><button class="chip ${cur.st!=='fait'?'on':''}" data-act="pinst" data-v="reve">📍 Je veux y aller</button><button class="chip ${cur.st==='fait'?'on':''}" data-act="pinst" data-v="fait">⭐ J’y suis allée</button>${cur.st==='fait'?`<input type="date" data-pin="d" value="${esc(cur.d||'')}" style="width:auto">`:''}</div>
   <textarea class="ta" data-pin="note" rows="2" placeholder="Pourquoi j’ai envie d’y aller, ce que je veux y faire, mes souvenirs…">${esc(cur.note||'')}</textarea>
@@ -2151,7 +2171,7 @@ function vCarte(){const ps=pins();const rv=ps.filter(p=>p.st!=='fait'),ft=ps.fil
 async function mapInit(){const el=$('#dmap');if(!el)return;try{await leaflet()}catch(e){el.innerHTML='<p class="small" style="padding:20px">La carte a besoin d’internet pour s’afficher.</p>';return}if(!$('#dmap'))return;
  if(LMAP){try{LMAP.remove()}catch(e){}LMAP=null}
  const v=state.mapV||{c:[30,10],z:2};LMAP=L.map('dmap',{worldCopyJump:true,zoomControl:true,attributionControl:true}).setView(v.c,v.z);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(LMAP);
+ {const att='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';let errs=0,fb=false;const tl=L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,attribution:att+' · OSM France'}).addTo(LMAP);tl.on('tileerror',()=>{if(fb||++errs<6)return;fb=true;LMAP.removeLayer(tl);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:att}).addTo(LMAP)})}
  LMAP.on('moveend',()=>{const c=LMAP.getCenter();state.mapV={c:[c.lat,c.lng],z:LMAP.getZoom()}});
  LMAP.on('click',e=>{state.pinNew={lat:e.latlng.lat,lng:e.latlng.lng,n:''};render();revGeo(e.latlng.lat,e.latlng.lng)});
  pins().forEach(p=>{const ic=L.divIcon({className:'',html:`<span class="lpin ${p.st==='fait'?'fait':'reve'} ${state.pin===p.k?'sel':''}">${(p.ph||[])[0]?`<img src="${safeImg(p.ph[0])}" alt="">`:''}</span>`,iconSize:[34,44],iconAnchor:[17,42]});L.marker([p.lat,p.lng],{icon:ic,title:p.n||''}).addTo(LMAP).on('click',()=>{state.pin=p.k;state.pinNew=null;render();setTimeout(()=>{const c=document.querySelector('.pincard');c&&c.scrollIntoView({behavior:'smooth',block:'nearest'})},200)})});
@@ -2915,7 +2935,7 @@ function vContenu(){const c=D[CT]||{},L=c.ideas||[];const m=TODAY().slice(0,7);c
 function petPill(){const el=document.getElementById('lgPet');if(!el)return;let n=0;try{n=Math.max(0,points().left)}catch(e){}el.innerHTML=`<img src="${iconSrc(icon('i-petal'))}" alt=""><b>${n}</b> pétale${n>1?'s':''}`}
 /* ---------- Pinterest (récupéré par le service en ligne) ---------- */
 function pinStrip(b){const pb=D['pinb-'+b.id];const has=pb&&(pb.pins||[]).length;if(!safeUrl(b.u)&&!has)return'';const added=new Set(Object.keys(D).filter(k=>k.startsWith('v-')&&D[k]&&D[k].b===b.id).map(k=>D[k].data));
- return`<div class="card pinstrip"><div class="row between"><b>Mes épingles Pinterest</b>${pb&&pb.at?`<span class="small muted">mis à jour ${new Date(pb.at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`:''}</div>${has?`<div class="pinrow">${pb.pins.map((p,i)=>`<figure><img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${added.has(p.img)?'<span class="small lchok">✓ Dans mon tableau</span>':`<button class="chip sm" data-act="pinadd" data-b="${b.id}" data-i="${i}">+ Mon tableau</button>`}</figure>`).join('')}</div>`:`<p class="small muted" style="margin:6px 0 0">${pb&&pb.err?esc(pb.err):'Tes dernières épingles arrivent dans quelques minutes (le tableau doit être public). Il faut que le service des notifications soit branché.'}</p>`}</div>`}
+ return`<div class="card pinstrip"><div class="row between"><b>Mes épingles Pinterest</b>${pb&&pb.at?`<span class="small muted">mis à jour ${new Date(pb.at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`:''}</div>${has?`<div class="pinrow">${pb.pins.map((p,i)=>`<figure><img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${added.has(p.img)?'<span class="small lchok">✓ Dans mon tableau</span>':`<button class="chip sm" data-act="ptadd" data-b="${b.id}" data-i="${i}">+ Mon tableau</button>`}</figure>`).join('')}</div>`:`<p class="small muted" style="margin:6px 0 0">${pb&&pb.err?esc(pb.err):'Tes dernières épingles arrivent dans quelques minutes (le tableau doit être public). Il faut que le service des notifications soit branché.'}</p>`}</div>`}
 /* ---------- Lumi : réponses en direct (streaming) ---------- */
 async function callClaudeStream(content,maxTok,opt,onText){opt=opt||{};if(aiProv()!=='claude'||!window.ReadableStream)return callClaude(content,maxTok,opt);const msgs=[{role:'user',content}];let out='';
  for(let turn=0;turn<4;turn++){const body={model:AIM[ST().aiModel]?AIM[ST().aiModel][0]:AIM.haiku[0],max_tokens:maxTok,output_config:{effort:'low'},messages:msgs,stream:true};if(opt.web)body.tools=[{type:'web_search_20260318',name:'web_search',max_uses:3}];
@@ -3526,10 +3546,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'abosug':liAdd(AB,'l',{t:b.dataset.v,p:+b.dataset.p||'',f:'mois',next:''});render();break;
  case'ctmv':updc(CT,x=>{const y=(x.ideas||[]).find(z=>z.id===b.dataset.id);if(!y)return;const i=CST.findIndex(c=>c[0]===(y.st||'idee'));const n=Math.max(0,Math.min(3,i+(+b.dataset.n)));y.st=CST[n][0];if(y.st==='publie'&&!y.d){y.d=TODAY();petals()}});render();break;
  case'ctai':chatGo(()=>lchAsk('Donne-moi 5 idées de vidéos TikTok faciles à tourner cette semaine, en lien avec mes passions et mes projets (cosplay, dessin, animés, chant…), et ajoute-les à mes idées de contenu.'));break;
- case'pinadd':{const pb=D['pinb-'+b.dataset.b];const pin=pb&&pb.pins[+b.dataset.i];if(!pin)break;const k='v-'+uid();D[k]={b:b.dataset.b,data:pin.img,note:pin.t||'',at:Date.now(),src:pin.link||''};save(k);toast('Ajoutée à ton tableau ✦');render();break}
+ case'ptadd':{const pb=D['pinb-'+b.dataset.b];const pin=pb&&pb.pins[+b.dataset.i];if(!pin)break;const k='v-'+uid();D[k]={b:b.dataset.b,data:pin.img,note:pin.t||'',at:Date.now(),src:pin.link||''};save(k);toast('Ajoutée à ton tableau ✦');render();break}
  case'lchundo':lchUndoDo(+b.dataset.at);break;
  case'lchmode':{const i=LMODES.findIndex(m=>m[0]===lchMode()[0]);const n=LMODES[(i+1)%LMODES.length];setS(x=>{x.lchMode=n[0]});render();toast('Mode '+n[1]);break}
  case'lchpin':{const m=(D[b.dataset.k]||{}).m||[];const x=m[+b.dataset.i];if(!x)break;const L=(D.lpin||{}).l||[];if(L.some(y=>y.at===x.at)){D.lpin={l:L.filter(y=>y.at!==x.at)};toast('Retirée des épingles')}else{L.push({id:uid(),at:x.at,t:x.t});D.lpin={l:L.slice(-100)};toast('Épinglée ✦')}save('lpin');lchRefresh();break}
+ case'maplook':{const v=b.dataset.v;setS(x=>x.mapLook=v);const w=$('.mapw');if(w)w.className='mapw look-'+v;document.querySelectorAll('[data-act=maplook]').forEach(c=>c.classList.toggle('on',c===b));break}
  case'lpindel':D.lpin={l:lpins().filter(y=>y.id!==b.dataset.id)};save('lpin');render();break;
  case'lchdeep':setS(x=>{x.lchDeep=x.lchDeep===false});render();break;
  case'lchedt':{const t=$('#lchIn');if(t)t.value='Voici mon emploi du temps : ajoute chaque cours à mon planning (avec la répétition chaque semaine jusqu’à la fin du semestre).';state.lchEdt=1;pick('lchphoto');break}
