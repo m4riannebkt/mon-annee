@@ -25,3 +25,4 @@ jobs:
         working-directory: notifs
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}

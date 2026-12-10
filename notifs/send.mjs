@@ -51,9 +51,52 @@ async function pinterest(docs) {
     console.log('Pinterest', b.id, pins.length, err);
   }
 }
+const NT = process.env.NOTION_TOKEN;
+const NH = { Authorization: 'Bearer ' + NT, 'Notion-Version': '2022-06-28' };
+function rt(a) { return (a || []).map(x => x.plain_text || '').join(''); }
+async function nBlocks(id, depth, out) {
+  let cursor = '';
+  for (let i = 0; i < 10; i++) {
+    const r = await fetch(`https://api.notion.com/v1/blocks/${id}/children?page_size=100${cursor ? '&start_cursor=' + cursor : ''}`, { headers: NH });
+    if (!r.ok) throw new Error(r.status === 404 ? 'Page introuvable : partage-la avec ton intégration Lumiii (… › Connexions).' : 'Notion ' + r.status);
+    const j = await r.json();
+    for (const b of j.results || []) {
+      const v = b[b.type] || {};
+      let t = rt(v.rich_text);
+      if (b.type === 'to_do') t = (v.checked ? '[x] ' : '[ ] ') + t;
+      else if (/^heading/.test(b.type)) t = '## ' + t;
+      else if (/list_item$/.test(b.type)) t = '- ' + t;
+      else if (b.type === 'child_page') t = '# ' + (v.title || '');
+      else if (b.type === 'child_database') t = '(base de données) ' + (v.title || '');
+      if (t) out.push('  '.repeat(Math.max(0, 2 - depth)) + t);
+      if (b.has_children && depth > 0 && b.type !== 'child_page' && out.join('\n').length < 60000) await nBlocks(b.id, depth - 1, out);
+    }
+    if (!j.has_more) break; cursor = j.next_cursor;
+  }
+}
+async function notion(docs) {
+  if (!NT) return;
+  const st = await docs.doc('settings').get();
+  const pages = ((st.exists && st.data().v && st.data().v.notionPages) || []).filter(p => p && /^[0-9a-f]{32}$/.test(p.id));
+  for (const pg of pages.slice(0, 15)) {
+    const ref = docs.doc('notion-' + pg.id);
+    const cur = await ref.get();
+    const cv = cur.exists && cur.data().v;
+    if (cv && now - (cv.at || 0) < 30 * 60 * 1000 && !pg.force) continue;
+    let title = '', text = '', err = '';
+    try {
+      const r = await fetch('https://api.notion.com/v1/pages/' + pg.id, { headers: NH });
+      if (r.ok) { const j = await r.json(); const tp = Object.values(j.properties || {}).find(x => x.type === 'title'); title = tp ? rt(tp.title) : ''; }
+      const out = []; await nBlocks(pg.id, 2, out); text = out.join('\n').slice(0, 80000);
+    } catch (e) { err = String(e.message || e).slice(0, 200); }
+    await ref.set({ v: { id: pg.id, title: title || (cv && cv.title) || 'Page Notion', text, err, at: now }, u: now, s: admin.firestore.FieldValue.serverTimestamp() });
+    console.log('Notion', pg.id, text.length, err);
+  }
+}
 for (const u of users) {
   const docs = u.collection('docs');
   try { await pinterest(docs); } catch (e) { console.log('Pinterest erreur', e.message); }
+  try { await notion(docs); } catch (e) { console.log('Notion erreur', e.message); }
   const kref = docs.doc('pushkey');
   const k = await kref.get();
   if (!k.exists || !k.data().v || k.data().v.k !== vapid.publicKey) {
