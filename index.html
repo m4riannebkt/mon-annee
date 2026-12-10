@@ -948,33 +948,15 @@ const M=(t,prix)=>({id:uid(),t,prix,ok:false});
 function G(o){return Object.assign({id:uid(),star:false,type:'projet',cat:'loisirs',imp:3,why:'',due:'',time:'',steps:[],mat:[],extra:0,target:0,dep:[],res:[],ideas:[],rem:{on:false,freq:'hebdo',day:1,h:'19:00',msg:''},notes:''},o)}
 function seeds(){
  const g=[
- G({o:1,star:true,t:"M'améliorer en dessin",cat:'art',type:'approfondir',imp:5,why:"Dessiner me rend heureuse, et je veux voir mes progrès au fil de l'année.",due:'2027-12-31',time:'15 min par jour',steps:[S('Faire un croquis de 10 min',10),S('Dessiner mon OC Haikyuu',60),S('Apprendre une technique de peinture',30),S('Faire les emojis du serveur',45),S('Dessiner le merch du serveur',90),S('Finir un dessin digital',60)],mat:[M('Carnet de croquis',12),M('Aquarelle de base',35),M('Tablette graphique (entrée de gamme)',90)],ideas:['Dessiner mon OC Haikyuu','Merch pour le serveur','Emojis pour le serveur','Peindre mieux','Dessin digital']}),
- G({o:2,star:true,t:'Tirer des revenus de mon contenu',cat:'contenu',type:'projet',imp:4,why:"Partager ce que j'aime et en faire une petite source de revenus.",due:'2027-12-31',time:'2 à 3 h par semaine',steps:[S('Créer le compte « Marianne is upgrading »',15),S('Choisir 3 thèmes de vidéos',15),S('Apprendre les bases du montage',45),S('Poster un projet artistique',20),S('Poster une recette',30),S('Poster une vidéo humour',30),S('Poster 1 vidéo par semaine pendant 1 mois',30)],mat:[M('Micro-cravate',25),M('Petite lumière LED',30)],ideas:['Projets artistiques','Mes recettes','Vidéos humour']}),
- G({o:3,star:true,t:'Approfondir ma culture',cat:'culture',type:'approfondir',imp:4,why:'Apprendre, comprendre le monde, lire plus.',due:'2027-12-31',time:'20 min par jour',steps:[S('Choisir un manga à lire ce mois-ci',5),S('Lire 20 pages',20),S('Regarder un documentaire',60),S('Visiter un musée ou une expo',120),S('Noter 3 choses apprises',10)],mat:[M('Carte de bibliothèque',15)],ideas:['Lire plus de mangas','Lecture']}),
- G({o:4,star:true,t:'Savoir en quoi je crois',cat:'soi',type:'approfondir',imp:4,why:"Comprendre ce en quoi je crois, et me sentir alignée.",due:'2027-12-31',time:'À mon rythme',steps:[S('Écrire ce qui compte pour moi',15),S('Écrire mes valeurs en 5 mots',10),S('Lire un livre sur le sujet',30),S("En parler avec quelqu'un de confiance",30)],mat:[M('Joli carnet',10)]}),
- G({o:5,star:true,t:'Apprendre à coudre et crafter mes cosplays',cat:'couture',type:'apprendre',imp:5,why:'Créer mes cosplays de mes propres mains.',due:'2027-12-31',time:'2 h par semaine',steps:[S('Choisir mon premier cosplay',15),S('Regarder un tuto couture débutant',20),S('Coudre un premier petit projet',60),S("Faire l'étui de ma télécommande",60),S('Coudre une pièce de cosplay',120),S('Porter mon cosplay',60)],mat:[M('Machine à coudre débutant',150),M('Kit couture (aiguilles, fils, ciseaux)',25),M('Tissus',40),M('Crafting (mousse EVA, colle)',35)],ideas:["Étui pour ma télécommande (la coque est cassée)",'Crafting']}),
- G({o:6,star:true,t:'Réussir mon année et passer en L2',cat:'etudes',type:'projet',imp:5,why:'Enfin passer en L2, je le mérite.',due:'2027-06-30',time:'25 min par jour',steps:[S('Faire mon planning de révisions',20),S('Réviser 25 min chaque jour cette semaine',25),S('Rendre tous mes devoirs à temps',30),S('Préparer les partiels du semestre 1',60),S('Valider le semestre 1',30),S('Valider le semestre 2',30)],mat:[M('Fournitures',30)]}),
- G({o:7,star:true,t:'Perdre 30 kg avant juillet',cat:'sante',type:'projet',imp:5,why:"Mon objectif, c'est 30 kg, et je m'y tiens. Mais sans pression : -10 kg, c'est déjà une victoire.",due:'2027-07-01',time:'Chaque jour, un petit pas',steps:[S('-5 kg',0),S('-10 kg : déjà une victoire !',0),S('-15 kg',0),S('-20 kg',0),S('-25 kg',0),S('-30 kg',0)],mat:[M('Baskets confortables',60),M('Gourde',15)],ideas:['Marcher 20 min','Sport que j’aime','Boire de l’eau','Des repas que j’aime']}),
- G({o:8,star:true,t:'Enfin apprendre à économiser',cat:'argent',type:'apprendre',imp:5,why:'Être sereine avec mon argent et pouvoir m’offrir mes projets.',due:'2027-12-31',time:'10 min par semaine',target:500,steps:[S('Noter mes dépenses pendant 1 semaine',10),S('Choisir un montant à mettre de côté par mois',10),S('Ouvrir un livret d’épargne',20),S('Mettre 10 € de côté',5),S('Tenir 3 mois d’épargne',10)],ideas:['Gérer mon argent']}),
- G({o:9,star:true,t:'Avoir le permis',cat:'voyage',type:'projet',imp:5,why:'Être libre de bouger où je veux.',due:'2027-12-31',time:'20 min de code par jour',steps:[S("M'inscrire en auto-école",30),S('Réviser le code 20 min',20),S("Passer l'examen du code",60),S('Premières heures de conduite',60),S('Passer le permis',60)],mat:[M('Auto-école, code + 20 h (estimation)',1800)],ideas:['Réviser le code']}),
- G({o:10,star:true,t:"Faire un voyage à l'étranger",cat:'voyage',type:'projet',imp:4,why:'Découvrir un autre pays, me faire un souvenir pour la vie.',due:'2027-12-31',time:'Une à deux semaines',steps:[S('Choisir la destination',20),S('Vérifier mon passeport',30),S('Fixer mon budget',15),S('Réserver le transport',30),S('Réserver le logement',30),S('Partir !',0)],mat:[M('Transport',350),M('Logement',450),M('Activités et repas',400)]}),
- G({o:11,t:'Apprendre le chinois',cat:'langues',type:'apprendre',imp:3,steps:[S('Apprendre 10 caractères',15),S('Faire 5 min d’appli par jour',5)],mat:[M('Manuel débutant',20)]}),
- G({o:12,t:'Être un peu forte en maths',cat:'etudes',type:'approfondir',imp:3,steps:[S('Refaire un exercice que j’ai raté',20)]}),
- G({o:13,t:'Me familiariser avec mon TDAH',cat:'bienetre',type:'approfondir',imp:4,steps:[S('Lire un article sur le TDAH chez les femmes',20),S('Tester une astuce par semaine',10),S('En parler avec mon médecin',30)]}),
- G({o:14,t:'Le montage vidéo',cat:'contenu',type:'apprendre',imp:3,steps:[S('Monter une vidéo de 30 secondes',30)]}),
- G({o:15,t:'Le dessin digital',cat:'art',type:'apprendre',imp:4,steps:[S('Tester les pinceaux de mon appli',15)]}),
- G({o:16,t:'Techniques de peinture',cat:'art',type:'approfondir',imp:3,steps:[S('Faire un dégradé à l’aquarelle',15)]}),
- G({o:17,t:'Écriture',cat:'art',type:'approfondir',imp:3,steps:[S('Écrire une page',15)]}),
- G({o:18,t:'Crafting',cat:'couture',type:'apprendre',imp:3,steps:[S('Faire un petit accessoire',45)]}),
- G({o:19,t:'Sport',cat:'sante',type:'approfondir',imp:4,steps:[S('Marcher 20 min',20),S('Essayer un cours de sport',60)]}),
- G({o:20,t:'Chanter',cat:'loisirs',type:'passion',imp:3}),
- G({o:21,t:'Lecture et mangas',cat:'culture',type:'passion',imp:3}),
- G({o:22,t:'Regarder des animes',cat:'loisirs',type:'passion',imp:2}),
- G({o:23,t:'Faire des vidéos TikTok',cat:'contenu',type:'maitrise',imp:3})];
+ G({o:1,star:true,t:'Apprendre quelque chose de nouveau',cat:'art',type:'apprendre',imp:4,why:'Écris ici pourquoi ça compte pour toi.',due:'2027-12-31',time:'15 min par jour',steps:[S('Choisir ce que je veux apprendre',10),S('Trouver un tuto ou un cours',15),S('Pratiquer 15 min',15),S('Montrer mon progrès à quelqu’un',10)],mat:[M('Petit matériel pour commencer',20)]}),
+ G({o:2,star:true,t:'Mettre de l’argent de côté',cat:'argent',type:'apprendre',imp:4,why:'Pouvoir m’offrir mes projets sereinement.',due:'2027-12-31',time:'10 min par semaine',target:300,steps:[S('Noter mes dépenses pendant 1 semaine',10),S('Choisir un montant par mois',10),S('Mettre 10 € de côté',5)]}),
+ G({o:3,star:true,t:'Prendre soin de moi',cat:'bienetre',type:'projet',imp:5,why:'Me sentir bien dans ma tête et dans mon corps.',due:'2027-12-31',time:'Un petit pas par jour',steps:[S('Marcher 20 min',20),S('Boire assez d’eau aujourd’hui',0),S('Me coucher plus tôt un soir',0)]}),
+ G({o:4,t:'Une passion à garder',cat:'loisirs',type:'passion',imp:3}),
+ G({o:5,t:'Un talent à approfondir',cat:'culture',type:'approfondir',imp:3,steps:[S('Faire une petite séance de 15 min',15)]})];
  const d={};g.forEach(x=>d['g-'+x.id]=x);
  const t=TODAY(),mk=TODAY().slice(0,7);
- const code=g[8],des=g[0];
- d['p-'+mk]={ev:[{id:uid(),d:t,t:'18:30',dur:20,title:'Réviser le code',g:code.id,done:false},{id:uid(),d:t,t:'21:00',dur:15,title:'Croquis du soir',g:des.id,done:false},{id:uid(),d:addDays(t,1),t:'10:00',dur:25,title:'Révisions',g:g[5].id,done:false}].filter(e=>e.d.slice(0,7)===mk)};
+ const code=g[0],des=g[2];
+ d['p-'+mk]={ev:[{id:uid(),d:t,t:'18:30',dur:20,title:'Pratiquer 15 min',g:code.id,done:false},{id:uid(),d:t,t:'21:00',dur:15,title:'Marcher un peu',g:des.id,done:false},{id:uid(),d:addDays(t,1),t:'10:00',dur:25,title:'Mettre 10 € de côté',g:g[1].id,done:false}].filter(e=>e.d.slice(0,7)===mk)};
  d.settings=defaults();
  return d;
 }
@@ -1042,8 +1024,8 @@ function startSync(){COL=firebase.firestore().collection('users').doc(fuser.uid)
   if(s.metadata.fromCache&&!confirmed)return;
   if(!confirmed){confirmed=true;
    if(s.empty){serverEmpty=true;if(!SEEDED){pushedAll=true;Object.keys(D).forEach(k=>!LOCAL(k)&&push(k))}}
-   else{SEEDED=false;const r=mergeServer(s.docs);D=r;if(!D.settings)D.settings=defaults();for(const k of [...dirty])push(k)}
-   setSync('ok');cacheLocal();softRender();return}
+   else{if(localStorage.getItem('vb-owner')!==fuser.uid){dirty.clear();LU={};Object.keys(timers).forEach(k=>clearTimeout(timers[k]));try{localStorage.setItem('vb-lu','{}');localStorage.removeItem('vb-pend')}catch(e){}}SEEDED=false;const r=mergeServer(s.docs);D=r;if(!D.settings)D.settings=defaults();for(const k of [...dirty])push(k)}
+   try{localStorage.setItem('vb-owner',fuser.uid)}catch(e){}setSync('ok');cacheLocal();softRender();return}
   let ch=false;s.docChanges().forEach(c=>{if(c.doc.metadata.hasPendingWrites)return;const k=c.doc.id;if(dirty.has(k)||writing[k])return;if(LU[k])return;if(c.type==='removed')delete D[k];else D[k]=c.doc.data().v;ch=true});
   if(ch){cacheLocal();softRender()}
  },e=>setSync('err'))}
@@ -1741,7 +1723,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'madd':{const k='j-'+state.jDay;D[k]=D[k]||{};upd(k,j=>{j.meals=j.meals||[];j.meals.push({id:uid(),m:b.dataset.v,txt:'',love:false})});render();setTimeout(()=>{const ins=document.querySelectorAll('[data-meal]');ins[ins.length-1]&&ins[ins.length-1].focus()},30);break}
  case'mlove':{const k='j-'+state.jDay;upd(k,j=>{const m=j.meals.find(x=>x.id===id);m.love=!m.love});render();break}
  case'mdel':{const k='j-'+state.jDay;upd(k,j=>j.meals=j.meals.filter(x=>x.id!==id));render();break}
- case'kcal':{const k='j-'+state.jDay;const j=D[k];const out=$('#kcalOut');txt(out,'Je fais une estimation douce…');try{const r=await claudeJSON(`Estime approximativement l'apport calorique total d'une journée à partir de ce qu'elle a mangé. Donne une fourchette arrondie à la cinquantaine, sans jugement ni conseil de restriction, et un petit mot chaleureux et encourageant (elle vise une perte de poids en douceur et n'aime pas compter). Repas : ${j.meals.map(m=>m.m+' : '+m.txt).join(' ; ')}. Réponds uniquement en JSON : {"min":nombre,"max":nombre,"mot":"..."}`,'quick');upd(k,x=>x.kcal={min:Math.round(num(r.min)),max:Math.round(num(r.max)),mot:String(r.mot||'')});render()}catch(err){txt(out,aiErr(err))}break}
+ case'kcal':{const k='j-'+state.jDay;const j=D[k];const out=$('#kcalOut');txt(out,'Je fais une estimation douce…');try{const r=await claudeJSON(`Estime approximativement l'apport calorique total d'une journée à partir de ce qu'elle a mangé. Donne une fourchette arrondie à la cinquantaine, sans jugement ni conseil de restriction, et un petit mot chaleureux et encourageant. Repas : ${j.meals.map(m=>m.m+' : '+m.txt).join(' ; ')}. Réponds uniquement en JSON : {"min":nombre,"max":nombre,"mot":"..."}`,'quick');upd(k,x=>x.kcal={min:Math.round(num(r.min)),max:Math.round(num(r.max)),mot:String(r.mot||'')});render()}catch(err){txt(out,aiErr(err))}break}
  case'stk':addStkToPage(b.dataset.v,1);state.deco=true;render();break;
  case'tri':{const v=b.dataset.v;setS(s=>{s.hide=s.hide||[];const i=s.hide.indexOf(v);if(i<0)s.hide.push(v);else s.hide.splice(i,1)});render();break}
  case'tritab':state.triTab=b.dataset.v;render();break;
