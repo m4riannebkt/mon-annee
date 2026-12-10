@@ -205,7 +205,12 @@ main{padding:0 max(4vw,16px) 120px;max-width:1240px;margin:0 auto}
 #wall{position:fixed;inset:0;z-index:-1;background-color:var(--bg);background-position:center;pointer-events:none}
 #wall::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--veil,0)}
 .logo img{width:42px;height:42px;object-fit:contain}
-.logo{background:var(--card);padding:4px 14px 4px 6px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line)}
+.logo{position:relative;isolation:isolate;flex-shrink:0;white-space:nowrap;padding:6px 18px 6px 10px;transition:transform .2s}.logo:active{transform:scale(.96)}.logo img{filter:drop-shadow(0 2px 4px rgba(150,60,100,.35));animation:lgTw 4s ease-in-out infinite}@keyframes lgTw{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.06)}}
+#logoTxt{letter-spacing:.5px;background:linear-gradient(100deg,#c2547e,#e58fae 45%,#c99a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg-patch{background:var(--card);border-radius:20px;box-shadow:0 0 0 2px #f3c3d3,0 4px 12px rgba(150,60,100,.15)}.lg-patch::after{content:'';position:absolute;inset:4px;border:1.5px dashed #e58fae;border-radius:16px;pointer-events:none}
+.lg-ticket{background:radial-gradient(circle at 0 0,transparent 9px,var(--card) 9.5px) top left,radial-gradient(circle at 100% 0,transparent 9px,var(--card) 9.5px) top right,radial-gradient(circle at 0 100%,transparent 9px,var(--card) 9.5px) bottom left,radial-gradient(circle at 100% 100%,transparent 9px,var(--card) 9.5px) bottom right;background-size:51% 51%;background-repeat:no-repeat;filter:drop-shadow(0 0 1.2px #c99a3c) drop-shadow(0 0 .6px #c99a3c) drop-shadow(0 4px 8px rgba(120,80,20,.15));padding:8px 22px 8px 14px}
+.lg-nuage{background:var(--card);border-radius:40px 46px 38px 44px/30px 34px 30px 36px;box-shadow:0 4px 14px rgba(120,150,200,.25)}.lg-nuage::before,.lg-nuage::after{content:'';position:absolute;background:var(--card);border-radius:50%;z-index:-1}.lg-nuage::before{width:34px;height:30px;top:-9px;left:28%}.lg-nuage::after{width:26px;height:24px;top:-6px;left:52%}
+.lg-libre{background:none;box-shadow:none}.lg-libre #logoTxt{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 2px #fff)}
 nav.main{background:var(--card);border-radius:999px;padding:3px;box-shadow:0 0 0 1.5px var(--line)}
 nav.main img,.bnav img{width:36px;height:36px;object-fit:contain;transition:transform .2s}
 nav.main a:hover img{transform:rotate(-8deg) scale(1.08)}
@@ -316,6 +321,7 @@ nav.main a:hover img{transform:rotate(-8deg) scale(1.08)}
 .smini{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;border-radius:18px;background:var(--card,#fff8);text-decoration:none;color:inherit;box-shadow:0 2px 10px #0001}.smini .smi{font-size:26px}.smini .smt{flex:1;display:flex;flex-direction:column;gap:4px}.smbar{display:block;height:8px;border-radius:8px;background:#0000000f;overflow:hidden}.smbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f7a8c4,#f2c46d);transition:width .6s}
 .fr-cam .frbox{position:relative;width:100%;overflow:hidden}.fr-cam .phw{position:absolute;overflow:hidden;z-index:0;border-radius:3px}.fr-cam .phw .ph,.pic .fr-cam .phw .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}.fr-cam.under .phw{z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.2)}.fr-cam .frbox .fr,.pic .fr-cam .frbox .fr{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .pww{position:relative}.pww input{padding-right:46px;width:100%}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer;padding:4px 6px;line-height:1}
+.mde{display:none}@media (max-width:480px){.mdw{display:none}.mde{display:inline}}
 .bellw{position:relative;flex:none;margin-left:auto}
 .bell{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}
 .bell img{width:44px;height:44px;border-radius:50%;box-shadow:0 3px 10px rgba(60,40,120,.25);animation:bspin 14s linear infinite}
@@ -404,7 +410,7 @@ nav.main a:hover img{transform:rotate(-8deg) scale(1.08)}
 .goal .row .small{font-size:12px}
 @media (max-width:500px){.mimg{width:50px;height:50px}.cds .cd{width:40px}.cds .cd img{width:38px;height:38px}.music .cds{gap:4px}}
 @media (max-width:860px){.modes{margin-left:auto}}
-@media (max-width:420px){#logoTxt{display:none}.logo{padding:4px}}
+@media (max-width:420px){.logo{font-size:19px;padding-left:6px;padding-right:12px}.logo img{width:34px;height:34px}}
 nav.main a.on{background:color-mix(in srgb,var(--pink) 45%,var(--card));box-shadow:none}
 /* ---------- v2.1 ---------- */
 body{font-family:var(--body,'Poppins'),system-ui,sans-serif}
@@ -675,7 +681,7 @@ h1 .ltw:nth-child(odd){transform:rotate(-4deg)}h1 .ltw:nth-child(even){transform
 </svg>
 
 <header class="top">
- <a class="logo" href="#accueil"><img src="img/home.webp" alt=""><span id="logoTxt">Mon année 2027</span></a>
+ <a class="logo" id="logo" href="#accueil"><img src="img/etoile-irisee-02.webp" alt=""><span id="logoTxt">Lumiii</span></a>
  <nav class="main" id="nav"></nav>
  <div class="bellw" id="bellw"></div>
  <div class="modes" id="modes" role="group" aria-label="Clair ou sombre"></div>
@@ -1084,7 +1090,7 @@ const VIEWS=[['accueil','Accueil','i-home'],['objectifs','Objectifs','i-folder']
 const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)||h==='proches'||h==='bilan'?h:'accueil'};
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'fait',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
-function render(){try{if(D.settings)migrateRw()}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=navHTML(false);$('#logoTxt').textContent=titleTxt();document.title=titleTxt();$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}">${n}</button>`).join('');
+function render(){try{if(D.settings)migrateRw()}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=navHTML(false);$('#logoTxt').textContent='Lumiii';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair','☀️'],['auto','Auto','✨'],['sombre','Sombre','🌙']].map(([m,n,e])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde">${e}</span></button>`).join('');
  const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,perso:vPerso,proches:vProches,bilan:vBilan}[v])();
  after(v)}
 let pendingRender=false;
@@ -1500,7 +1506,7 @@ function vPerso(){const st=ST();const mine=w=>Object.keys(D).filter(k=>/^(loc-)?
  if(cfg)sync+=`<div><button class="chip" data-act="fbreset" style="margin-top:10px">Changer de configuration</button></div>`;
  const lay=[['ecran','Écran d’accueil','Tes objets en icônes, comme sur un téléphone'],['tableau','Tableau','Bannière, puis deux colonnes'],['carnet','Carnet','Tout sur une colonne, comme un journal']];
  return`<div class="row between page-title"><h2>Personnaliser</h2></div>
- <div class="stack"><section class="card"><h3>Clair ou sombre</h3><div class="row" style="margin-top:8px">${[['clair','Clair'],['auto','Comme mon appareil'],['sombre','Sombre']].map(([k,n])=>`<button class="chip ${(st.mode||'auto')===k?'on':''}" data-act="mode" data-v="${k}">${n}</button>`).join('')}</div>
+ <div class="stack"><section class="card"><h3>Mon logo</h3><p class="small muted">Le petit cadre de « Lumiii » en haut de l’écran.</p><div class="row" style="margin-top:8px;flex-wrap:wrap">${[['patch','Patch brodé'],['ticket','Étiquette dorée'],['nuage','Nuage'],['libre','Sans cadre']].map(([k,n])=>`<button class="chip ${(st.logoStyle||'patch')===k?'on':''}" data-act="logost" data-v="${k}">${n}</button>`).join('')}</div></section><section class="card"><h3>Clair ou sombre</h3><div class="row" style="margin-top:8px">${[['clair','Clair'],['auto','Comme mon appareil'],['sombre','Sombre']].map(([k,n])=>`<button class="chip ${(st.mode||'auto')===k?'on':''}" data-act="mode" data-v="${k}">${n}</button>`).join('')}</div>
  <h3 style="margin-top:18px">Ambiance des couleurs</h3><div class="theme-cards" style="margin-top:8px">${Object.keys(THEMES).map(tcard).join('')}</div>
  <label>Police des titres</label><div class="fonts">${Object.entries(TFONTS).filter(([k])=>!HID().includes('font:'+k)||(st.font||'fraunces')===k).map(([k,[f,n]])=>`<button class="fontb ${(st.font||'fraunces')===k?'on':''}" data-act="font" data-v="${k}"><b style="font-family:${f}">Mon année 2027</b><span>${n}</span></button>`).join('')}</div><div class="row" style="margin:10px 0"><button class="chip" data-act="fontadd">+ Importer ma police (.ttf, .otf)</button></div><label>Lettres roses pour les titres</label><div class="row">${[['','Aucune'],['titres','1re lettre des titres'],['gros','Gros titre en lettres'],['tout','Les deux']].map(([k,n])=>`<button class="chip ${(st.lettrine||'')===k?'on':''}" data-act="lettrine" data-v="${k}">${n}</button>`).join('')}</div><label>Police du texte (partout dans l'app)</label><div class="bfonts">${Object.entries(BFONTS).filter(([k])=>!HID().includes('bfont:'+k)||(st.body||'poppins')===k).map(([k,[f,n]])=>`<button class="bfb ${(st.body||'poppins')===k?'on':''}" style="font-family:${f}" data-act="bfont" data-v="${k}"><b>${n}</b><span>Faire un croquis de 10 min, puis réviser le code.</span></button>`).join('')}</div><label>Police manuscrite (petits mots doux)</label><div class="bfonts">${Object.entries(HFONTS).filter(([k])=>!HID().includes('hfont:'+k)||(st.hand||'dancing')===k).map(([k,[f,n]])=>`<button class="bfb ${(st.hand||'dancing')===k?'on':''}" data-act="hfont" data-v="${k}"><span style="font-family:${f};font-size:22px;color:var(--a1)">Une fleur à la fois</span><b style="font-size:11px">${n}</b></button>`).join('')}</div></section>
  <section class="card"><h3>Disposition de l'accueil</h3><div class="lays">${lay.map(([k,n,d])=>`<button class="lay ${(st.layout||'ecran')===k?'on':''}" data-act="layout" data-v="${k}"><i class="lay-${k}"></i><b>${n}</b><span class="small muted">${d}</span></button>`).join('')}</div></section>
@@ -1781,6 +1787,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'lstyle':setS(s=>s.listStyle=b.dataset.v);render();break;
  case'frame':setS(s=>s.frame=b.dataset.v);render();break;
  case'bfont':setS(s=>s.body=b.dataset.v);render();break;
+ case'logost':setS(s=>s.logoStyle=b.dataset.v);render();break;
  case'mode':setS(s=>s.mode=b.dataset.v);render();break;
  case'layout':setS(s=>s.layout=b.dataset.v);render();break;
  case'wall':{const w=b.dataset.w;setS(s=>{s[w==='tel'?'wallTel':'wallOrdi']=b.dataset.v;s.wallRandom=false});wallPick={};render();break}
