@@ -1744,7 +1744,7 @@ const focusAll=()=>Object.keys(D).filter(k=>k.startsWith('f-')&&D[k]).flatMap(k=
 const events=m=>((D['p-'+m]||{}).ev)||[];
 function sportDays(since){const set=new Set((ST().sportLog||[]).filter(d=>d>since));Object.keys(D).filter(k=>k.startsWith('p-')&&D[k]).forEach(k=>(D[k].ev||[]).forEach(e=>{if(e.kind==='sport'&&e.done&&e.d>since)set.add(e.d)}));return[...set]}
 const RW2=[{t:'Un fast-food',cost:40,sport:3,rep:true},{t:'Un bubble tea',cost:30,sport:2,rep:true},{t:'Un nouveau manga',cost:150},{t:'Une nouvelle perruque pour mon cosplay',cost:400},{t:'Des nouveaux vêtements',cost:500},{t:'Une paire de chaussures',cost:600}];
-function migrateChat(){const s0=ST();if(s0.lchV2)return;setS(s=>{s.lchV2=1;s.lchWin='app';s.lchPix=false;if(!s.lchBg||/^g:/.test(s.lchBg))s.lchBg='g:app'})}
+function migrateChat(){const s0=ST();if(!s0.lchV3)setS(s=>{s.lchV3=1;s.lchVoice=false});if(s0.lchV2)return;setS(s=>{s.lchV2=1;s.lchWin='app';s.lchPix=false;if(!s.lchBg||/^g:/.test(s.lchBg))s.lchBg='g:app'})}
 function migrateRw(){if(ST().rw2)return;setS(s=>{s.rw2=1;RW2.forEach(r=>{if(!s.rewards.some(x=>x.t.toLowerCase()===r.t.toLowerCase()))s.rewards.push({id:uid(),got:false,...r})})})}
 function points(){const st=goals().reduce((a,g)=>a+(g.steps||[]).filter(s=>s.done).length,0);
  const fm=focusAll().reduce((a,s)=>a+num(s.min),0);const dep=goals().reduce((a,g)=>a+(g.dep||[]).length,0)+wishes().reduce((a,w)=>a+(w.dep||[]).length,0);
@@ -2654,7 +2654,7 @@ async function lchAsk(userText,opt){opt=opt||{};if(!apiKey()){if(opt.silent||!us
   const mAdd=Array.isArray(o.souvenirs)?lmemAdd(o.souvenirs.slice(0,4)):0;if(Array.isArray(o.oublier)&&o.oublier.length)lmemSave(m=>{m.f=m.f.filter(x=>!o.oublier.some(y=>String(y).trim().toLowerCase()===x.t.toLowerCase()))});
   const dep=(Array.isArray(o.depenses)?o.depenses:[]).filter(x=>x&&num(x.a)>0).slice(0,8).map(x=>({n:String(x.n||'Dépense').slice(0,60),a:Math.round(num(x.a)*100)/100}));
   const msg=o.message&&o.message.texte?{pour:String(o.message.pour||''),texte:String(o.message.texte)}:null;
-  state.lchTypeAt=0;const __at=Date.now();state.lchTypeAt=__at;lchPush({at:__at,r:'l',mem:mAdd||undefined,t:o.texte||'…',ev:ev.length?ev:undefined,dep:dep.length?dep:undefined,rec:rec||undefined,msg:msg||undefined,auto:opt.silent?1:0});petReact('happy','jump',1200);if(!opt.silent&&(ST().lchVoice||opt.voc))lchSpeak(o.texte)}
+  state.lchTypeAt=0;const __at=Date.now();state.lchTypeAt=__at;lchPush({at:__at,r:'l',mem:mAdd||undefined,t:o.texte||'…',ev:ev.length?ev:undefined,dep:dep.length?dep:undefined,rec:rec||undefined,msg:msg||undefined,auto:opt.silent?1:0});petReact('happy','jump',1200);if(!opt.silent&&ST().lchVoice)lchSpeak(o.texte)}
  catch(err){lchPush({r:'l',t:aiErr(err),err:1})}
  finally{lchBusy=false;state.lchTyping=false;lchRefresh();setTimeout(lmemSummarize,4000)}}
 function lchMarkShown(){const ms=lchMsgs();state.lchShown=Math.max(state.lchShown||0,...ms.map(m=>m.at),0)}
