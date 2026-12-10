@@ -1124,7 +1124,7 @@ const VIEWS=[['accueil','Accueil','i-home'],['objectifs','Objectifs','i-folder']
 const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)||h==='proches'||h==='bilan'?h:'accueil'};
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'fait',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
-function render(){try{if(D.settings)migrateRw()}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=navHTML(false);$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair','☀️'],['auto','Auto','✨'],['sombre','Sombre','🌙']].map(([m,n,e])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde">${e}</span></button>`).join('');
+function render(){try{if(D.settings)migrateRw()}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=navHTML(false);{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair','☀️'],['auto','Auto','✨'],['sombre','Sombre','🌙']].map(([m,n,e])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde">${e}</span></button>`).join('');
  const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,perso:vPerso,proches:vProches,bilan:vBilan}[v])();
  after(v)}
 let pendingRender=false;
@@ -1834,7 +1834,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'frame':setS(s=>s.frame=b.dataset.v);render();break;
  case'bfont':setS(s=>s.body=b.dataset.v);render();break;
  case'metp':e.preventDefault();state.metp=!state.metp;state.bell=false;$('#metw').innerHTML=state.metp?metPanel():'';if(state.metp)meteoLoad(false);break;
- case'appicon':setAppIcon(+b.dataset.v);render();toast('Icône choisie ✨ Ajoute Lumiii à ton écran d’accueil pour la voir.');break;
+ case'appicon':setAppIcon(+b.dataset.v);setS(s=>s.appIcon=+b.dataset.v);render();toast('Icône choisie ✨ Ajoute Lumiii à ton écran d’accueil pour la voir.');break;
  case'clockf':setS(s=>s.clock=b.dataset.v);render();break;
  case'logost':setS(s=>s.logoStyle=b.dataset.v);render();break;
  case'mode':{let v=b.dataset.v;if(innerWidth<=480&&b.closest('#modes')&&(ST().mode||'auto')===v){const o=['clair','auto','sombre'];v=o[(o.indexOf(v)+1)%3];toast(v==='clair'?'☀️ Mode clair':v==='sombre'?'🌙 Mode sombre':'✨ Comme mon appareil')}setS(s=>s.mode=v)}render();break;
