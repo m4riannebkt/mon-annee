@@ -1235,7 +1235,7 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 <header class="top">
  <div class="lgcol"><a class="logo" id="logo" href="#accueil"><img src="img/etoile-irisee-02.webp" alt=""><span id="logoTxt">Lumiii</span></a><div class="lgclk"><span id="lgClock"></span><span id="lgMet"></span></div><div class="metw" id="metw"></div></div>
  <nav class="main" id="nav"></nav>
- <button class="syncb" id="syncBtn" data-act="syncnow" aria-label="Synchroniser" title="Synchroniser"><span>🔄</span></button><div class="bellw" id="bellw"></div>
+ <button class="syncb" id="syncBtn" data-act="appsync" aria-label="Mettre à jour" title="Mettre à jour (synchro + nouvelle version)"><span>🔄</span></button><div class="bellw" id="bellw"></div>
  <div class="modes" id="modes" role="group" aria-label="Clair ou sombre"></div>
 </header>
 <main id="view"><p class="muted">Ton jardin se prépare…</p></main>
@@ -1695,6 +1695,9 @@ async function syncNow(full){const sb=document.getElementById('syncBtn');
  try{for(const k of [...dirty])push(k);if(!full&&syncMode==='delta'&&getSince()){const snap=await deltaQ().get({source:'server'});applyDelta(snap.docChanges());bumpSince(snap.docs)}else{const snap=await COL.get({source:'server'});D=mergeServer(snap.docs);bumpSince(snap.docs,true)}for(const k of [...dirty])push(k);if(!D.settings)D.settings=defaults();cacheLocal();setSync('ok');render();toast('Synchronisé ✨')}
  catch(e){setSync('err');const c=(e&&e.code)||'';toast(c==='permission-denied'?'Firebase refuse l’accès : publie les règles Firestore (étape 3d du guide).':(c==='not-found'||c==='failed-precondition'||/database|does not exist/i.test(e.message||''))?'La base Firestore n’est pas encore créée (étape 3d du guide).':c==='unavailable'?'Pas de connexion à internet pour le moment.':'Synchro impossible ('+(c||e.message||'erreur')+')')}
  sb&&setTimeout(()=>sb.classList.remove('spin'),600)}
+let BOOT_V='';async function swVer(){try{const t=await (await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text();const m=/const V='([^']+)'/.exec(t);return m?m[1]:''}catch(e){return''}}
+async function autoUpd(){if(location.protocol!=='https:')return;const v=await swVer();if(!v)return;if(!BOOT_V){BOOT_V=v;return}if(v!==BOOT_V){const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value){return}if(state.lchTyping||state.lchTypeAt||state.lchRec)return;toast('Nouvelle version de Lumiii, je mets à jour…');setTimeout(updateApp,1200)}}
+setTimeout(autoUpd,3000);setInterval(autoUpd,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){autoUpd();try{if(fbReady&&fuser)syncNow(false)}catch(e){}}});
 async function updateApp(){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}location.reload()}
 function mergeServer(docs){const nd={},su={};docs.forEach(d=>{const x=d.data();if(x.v==null)return;nd[d.id]=x.v;su[d.id]=x.u||0});
  Object.keys(D).forEach(k=>{if(LOCAL(k)){nd[k]=D[k];return}if(dirty.has(k)||LU[k]){nd[k]=D[k];dirty.add(k)}});
@@ -3442,6 +3445,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'garden':setS(s=>s.garden=!s.garden);render();break;
  case'syncnow':syncNow(b.dataset.v==='full');break;
  case'appupdate':updateApp();break;
+ case'appsync':{const sb=$('#syncBtn');if(sb)sb.classList.add('spin');try{if(fbReady&&fuser)await Promise.race([syncNow(false),new Promise(r=>setTimeout(r,4000))])}catch(err){}updateApp();break}
  case'ptab':state.pTab=b.dataset.v;render();scrollTo({top:0,behavior:'smooth'});break;
  case'fbsave':{const raw=$('#fbcfg').value;const o={};raw.replace(/["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g,(m,k,v)=>{o[k]=v;return m});if(!o.apiKey||!o.projectId){toast('Je ne trouve pas apiKey et projectId dans ce texte.');break}localStorage.setItem('vb-firebase',JSON.stringify(o));toast('Configuration enregistrée');setTimeout(()=>location.reload(),700);break}
  case'pwshow':{const i=$('#'+b.dataset.for);if(i){const sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?'🙈':'👁️';b.setAttribute('aria-label',sh?'Cacher':'Voir')}break}
