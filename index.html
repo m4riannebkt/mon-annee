@@ -1007,7 +1007,7 @@ async function syncNow(){const sb=document.getElementById('syncBtn');
  if(!fuser){toast('Connecte-toi ici avec ton e-mail pour retrouver tes données 🌸');location.hash='perso';setTimeout(()=>{const e=document.getElementById('fbe');if(e){e.scrollIntoView({block:'center'});e.focus()}},400);return}
  sb&&sb.classList.add('spin');
  try{for(const k of [...dirty])push(k);const snap=await COL.get({source:'server'});const nd={};snap.docs.forEach(d=>nd[d.id]=d.data().v);Object.keys(D).forEach(k=>{if(LOCAL(k)||dirty.has(k))nd[k]=D[k]});D=nd;if(!D.settings)D.settings=defaults();cacheLocal();setSync('ok');render();toast('Synchronisé ✨')}
- catch(e){setSync('err');toast('Je n’arrive pas à joindre ta sauvegarde. Vérifie ta connexion internet.')}
+ catch(e){setSync('err');const c=(e&&e.code)||'';toast(c==='permission-denied'?'Firebase refuse l’accès : publie les règles Firestore (étape 3d du guide).':(c==='not-found'||c==='failed-precondition'||/database|does not exist/i.test(e.message||''))?'La base Firestore n’est pas encore créée (étape 3d du guide).':c==='unavailable'?'Pas de connexion à internet pour le moment.':'Synchro impossible ('+(c||e.message||'erreur')+')')}
  sb&&setTimeout(()=>sb.classList.remove('spin'),600)}
 async function updateApp(){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}location.reload()}
 function startSync(){COL=firebase.firestore().collection('users').doc(fuser.uid).collection('docs');setSync('wait');
