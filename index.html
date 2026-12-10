@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Loomi</title>
+<title>Lumiii</title>
 <meta name="theme-color" content="#fbf3e4">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Loomi">
+<meta name="apple-mobile-web-app-title" content="Lumiii">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Delius+Swash+Caps&family=Leckerli+One&family=Princess+Sofia&family=Baloo+2:wght@700&family=Sniglet:wght@800&family=Young+Serif&family=Poppins:wght@400;500;600;700&family=Lexend:wght@400;600;700&family=Josefin+Sans:wght@400;600;700&family=Crimson+Pro:wght@400;600;700&family=Dancing+Script:wght@600&family=Satisfy&family=Homemade+Apple&display=swap" rel="stylesheet">
@@ -1581,7 +1581,7 @@ const aiErr=e=>({opened:'J’ai ouvert Claude avec ta demande toute prête.',bad
 async function shrinkPng(f,max){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/png'))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
 async function shrinkFit(f,max){let q=.88,d=await shrink(f,max,q);while(d.length>900000&&q>.5){q-=.08;d=await shrink(f,max,q)}if(d.length>900000)d=await shrink(f,Math.round(max*.7),.7);return d}
-function notify(m){try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('Loomi',{body:m,icon:'icons/icon-192.png'}));else new Notification('Mon année 2027',{body:m})}catch(e){}}
+function notify(m){try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('Lumiii',{body:m,icon:'icons/icon-192.png'}));else new Notification('Mon année 2027',{body:m})}catch(e){}}
 function dlFile(name,data,type){const blob=new Blob([data],{type});const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=name;document.body.append(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},3000)}
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('button,a,.th');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),420);
  const cols=[CUR.gold,CUR.pink,CUR.a3,CUR.a2];for(let i=0;i<8;i++){const s=document.createElement('i');s.className='spark';const an=Math.random()*Math.PI*2,r=26+Math.random()*38;s.style.left=(e.clientX-6)+'px';s.style.top=(e.clientY-6)+'px';s.style.background=cols[i%4];s.style.setProperty('--dx',Math.cos(an)*r+'px');s.style.setProperty('--dy',Math.sin(an)*r+'px');document.body.append(s);setTimeout(()=>s.remove(),760)}},{passive:true});
