@@ -1696,7 +1696,10 @@ let LU={};try{LU=JSON.parse(localStorage.getItem('vb-lu')||'{}')||{}}catch(e){LU
 function writePend(){try{localStorage.setItem('vb-lu',JSON.stringify(LU))}catch(e){}try{const o={};Object.keys(LU).forEach(k=>{o[k]=D[k]===undefined?null:D[k]});const j=JSON.stringify(o);if(j.length<1500000)localStorage.setItem('vb-pend',j);else localStorage.removeItem('vb-pend')}catch(e){}}
 let luT=null;function saveLU(){clearTimeout(luT);luT=setTimeout(writePend,150)}
 let svT=null;['pointerdown','keydown','input','change'].forEach(ev=>document.addEventListener(ev,()=>{window.__ua=Date.now()},true));function savedPing(){let el=document.getElementById('svPill');if(!el){el=document.createElement('div');el.id='svPill';el.setAttribute('role','status');document.body.append(el)}el.innerHTML='<b>✓</b> Enregistré'+(typeof SYNC!=='undefined'&&SYNC==='ok'?' sur tous tes appareils':'');el.classList.add('on');clearTimeout(svT);svT=setTimeout(()=>el.classList.remove('on'),1600)}
-function save(k){SEEDED=false;cacheLocal();if(!/^(pushq|psub-|pushkey|lmem$)/.test(k)&&Date.now()-(window.__ua||0)<2500)savedPing();if(k!=='pushq'&&!k.startsWith('psub-')&&typeof pushSync==='function')pushSync();if(LOCAL(k))return;dirty.add(k);LU[k]=Date.now();saveLU();clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),600)}
+let SHADOW=null;const snapS=o=>{const r={};Object.keys(o||{}).forEach(f=>{if(f!=='_ft')r[f]=JSON.stringify(o[f])});return r};
+function stampSettings(){const st=D.settings;if(!st)return;st._ft=st._ft||{};if(!SHADOW){SHADOW=snapS(st);return}const now=Date.now();let df=null;Object.keys(st).forEach(f=>{if(f==='_ft')return;const j=JSON.stringify(st[f]);if(SHADOW[f]===j)return;if(!(f in SHADOW)){df=df||defaults();if(JSON.stringify(df[f])===j)return}st._ft[f]=now});Object.keys(SHADOW).forEach(f=>{if(!(f in st))st._ft[f]=now});SHADOW=snapS(st)}
+function mergeSettings(L,R){if(!L)return R;if(!R)return L;const lf=L._ft||{},rf=R._ft||{},out={},ft={};new Set([...Object.keys(L),...Object.keys(R)]).forEach(f=>{if(f==='_ft')return;const tl=lf[f]||0,tr=rf[f]||0;const src=tl>tr?L:R;if(f in src)out[f]=src[f];const m=Math.max(tl,tr);if(m)ft[f]=m});out._ft=ft;return out}
+function save(k){if(k==='settings')stampSettings();SEEDED=false;cacheLocal();if(!/^(pushq|psub-|pushkey|lmem$)/.test(k)&&Date.now()-(window.__ua||0)<2500)savedPing();if(k!=='pushq'&&!k.startsWith('psub-')&&typeof pushSync==='function')pushSync();if(LOCAL(k))return;dirty.add(k);LU[k]=Date.now();saveLU();clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),600)}
 function flushAll(){clearTimeout(cacheT);try{if(IDB.db)IDB.set('D',D);else localStorage.setItem('vb2027',JSON.stringify(D))}catch(e){}for(const k of Object.keys(timers)){clearTimeout(timers[k])}if(!COL||!confirmed)return;for(const k of [...dirty])push(k)}
 addEventListener('pagehide',()=>{writePend();flushAll()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){writePend();flushAll()}});
@@ -1730,14 +1733,14 @@ async function autoUpd(){if(location.protocol!=='https:')return;const v=await sw
 setTimeout(autoUpd,3000);setInterval(autoUpd,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){autoUpd();try{if(fbReady&&fuser)syncNow(false)}catch(e){}}});
 async function updateApp(){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}location.reload()}
 function mergeServer(docs){const nd={},su={};docs.forEach(d=>{const x=d.data();if(x.v==null)return;nd[d.id]=x.v;su[d.id]=x.u||0});
- Object.keys(D).forEach(k=>{if(LOCAL(k)){nd[k]=D[k];return}if(dirty.has(k)||LU[k]){nd[k]=D[k];dirty.add(k)}});
- return nd}
+ Object.keys(D).forEach(k=>{if(LOCAL(k)){nd[k]=D[k];return}if(dirty.has(k)||LU[k]){nd[k]=k==='settings'&&nd[k]?mergeSettings(D[k],nd[k]):D[k];dirty.add(k)}});
+ if(nd.settings)SHADOW=snapS(nd.settings);return nd}
 /* synchro légère : on ne relit que les docs changés depuis la dernière fois (champ s = heure serveur) */
 function getSince(){try{const o=JSON.parse(localStorage.getItem('vb-since')||'null');return o&&fuser&&o.uid===fuser.uid?o.t:0}catch(e){return 0}}
 function setSince(t){try{localStorage.setItem('vb-since',JSON.stringify({uid:fuser.uid,t}))}catch(e){}}
 function bumpSince(docs,fallback){let m=getSince();docs.forEach(d=>{if(d.metadata&&d.metadata.hasPendingWrites)return;const x=d.data({serverTimestamps:'none'}).s;if(x&&x.toMillis){const t=x.toMillis();if(t>m)m=t}});if(!m&&fallback)m=Date.now()-6e5;if(m)setSince(m)}
 const deltaQ=()=>COL.where('s','>',firebase.firestore.Timestamp.fromMillis(Math.max(0,getSince()-18e4)));
-function applyDelta(changes){let ch=false;changes.forEach(c=>{const d=c.doc;if(d.metadata.hasPendingWrites||c.type==='removed')return;const k=d.id;if(dirty.has(k)||writing[k]||LU[k])return;const v=d.data().v;if(v==null){if(k in D){delete D[k];ch=true}}else{D[k]=v;ch=true}});return ch}
+function applyDelta(changes){let ch=false;changes.forEach(c=>{const d=c.doc;if(d.metadata.hasPendingWrites||c.type==='removed')return;const k=d.id;const v=d.data().v;if(k==='settings'&&v&&!writing[k]&&(dirty.has(k)||LU[k])){D.settings=mergeSettings(D.settings,v);SHADOW=snapS(D.settings);setTimeout(()=>save('settings'),0);ch=true;return}if(dirty.has(k)||writing[k]||LU[k])return;if(v==null){if(k in D){delete D[k];ch=true}}else{D[k]=v;if(k==='settings')SHADOW=snapS(v);ch=true}});return ch}
 const canDelta=()=>!SEEDED&&D.settings&&getSince()>0&&localStorage.getItem('vb-owner')===fuser.uid&&!localStorage.getItem('vb-fullnext')&&Date.now()-(+localStorage.getItem('vb-fullat')||0)<7*864e5;
 let syncMode='';
 function startSync(){COL=firebase.firestore().collection('users').doc(fuser.uid).collection('docs');setSync('wait');
@@ -1756,7 +1759,7 @@ function startSync(){COL=firebase.firestore().collection('users').doc(fuser.uid)
    else{if(localStorage.getItem('vb-owner')!==fuser.uid){dirty.clear();LU={};Object.keys(timers).forEach(k=>clearTimeout(timers[k]));try{localStorage.setItem('vb-lu','{}');localStorage.removeItem('vb-pend')}catch(e){}}SEEDED=false;const r=mergeServer(s.docs);D=r;if(!D.settings)D.settings=defaults();for(const k of [...dirty])push(k)}
    try{localStorage.setItem('vb-owner',fuser.uid);localStorage.removeItem('vb-fullnext');localStorage.setItem('vb-fullat',String(Date.now()))}catch(e){}bumpSince(s.docs,true);setSync('ok');cacheLocal();softRender();return}
   if(!s.metadata.fromCache)bumpSince(s.docs);
-  let ch=false;s.docChanges().forEach(c=>{if(c.doc.metadata.hasPendingWrites)return;const k=c.doc.id;if(dirty.has(k)||writing[k])return;if(LU[k])return;const v=c.type==='removed'?null:c.doc.data().v;if(v==null)delete D[k];else D[k]=v;ch=true});
+  let ch=false;s.docChanges().forEach(c=>{if(c.doc.metadata.hasPendingWrites)return;const k=c.doc.id;const v=c.type==='removed'?null:c.doc.data().v;if(k==='settings'&&v&&!writing[k]&&(dirty.has(k)||LU[k])){D.settings=mergeSettings(D.settings,v);SHADOW=snapS(D.settings);setTimeout(()=>save('settings'),0);ch=true;return}if(dirty.has(k)||writing[k])return;if(LU[k])return;if(v==null)delete D[k];else{D[k]=v;if(k==='settings')SHADOW=snapS(v)}ch=true});
   if(ch){cacheLocal();softRender()}
  },e=>setSync('err'))}
 
@@ -4011,6 +4014,7 @@ setTimeout(()=>{pushSync(true);setInterval(()=>pushSync(),10*60000)},9000);docum
 async function boot(){try{await IDB.open();const v=await IDB.get('D');if(v&&v.settings)D=v}catch(e){}try{const pd=JSON.parse(localStorage.getItem('vb-pend')||'null');if(pd&&D.settings)Object.keys(pd).forEach(k=>{if(LU[k])D[k]=pd[k]})}catch(e){}
  if(!D.settings){try{const c=JSON.parse(localStorage.getItem('vb2027')||'null');if(c&&c.settings)D=c}catch(e){}}
  if(!D.settings){D=seeds();SEEDED=true}
+ try{SHADOW=snapS(D.settings)}catch(e){}
  render();initFirebase();spBack().then(()=>spPoll());try{stepsFromUrl()}catch(e){}try{notesFromUrl()}catch(e){}
  try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 boot();
