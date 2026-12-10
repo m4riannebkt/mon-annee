@@ -815,6 +815,29 @@ body[data-hd=libre] nav.main,body[data-hd=libre] .modes{background:color-mix(in 
 .bkspine{display:flex;align-items:center;justify-content:center;width:40px;height:136px;background:var(--bc);border-radius:3px;box-shadow:inset -4px 0 0 rgba(0,0,0,.12),-2px 2px 6px rgba(0,0,0,.2);color:#fff;writing-mode:vertical-rl;font-size:12px;padding:6px 0;overflow:hidden}
 .bkspine b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:124px}
 .bkcv.big img,.bkcv.big .bkspine{width:100px;height:146px;writing-mode:horizontal-tb;text-align:center}
+.bkcase{--wood:#b98a5e;--wood2:#8a5f3a;--back:#f3e4cc;--glow:rgba(255,200,110,.35);position:relative;padding:58px 16px 12px;border-radius:26px 26px 14px 14px;background:linear-gradient(180deg,var(--glow),transparent 40%),var(--back);border:12px solid var(--wood);border-bottom-width:18px;box-shadow:inset 0 0 40px rgba(90,50,20,.25),0 14px 30px rgba(80,40,10,.25);overflow:hidden}
+.bkcase.lib-manga{--wood:#fbfaf7;--wood2:#e6e2da;--back:#f4f1ec;--glow:rgba(255,236,180,.5);box-shadow:inset 0 0 30px rgba(0,0,0,.06),0 14px 30px rgba(0,0,0,.12)}
+.bkcase.lib-manga:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,240,190,.45) 38%,transparent 46%);pointer-events:none;z-index:3}
+.bkcase.lib-nuit{--wood:#5a3a26;--wood2:#3c2516;--back:#2b2030;--glow:rgba(255,170,80,.28)}
+.bkcase.lib-rose{--wood:#e9b3c4;--wood2:#c98aa0;--back:#fdeef2;--glow:rgba(255,215,230,.6)}
+.bkcase .shelf{border-bottom:14px solid var(--wood);box-shadow:0 10px 12px -8px rgba(60,30,10,.45);background:none;min-height:150px;margin-bottom:22px;border-radius:0;position:relative}
+.bkcase .shelf:after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:4px;background:var(--wood2);opacity:.6}
+.bkcv{height:var(--h,136px);align-self:flex-end}.bkcv .bkspine{height:var(--h,136px);width:var(--w,40px)}.bkcase .shelf{gap:4px}.bkcase .bkcv img{margin:0 6px}
+.bkcv:nth-child(3n) .bkspine{box-shadow:inset -4px 0 0 rgba(0,0,0,.12),inset 0 10px 0 -6px rgba(255,255,255,.35),inset 0 -10px 0 -6px rgba(255,255,255,.35),-2px 2px 6px rgba(0,0,0,.2)}
+.bklights{position:absolute;left:0;right:0;top:0;height:56px;pointer-events:none;z-index:2}
+.bkivy{position:absolute;left:0;top:0;width:100%;height:60px}
+.bklights i{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 3px rgba(255,210,120,.85);animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{50%{opacity:.45;transform:scale(.8)}}
+.bkglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 100%,var(--glow),transparent 55%)}
+.bkdeco{flex:none;align-self:flex-end;position:relative;margin:0 4px}
+.bkdeco.pot{width:40px;height:70px}.bkdeco.pot:before{content:'';position:absolute;bottom:0;left:6px;width:28px;height:26px;background:#f1ece4;border-radius:4px 4px 10px 10px;box-shadow:inset -4px 0 0 rgba(0,0,0,.08)}
+.bkdeco.pot i,.bkdeco.pot:after{position:absolute;content:'';bottom:22px;width:22px;height:30px;border-radius:0 100% 0 100%;background:#6d9a4c}
+.bkdeco.pot i{left:2px;transform:rotate(-20deg)}.bkdeco.pot:after{right:2px;transform:scaleX(-1) rotate(-20deg);background:#4f7d38}
+.bkdeco.candle{width:28px;height:52px}.bkdeco.candle i{position:absolute;bottom:0;left:4px;width:20px;height:30px;background:#fff4dc;border-radius:3px}.bkdeco.candle:before{content:'';position:absolute;bottom:31px;left:10px;width:8px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff6c8,#ffb347);box-shadow:0 0 16px 6px rgba(255,190,90,.6);animation:flk 1.6s infinite alternate}
+@keyframes flk{to{transform:scale(.85) rotate(4deg);opacity:.85}}
+.bkdeco.stack{width:60px;height:40px;display:flex;flex-direction:column-reverse;gap:1px}.bkdeco.stack i{display:block;height:11px;border-radius:2px;background:#c2547e}.bkdeco.stack i:nth-child(2){background:#7fa65a;margin:0 4px}.bkdeco.stack i:nth-child(3){background:#e3b23c;margin:0 8px 0 2px}
+.bkdeco.frame{width:44px;height:56px;border:4px solid #c99a2e;border-radius:4px;background:linear-gradient(160deg,#f6c9d8,#cfe6d2);transform:rotate(-4deg)}
+.bkempty{text-align:center;margin:10px 0 0;font-style:italic;opacity:.75}
 .bktome{position:absolute;bottom:4px;right:4px;background:rgba(255,255,255,.9);color:#3f1d22;font:800 10px/1 var(--body);padding:3px 5px;border-radius:6px;font-style:normal}
 /* bocal */
 .jarw{display:flex;gap:14px;align-items:center}
@@ -2189,10 +2212,15 @@ function recCard(r){const f=(TFONTS[r.font]||TFONTS.leckerli)[0];const ing=Strin
 /* ---------- ma bibliothèque ---------- */
 const books=()=>Object.keys(D).filter(k=>k.startsWith('bk-')&&D[k]).map(k=>Object.assign({k},D[k])).sort((a,b)=>(b.at||0)-(a.at||0));
 const BKST=[['encours','En cours'],['envie','À lire'],['lu','Lus']];
+const LIBLOOKS=[['cosy','Coin lecture'],['manga','Étagères blanches'],['nuit','Soirée bougies'],['rose','Rose poudré']];
+const IVY=`<svg class="bkivy" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 C60 30 110 2 170 18 S290 34 400 6" fill="none" stroke="#5f7d4a" stroke-width="2"/>${Array.from({length:22},(_,i)=>{const x=8+i*18,y=12+Math.round(10*Math.sin(i*.8));return`<path d="M${x} ${y} q6 -9 12 0 q-6 9 -12 0z" fill="${i%3?'#7fa65a':'#5c8a3f'}" transform="rotate(${(i%2?35:-30)} ${x} ${y})"/>`}).join('')}<path d="M60 20 C62 40 58 52 64 60" stroke="#5f7d4a" fill="none"/><path d="M58 34 q5 -7 10 0 q-5 7 -10 0z M60 48 q5 -7 10 0 q-5 7 -10 0z" fill="#7fa65a"/><path d="M330 16 C328 34 334 46 330 58" stroke="#5f7d4a" fill="none"/><path d="M326 30 q5 -7 10 0 q-5 7 -10 0z M328 44 q5 -7 10 0 q-5 7 -10 0z" fill="#5c8a3f"/></svg>`;
 function libHTML(){const bs=books();const f=state.bkF||'encours';const list=bs.filter(b=>(b.st||'envie')===f);const e=state.bkE&&D[state.bkE]?Object.assign({k:state.bkE},D[state.bkE]):null;
- const shelf=arr=>{const rows=[];for(let i=0;i<arr.length;i+=6)rows.push(arr.slice(i,i+6));return rows.map(r=>`<div class="shelf">${r.map(b=>`<button class="bkcv" data-act="bkopen" data-k="${b.k}" data-ctx="bk:${b.k}" title="${esc(b.t)}">${safeImg(b.img)?`<img src="${safeImg(b.img)}" alt="${esc(b.t)}">`:`<span class="bkspine" style="--bc:${b.col||'#c2547e'}"><b>${esc(b.t)}</b></span>`}${b.type==='manga'&&b.tot?`<i class="bktome">${num(b.lus)}/${num(b.tot)}</i>`:''}</button>`).join('')}</div>`).join('')};
+ const lk=ST().libLook||'cosy';const hh=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+ const deco=i=>[`<span class="bkdeco pot"><i></i></span>`,`<span class="bkdeco candle"><i></i></span>`,`<span class="bkdeco stack"><i></i><i></i><i></i></span>`,`<span class="bkdeco frame"></span>`][i%4];
+ const shelf=arr=>{const rows=[];const per=innerWidth>760?11:innerWidth>480?7:5;for(let i=0;i<arr.length;i+=per)rows.push(arr.slice(i,i+per));if(!rows.length)rows.push([]);while(rows.length<2)rows.push([]);return`<div class="bkcase lib-${esc(lk)}"><div class="bklights">${IVY}${Array.from({length:14},(_,i)=>`<i style="left:${4+i*7}%;top:${14+Math.round(9*Math.sin(i*.9+1))}px;animation-delay:${(i*.37%2).toFixed(2)}s"></i>`).join('')}</div>${rows.map((r,ri)=>`<div class="shelf">${ri%2?deco(ri+1):''}${r.map(b=>`<button class="bkcv" data-act="bkopen" data-k="${b.k}" data-ctx="bk:${b.k}" title="${esc(b.t)}" style="--h:${safeImg(b.img)?136:118+hh(b.t)%22}px;--w:${34+hh(b.t+1)%12}px">${safeImg(b.img)?`<img src="${safeImg(b.img)}" alt="${esc(b.t)}">`:`<span class="bkspine" style="--bc:${b.col||'#c2547e'}"><b>${esc(b.t)}</b></span>`}${b.type==='manga'&&b.tot?`<i class="bktome">${num(b.lus)}/${num(b.tot)}</i>`:''}</button>`).join('')}${ri%2?'':deco(ri)}</div>`).join('')}<div class="bkglow"></div></div>`};
  return`<div class="row" style="margin-bottom:10px">${BKST.map(([k,n])=>`<button class="chip ${f===k?'on':''}" data-act="bkf" data-v="${k}">${n} · ${bs.filter(b=>(b.st||'envie')===k).length}</button>`).join('')}<button class="btn sm" data-act="bknew" style="margin-left:auto">+ Ajouter</button></div>
- <div class="${e?'home':''}"><section>${list.length?shelf(list):`<div class="empty">${f==='lu'?'Tes lectures terminées viendront ici 📚':f==='encours'?'Ajoute le manga ou le livre que tu lis en ce moment.':'Note les mangas et livres qui te font envie.'}</div>`}</section>
+ <div class="row" style="gap:6px;margin-bottom:10px;flex-wrap:wrap"><span class="small">Style :</span>${LIBLOOKS.map(([k,n])=>`<button class="chip ${lk===k?'on':''}" data-act="liblook" data-v="${k}">${n}</button>`).join('')}</div>
+ <div class="${e?'home':''}"><section>${shelf(list)}${list.length?'':`<p class="bkempty">${f==='lu'?'Tes lectures terminées viendront ici.':f==='encours'?'Ajoute le manga ou le livre que tu lis en ce moment.':'Note les mangas et livres qui te font envie.'}</p>`}</section>
  ${e?`<section class="card bked"><div class="row between"><h3>${e.t?esc(e.t):'Nouvelle lecture'}</h3><button class="x" data-act="bkclose" aria-label="Fermer">×</button></div>
   <div class="row" style="gap:12px;align-items:flex-start"><button class="bkcv big" data-act="bkimg">${safeImg(e.img)?`<img src="${safeImg(e.img)}" alt="">`:'<span class="bkspine" style="--bc:var(--a1)"><b>＋ Couverture</b></span>'}</button><div style="flex:1;min-width:0"><label>Titre</label><input data-bk="t" value="${esc(e.t||'')}" placeholder="Titre"><label>Auteur·ice</label><input data-bk="a" value="${esc(e.a||'')}"></div></div>
   <div class="row" style="margin-top:8px">${[['manga','Manga'],['livre','Livre'],['bd','BD / Webtoon']].map(([k,n])=>`<button class="chip ${(e.type||'manga')===k?'on':''}" data-act="bkset" data-f="type" data-v="${k}">${n}</button>`).join('')}</div>
@@ -3550,6 +3578,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'lchundo':lchUndoDo(+b.dataset.at);break;
  case'lchmode':{const i=LMODES.findIndex(m=>m[0]===lchMode()[0]);const n=LMODES[(i+1)%LMODES.length];setS(x=>{x.lchMode=n[0]});render();toast('Mode '+n[1]);break}
  case'lchpin':{const m=(D[b.dataset.k]||{}).m||[];const x=m[+b.dataset.i];if(!x)break;const L=(D.lpin||{}).l||[];if(L.some(y=>y.at===x.at)){D.lpin={l:L.filter(y=>y.at!==x.at)};toast('Retirée des épingles')}else{L.push({id:uid(),at:x.at,t:x.t});D.lpin={l:L.slice(-100)};toast('Épinglée ✦')}save('lpin');lchRefresh();break}
+ case'liblook':{const v=b.dataset.v;setS(x=>x.libLook=v);render();break}
  case'maplook':{const v=b.dataset.v;setS(x=>x.mapLook=v);const w=$('.mapw');if(w)w.className='mapw look-'+v;document.querySelectorAll('[data-act=maplook]').forEach(c=>c.classList.toggle('on',c===b));break}
  case'lpindel':D.lpin={l:lpins().filter(y=>y.id!==b.dataset.id)};save('lpin');render();break;
  case'lchdeep':setS(x=>{x.lchDeep=x.lchDeep===false});render();break;
