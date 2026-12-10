@@ -1000,10 +1000,16 @@ function cacheLocal(){clearTimeout(cacheT);cacheT=setTimeout(()=>{if(IDB.db)IDB.
 const LOCAL=k=>k.startsWith('loc-');
 let COL=null,confirmed=false,pushedAll=false,serverEmpty=false;
 const dirty=new Set(),writing={},again=new Set(),timers={};
-function save(k){SEEDED=false;cacheLocal();if(LOCAL(k))return;dirty.add(k);clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),600)}
+let LU={};try{LU=JSON.parse(localStorage.getItem('vb-lu')||'{}')||{}}catch(e){LU={}}
+function writePend(){try{localStorage.setItem('vb-lu',JSON.stringify(LU))}catch(e){}try{const o={};Object.keys(LU).forEach(k=>{o[k]=D[k]===undefined?null:D[k]});const j=JSON.stringify(o);if(j.length<1500000)localStorage.setItem('vb-pend',j);else localStorage.removeItem('vb-pend')}catch(e){}}
+let luT=null;function saveLU(){clearTimeout(luT);luT=setTimeout(writePend,150)}
+function save(k){SEEDED=false;cacheLocal();if(LOCAL(k))return;dirty.add(k);LU[k]=Date.now();saveLU();clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),600)}
+function flushAll(){clearTimeout(cacheT);try{if(IDB.db)IDB.set('D',D);else localStorage.setItem('vb2027',JSON.stringify(D))}catch(e){}for(const k of Object.keys(timers)){clearTimeout(timers[k])}if(!COL||!confirmed)return;for(const k of [...dirty])push(k)}
+addEventListener('pagehide',()=>{writePend();flushAll()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){writePend();flushAll()}});
 function flush(k){if(!COL||!confirmed)return;if(serverEmpty&&!pushedAll){pushedAll=true;Object.keys(D).forEach(x=>!LOCAL(x)&&push(x));return}push(k)}
 async function push(k){if(writing[k]){again.add(k);return}writing[k]=true;
- try{const v=D[k];if(v)await COL.doc(k).set({v:clone(v),u:Date.now()});else await COL.doc(k).delete();dirty.delete(k)}
+ try{const t=LU[k];const v=D[k];if(v)await COL.doc(k).set({v:clone(v),u:Date.now()});else await COL.doc(k).delete();dirty.delete(k);if(LU[k]===t){delete LU[k];saveLU()}}
  catch(e){toast(String(e&&e.code||'').includes('resource')||String(e&&e.message||'').includes('size')?'Cet élément est trop lourd pour la synchro (image trop grande ?).':'Synchro en pause, tes changements restent sur cet appareil.')}
  finally{writing[k]=false;if(again.has(k)){again.delete(k);push(k)}}}
 let SYNC='local';
@@ -1023,18 +1029,21 @@ async function syncNow(){const sb=document.getElementById('syncBtn');
  if(!fbReady){if(!getCfg()){toast('La synchro n’est pas encore réglée sur cet appareil.');location.hash='perso';return}toast('La synchro se prépare, réessaie dans un instant.');return}
  if(!fuser){toast('Connecte-toi ici avec ton e-mail pour retrouver tes données 🌸');location.hash='perso';setTimeout(()=>{const e=document.getElementById('fbe');if(e){e.scrollIntoView({block:'center'});e.focus()}},400);return}
  sb&&sb.classList.add('spin');
- try{for(const k of [...dirty])push(k);const snap=await COL.get({source:'server'});const nd={};snap.docs.forEach(d=>nd[d.id]=d.data().v);Object.keys(D).forEach(k=>{if(LOCAL(k)||dirty.has(k))nd[k]=D[k]});D=nd;if(!D.settings)D.settings=defaults();cacheLocal();setSync('ok');render();toast('Synchronisé ✨')}
+ try{for(const k of [...dirty])push(k);const snap=await COL.get({source:'server'});D=mergeServer(snap.docs);for(const k of [...dirty])push(k);if(!D.settings)D.settings=defaults();cacheLocal();setSync('ok');render();toast('Synchronisé ✨')}
  catch(e){setSync('err');const c=(e&&e.code)||'';toast(c==='permission-denied'?'Firebase refuse l’accès : publie les règles Firestore (étape 3d du guide).':(c==='not-found'||c==='failed-precondition'||/database|does not exist/i.test(e.message||''))?'La base Firestore n’est pas encore créée (étape 3d du guide).':c==='unavailable'?'Pas de connexion à internet pour le moment.':'Synchro impossible ('+(c||e.message||'erreur')+')')}
  sb&&setTimeout(()=>sb.classList.remove('spin'),600)}
 async function updateApp(){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}location.reload()}
+function mergeServer(docs){const nd={},su={};docs.forEach(d=>{const x=d.data();nd[d.id]=x.v;su[d.id]=x.u||0});
+ Object.keys(D).forEach(k=>{if(LOCAL(k)){nd[k]=D[k];return}if(dirty.has(k)||LU[k]){nd[k]=D[k];dirty.add(k)}});
+ return nd}
 function startSync(){COL=firebase.firestore().collection('users').doc(fuser.uid).collection('docs');setSync('wait');
  unsub=COL.onSnapshot({includeMetadataChanges:true},s=>{
   if(s.metadata.fromCache&&!confirmed)return;
   if(!confirmed){confirmed=true;
    if(s.empty){serverEmpty=true;if(!SEEDED){pushedAll=true;Object.keys(D).forEach(k=>!LOCAL(k)&&push(k))}}
-   else{SEEDED=false;const nd={};s.docs.forEach(d=>nd[d.id]=d.data().v);Object.keys(D).forEach(k=>{if(LOCAL(k)||dirty.has(k))nd[k]=D[k]});D=nd;if(!D.settings)D.settings=defaults();for(const k of [...dirty])push(k)}
+   else{SEEDED=false;const r=mergeServer(s.docs);D=r;if(!D.settings)D.settings=defaults();for(const k of [...dirty])push(k)}
    setSync('ok');cacheLocal();softRender();return}
-  let ch=false;s.docChanges().forEach(c=>{if(c.doc.metadata.hasPendingWrites)return;const k=c.doc.id;if(dirty.has(k)||writing[k])return;if(c.type==='removed')delete D[k];else D[k]=c.doc.data().v;ch=true});
+  let ch=false;s.docChanges().forEach(c=>{if(c.doc.metadata.hasPendingWrites)return;const k=c.doc.id;if(dirty.has(k)||writing[k])return;if(LU[k])return;if(c.type==='removed')delete D[k];else D[k]=c.doc.data().v;ch=true});
   if(ch){cacheLocal();softRender()}
  },e=>setSync('err'))}
 
@@ -1973,7 +1982,7 @@ setInterval(()=>{const st=ST();const now=new Date();const hm=pad(now.getHours())
  list.forEach(m=>{const key=TODAY()+hm+m;if(fired.has(key))return;fired.add(key);toast(m);if(st.notif)notify(m)})},20000);
 
 /* ---------- démarrage ---------- */
-async function boot(){try{await IDB.open();const v=await IDB.get('D');if(v&&v.settings)D=v}catch(e){}
+async function boot(){try{await IDB.open();const v=await IDB.get('D');if(v&&v.settings)D=v}catch(e){}try{const pd=JSON.parse(localStorage.getItem('vb-pend')||'null');if(pd&&D.settings)Object.keys(pd).forEach(k=>{if(LU[k])D[k]=pd[k]})}catch(e){}
  if(!D.settings){try{const c=JSON.parse(localStorage.getItem('vb2027')||'null');if(c&&c.settings)D=c}catch(e){}}
  if(!D.settings){D=seeds();SEEDED=true}
  render();initFirebase();spBack().then(()=>spPoll());try{stepsFromUrl()}catch(e){}
