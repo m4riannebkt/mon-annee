@@ -1100,9 +1100,12 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 .tlnow::after{content:'';position:absolute;left:3px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--a1);animation:tlPulse 1.6s infinite}
 @keyframes tlPulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--a1) 25%,transparent)}}
 /* chat Lumi (fenêtre rétro) */
-.lchwrap{max-width:820px;margin:0 auto}.lchtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.lchwrap{max-width:900px;margin:0 auto}.lchwrap .lchwin{height:calc(100dvh - 300px);min-height:460px}@media(max-width:760px){.lchwrap .lchwin{height:calc(100dvh - 290px);min-height:400px}}.lchtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
 .lchstage{position:relative;border-radius:26px;padding:18px 14px 26px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 10px 30px -18px #6b4f8f}
-.lchstage.max{position:fixed;inset:0;z-index:80;border-radius:0;padding:max(10px,env(safe-area-inset-top)) 10px 14px}
+.lchstage.max{position:fixed;inset:0;z-index:80;border-radius:0;padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(58px,calc(env(safe-area-inset-bottom) + 50px)) max(10px,env(safe-area-inset-left)) !important;display:flex;justify-content:center}
+.lchstage.max .lchwin{width:100%;max-width:1100px}@media(min-width:861px){.lchstage.max .lchwin.w-app .lchbb{font-size:16.5px}.lchstage.max .lchwin.w-app .lchwho{font-size:14.5px}.lchstage.max .lchav{width:42px;height:42px}}
+.lchstage.max:not(.lbg-app){background-color:var(--bg)}
+.lchstage.max.lbg-app{background-color:var(--bg)}
 .lbg-iris{background:linear-gradient(125deg,#f9d3ee,#cfdcff 20%,#e7d2ff 38%,#ffe1ec 55%,#cdf1ee 72%,#f4d6ff 88%,#d9e4ff);background-size:300% 300%;animation:lbgIris 18s ease-in-out infinite}
 @keyframes lbgIris{50%{background-position:100% 100%}}
 .lbg-ciel{background:linear-gradient(180deg,#bcdcff,#e8efff 55%,#fde0ef)}
@@ -2373,7 +2376,7 @@ function vEtoile(){const st=ST();const p=petLvl();const nm=st.petName||'Lumi';co
  <div class="etrow"><div><b>💭 Humeur</b><span class="small muted">elle change selon l’heure, la météo et ce que tu fais</span></div><span class="etmood">${MOODN[mood]||mood}</span></div>
  <details class="etmore"><summary>Comment la faire grandir</summary><ul class="small etul"><li>💧 une perle d’habitude : +2</li><li>📖 une page de journal : +3</li><li>🌱 une séance de focus : +2</li><li>🫙 un bonheur dans le bocal : +2</li><li>🌸 un pétale donné : +4</li></ul></details>
  <p class="small muted" style="margin:8px 0 0">👆 Touche-la pour qu’elle réagisse, caresse-la (va-et-vient ou appui long), fais-la glisser dans la pièce.</p></section>`;
- if(tab==='chat')setTimeout(lchSeen,50);
+ if(tab==='chat'){setTimeout(lchSeen,50);return`<div class="lchwrap"><nav class="ettabs lchtabs">${TB.map(([k,e,n])=>`<button class="ettab ${tab===k?'on':''}" data-act="lumitab" data-v="${k}"><span><img src="${iconSrc(icon(e))}" alt=""></span>${n}</button>`).join('')}</nav>${lchHTML()}</div>`}
  return`<div class="row between page-title"><h2>${esc(VIEWS.find(v=>v[0]==='etoile')[1])}</h2><a class="chip" href="#petales">🌸 ${Math.max(0,points().left)} pétales</a></div>
  <div class="etgrid ${tab!=='soin'?'compact':''} ${tab==='chat'?'chatm':''} ${tab==='robe'?'robem':''}"><section class="card etstage sc-${petBday()?'bday':mood}">${(()=>{const[sc,nt,ex]=sceneOf(mood);const bg=dcPick(sc,nt);const pr=st.petRoom||{x:50,y:62};return`<div id="petScene" class="etscene ${bg?'hasbg':''} ${nt?'night':''}" style="${bg?`background-image:url('${bg}')`:''}">${ex==='bday'?'<span class="balloons">🎈🎉🎈</span>':''}<div id="petBig" style="left:${pr.x}%;top:${pr.y}%;--rs:${num(st.petRoomSize)||1}">${petFig(2.2,true)}</div><div class="etlvb"><b>${esc(nm)} · niv. ${p.l}</b><div class="pxp"><i style="width:${Math.round(p.cur/p.need*100)}%"></i></div></div></div><p class="etsay" id="petSay">${esc(petMsg()||'Touche-moi, caresse-moi, je suis là ✨')}</p><div class="row etphoto"><button class="chip" data-act="lumiphoto" data-v="photo">📸 Photo souvenir</button><button class="chip" data-act="lumiphoto" data-v="fond">📱 Fond d’écran</button></div><p class="small muted etlvt">${p.l>=9?'Elle a fini de grandir, mais elle continue de briller ✨':`${p.cur} / ${p.need} pour le niveau ${p.l+1}`}</p>`})()}</section>
  <div class="etside"><nav class="ettabs">${TB.map(([k,e,n])=>`<button class="ettab ${tab===k?'on':''}" data-act="lumitab" data-v="${k}"><span><img src="${iconSrc(icon(e))}" alt=""></span>${n}</button>`).join('')}</nav>${body}</div></div>`}
@@ -2644,6 +2647,7 @@ function lchType(){const el=$('#lchTyp .lchtx');if(!el||el.__t)return;const m=lc
 const LCHIPS=[['Débloque-moi','Je bloque sur une tâche, aide-moi à commencer : demande-moi laquelle si je ne l’ai pas dit, puis donne-moi UNE micro-étape de 2 minutes.'],['Ma journée','Regarde ma journée et dis-moi par quoi commencer, gentiment.'],['Idée de contenu','Donne-moi 3 idées de TikTok ou de cosplay faciles à faire cette semaine, en lien avec mes projets.'],['Frigo magique','Je te dis ce que j’ai dans le frigo et tu me proposes une recette simple. Demande-moi ce que j’ai si je ne l’ai pas dit.'],['Coach épargne','Aide-moi à savoir combien mettre de côté ce mois-ci pour mes cagnottes et ma wishlist, sans pression.'],['Mot de chinois','Apprends-moi un mot ou une petite phrase de chinois (caractères, pinyin, sens, petite astuce pour retenir).'],['Bilan de ma semaine','Fais-moi un petit bilan doux de ma semaine : ce dont je peux être fière, et une idée pour la semaine prochaine.']];
 const LCHBG=[['app','Comme mon app'],['iris','Irisé'],['ciel','Ciel'],['lavande','Lavande'],['peche','Pêche'],['menthe','Menthe'],['fraise','Pois fraise'],['vichy','Vichy rose'],['nuit','Nuit étoilée']];
 const LCHWIN=[['app','Comme mon app'],['bleu','Bleu rétro'],['rose','Rose bonbon'],['lilas','Lilas'],['menthe','Menthe']];
+function lchFull(){return ST().lchFull!==false}
 function lchBgCls(){const v=ST().lchBg||'g:app';if(v.startsWith('g:'))return'lbg-'+v.slice(2);return'lbg-img'}
 function lchBgStyle(){const v=ST().lchBg||'g:app';if(v.startsWith('w:')){const w=WALLS.find(x=>x[0]===v.slice(2));if(w)return`background-image:url('bg/${w[0]}.jpg')`}if(v.startsWith('ref:img-')){const u=safeImg(v);if(u)return`background-image:url('${u}')`}return''}
 function lchBgPanel(){const st=ST(),cur=st.lchBg||'g:app';const mine=Object.keys(D).filter(k=>/^img-/.test(k)&&D[k]&&D[k].kind==='chatbg');
@@ -2676,9 +2680,9 @@ function lchStatus(){const nm=ST().petName||'Lumi';if(state.lchRec)return`<span>
 function lchHTML(){const st=ST();const nm=st.petName||'Lumi';const key=!!apiKey();const bd=people().filter(x=>bdIn(x)<=7);
  const chips=[...(bd.length?[['Message pour '+(bd[0].name||'un proche'),`Écris-moi un joli message d’anniversaire pour ${bd[0].name||'mon proche'} (${bd[0].rel||'proche'}, aime : ${bd[0].likes||'?'}), dans mon style, à envoyer ${bdIn(bd[0])===0?'aujourd’hui':'bientôt'}.`]]:[]),...LCHIPS];
  const T=[['lchbgo','lch-fond','Fond',state.lchBgOpen],['lchphoto','lch-photo','Photo'],['lchideas','lch-idees','Idées',st.lchChips!==false],['lchplan','lch-plan','Planning'],['lchhug','lch-hug','Câlin']];
- return`<div class="lchstage ${lchBgCls()} ${state.lchMax?'max':''}" style="${lchBgStyle()}"><i class="lspk s1">✦</i><i class="lspk s2">✧</i><i class="lspk s3">✦</i><i class="lspk s4">♡</i><img class="lchdeco l" src="${iconSrc(icon('lch-deco1'))}" alt=""><img class="lchdeco r" src="${iconSrc(icon('lch-deco2'))}" alt=""><span class="lchmotto">${esc(st.lchMotto||'best chat ever ♡')}</span>
+ return`<div class="lchstage ${lchBgCls()} ${lchFull()?'max':''}" style="${lchBgStyle()}"><i class="lspk s1">✦</i><i class="lspk s2">✧</i><i class="lspk s3">✦</i><i class="lspk s4">♡</i><img class="lchdeco l" src="${iconSrc(icon('lch-deco1'))}" alt=""><img class="lchdeco r" src="${iconSrc(icon('lch-deco2'))}" alt=""><span class="lchmotto">${esc(st.lchMotto||'best chat ever ♡')}</span>
  <section class="lchwin w-${esc(st.lchWin||'app')} ${st.lchPix?'pix':''} ${state.lchMin?'mini':''}">
- <div class="lchtitle"><img src="${esc(petSrc())}" alt=""><b>${esc(nm)} &lt;3</b><span class="lchwb"><button data-act="lchmin" aria-label="Réduire la barre d’outils" title="Réduire">_</button><button data-act="lchmax" aria-label="Plein écran" title="Plein écran">${state.lchMax?'▣':'□'}</button><button data-act="lchclose" aria-label="Fermer" title="Fermer">×</button></span></div>
+ <div class="lchtitle"><img src="${esc(petSrc())}" alt=""><b>${esc(nm)} &lt;3</b><span class="lchwb"><button data-act="lchmin" aria-label="Réduire la barre d’outils" title="Réduire">_</button><button data-act="lchmax" aria-label="Plein écran" title="Plein écran">${lchFull()?'▣':'□'}</button><button data-act="lchclose" aria-label="Fermer" title="Fermer">×</button></span></div>
  <div class="lchtool">${T.map(([a,ic,n,on])=>`<button data-act="${a}" class="${on?'on':''}"><img src="${iconSrc(icon(ic))}" alt=""><span>${n}</span></button>`).join('')}</div>
  ${state.lchBgOpen?lchBgPanel():''}
  <div class="lchlist" id="lchList">${(()=>{if(!state.lchShown)lchMarkShown();const h=lchListHTML();lchMarkShown();return h})()}</div>
@@ -3144,8 +3148,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'lchsay':{const m=(D[b.dataset.k]||{}).m||[];const x=m[+b.dataset.i];if(x)lchSpeak(x.t);break}
  case'lchvoice':setS(x=>{x.lchVoice=!x.lchVoice});render();break;
  case'lchmin':state.lchMin=!state.lchMin;render();break;
- case'lchmax':state.lchMax=!state.lchMax;render();break;
- case'lchclose':state.lchMax=false;state.lumiTab='soin';render();break;
+ case'lchmax':setS(x=>{x.lchFull=!lchFull()});render();break;
+ case'lchclose':state.lumiTab='soin';render();break;
  case'lchplan':location.hash='#planning';break;
  case'lchhug':if(!apiKey()){petCaress();lchPush({r:'u',t:'Un gros câlin pour toi ♡'});lchPush({r:'l',t:rnd(['Hihi, merci ! Câlin tout doux en retour ♡','Je te serre fort fort ✦','Ça me réchauffe toute ma lumière ♡'])});lchRefresh();break}petReact('blush','blush',2200);await lchAsk('Un gros câlin pour toi ♡');break;
  case'lchdep':{const m=(D[b.dataset.k]||{}).m||[];const x=m[+b.dataset.i];if(!x||!x.dep)break;x.dep.forEach(e=>bdgAdd('var',e.n,e.a));x.depOk=1;save(b.dataset.k);toast('Noté dans ton budget ✿');lchRefresh();break}
