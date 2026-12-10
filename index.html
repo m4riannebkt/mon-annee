@@ -1675,7 +1675,7 @@ async function storyImg(){const Y=STORY.Y;const r=recap(Y+'-01-01',Y+'-12-31');c
  items.forEach(([b,t],i)=>{const x=i%2?W*0.7:W*0.3,y=740+Math.floor(i/2)*300;c.fillStyle=V('a1')||'#c2547e';c.font=`700 100px ${disp}`;c.fillText(String(b),x,y);c.fillStyle=V('ink')||'#3f1d22';c.font=`500 40px ${body}`;c.fillText(t,x,y+60)});
  c.font=`700 52px ${disp}`;c.fillStyle=V('a1')||'#c2547e';c.fillText('Lumiii ✦',W/2,1620);await shareCanvas(cv,'mon-annee-'+Y+'.png')}
 async function shareCanvas(cv,name){const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob){toast('Impossible de créer l’image');return}const f=new File([blob],name,{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const mob=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent);if(mob&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Image enregistrée 🌸')}
 
 /* ---------- ambiance de saison (toute l'app) ---------- */
