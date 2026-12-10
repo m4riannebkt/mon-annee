@@ -344,6 +344,7 @@ nav.main a:hover img{transform:rotate(-8deg) scale(1.08)}
 .pic.selm{cursor:pointer}.pic.selm img{transition:opacity .15s}.pic.picked img{opacity:.55}.pic.picked{outline:3px solid var(--a1);outline-offset:3px}
 .pchk{position:absolute;top:10px;left:10px;z-index:3;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--a1);display:grid;place-items:center;font-weight:900;color:#fff}.pic.picked .pchk{background:var(--a1)}
 .btn.danger,.btn.ghost.danger{color:#b0304f}.btn.sm.danger:not(.ghost){background:#c2405f;color:#fff}
+.nrow{display:flex;align-items:center;gap:6px}.nrow .nitem{flex:1;min-width:0}.nok{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--a1);font-weight:900;cursor:pointer}.nok:hover{background:var(--a1);color:#fff}
 .bellw{position:relative;flex:none;margin-left:auto}
 .bell{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}
 .bell img{width:44px;height:44px;border-radius:50%;box-shadow:0 3px 10px rgba(60,40,120,.25);animation:bspin 14s linear infinite}
@@ -1403,7 +1404,7 @@ const ANN=[['a-proches','Nouveau : Mes proches','Une petite fiche par personne, 
 function notifs(){const st=ST(),y=YEAR(),d=new Date(),out=[];
  if(PREP())out.push(['prep-'+y,'On prépare ton année '+y+' ✿','Prends le temps de choisir tes objectifs '+y+'. Le 1er janvier, ton vision board passe en '+y+' tout seul.','#objectifs','etoile-or']);
  if(d.getMonth()===0&&d.getDate()<=15)out.push(['ny-'+y,'Bonne année ! Ton année '+y+' commence','Une fleur à la fois. Je suis fière de toi d’être là.','#accueil','confettis-or']);
- const pend=gardenPending().length;if(pend)out.push(['fl-'+TODAY()+'-'+pend,pend>1?pend+' fleurs attendent d’être plantées':'Une fleur attend d’être plantée','Va dans ton jardin et touche la prairie pour la planter.','#focus','fleur-04']);
+ const pend=gardenPending().length;if(pend)out.push(['fl-'+TODAY(),pend>1?pend+' fleurs attendent d’être plantées':'Une fleur attend d’être plantée','Va dans ton jardin et touche la prairie pour la planter.','#focus','fleur-04']);
  badges().filter(b=>b[1]).forEach(b=>out.push(['b-'+b[0],'Badge gagné : '+b[0],b[3],'#accueil',b[2]]));
  const p=points();st.rewards.filter(r=>!r.got&&p.left>=num(r.cost)).forEach(r=>out.push(['r-'+r.id,'Tu peux débloquer : '+r.t,'Tu as assez de pétales ('+r.cost+'). Tu l’as mérité !','#accueil','btn-heart']));
  people().forEach(pp=>{const n=bdIn(pp);if(n<=7)out.push(['bd-'+pp.id+'-'+bdNext(pp),n===0?'C’est l’anniversaire de '+(pp.name||'?')+' aujourd’hui !':'Anniversaire de '+(pp.name||'?')+' dans '+n+' jour'+(n>1?'s':''),(pp.gifts||[]).filter(g=>!g.got).length?'Tu as déjà des idées de cadeaux dans sa fiche.':'Ajoute une idée de cadeau dans sa fiche.','#proches',pp.photo?'btn-heart':(pp.av||'btn-heart')])});
@@ -1412,11 +1413,11 @@ function notifs(){const st=ST(),y=YEAR(),d=new Date(),out=[];
  if(PREP())out.push(['ry-'+(y-1),'Ton récap '+(y-1)+' est prêt','Tes fleurs, tes heures, tes euros… et tu choisis quoi garder pour '+y+'.','#bilan','confettis-or']);
  if(d.getHours()>=19&&!(D['j-'+TODAY()]||{}).g1)out.push(['j-'+TODAY(),'C’est l’heure de ton rituel du soir','Ton humeur et 3 petites choses positives, rien de plus.','#journal','sceau-lune']);
  ANN.forEach(a=>out.push([a[0],a[1],a[2],a[3],'bulle-notif']));
- return out}
+ const hid=ST().nHide||[];return out.filter(n=>!hid.includes(n[0]))}
 const nRead=()=>ST().nRead||[];
 const nUnread=()=>{const r=nRead();return notifs().filter(n=>!r.includes(n[0])).length};
 function bellHTML(){const u=nUnread();return`<button class="bell ${u?'has':''}" data-act="bell" aria-label="Mes notifications${u?' ('+u+' nouvelles)':''}"><img src="img/bulle-notif.webp" alt="">${u?`<i class="ndot">${u>9?'9+':u}</i>`:''}</button>`}
-function bellPanel(){const r=nRead(),l=notifs();return`<div class="npanel" role="dialog" aria-label="Mes notifications"><div class="row between"><b>Mes petites nouvelles</b><button class="x" data-act="bell" aria-label="Fermer">×</button></div>${l.length?l.map(n=>`<a class="nitem ${r.includes(n[0])?'':'new'}" href="${n[3]}" data-act="ngo"><img src="img/${n[4]}.webp" alt=""><span><b>${esc(n[1])}</b><small>${esc(n[2])}</small></span></a>`).join(''):'<p class="small muted">Rien de nouveau pour l’instant. Profite ✿</p>'}</div>`}
+function bellPanel(){const nw=state.bellNew||[],l=notifs();return`<div class="npanel" role="dialog" aria-label="Mes notifications"><div class="row between"><b>Mes petites nouvelles</b><span class="row" style="gap:4px">${l.length?`<button class="btn sm ghost" data-act="nclear">Tout effacer</button>`:''}<button class="x" data-act="bell" aria-label="Fermer">×</button></span></div>${l.length?l.map(n=>`<div class="nrow"><a class="nitem ${nw.includes(n[0])?'new':''}" href="${n[3]}" data-act="ngo"><img src="img/${n[4]}.webp" alt=""><span><b>${esc(n[1])}</b><small>${esc(n[2])}</small></span></a><button class="nok" data-act="nhide" data-v="${esc(n[0])}" aria-label="C’est vu, effacer" title="C’est vu">✓</button></div>`).join(''):'<p class="small muted">Rien de nouveau pour l’instant. Profite ✿</p>'}</div>`}
 function heroStats(){const gs=goals(),stars=gs.filter(g=>g.star);const glob=stars.length?stars.reduce((a,g)=>a+prog(g),0)/stars.length:0;const now=new Date(),Y=YEAR(),y27=new Date(Y,0,1);const dd=Math.ceil((y27-now)/864e5);const dl=dd>0?['J-'+dd,'avant '+Y]:['Jour '+(Math.floor((now-y27)/864e5)+1),'de '+Y];
  return`<div class="stats"><span><b>${Math.round(glob*100)} %</b>de mes 10 objectifs</span><span><b>${dl[0]}</b>${dl[1]}</span><span><b>${eur(gs.reduce((a,g)=>a+saved(g),0))}</b>mis de côté</span></div>`}
 function top3(gs){const pin=ST().homeGoals||[];const a=gs.filter(g=>pin.includes(g.id));const rest=gs.filter(g=>!pin.includes(g.id)&&prog(g)<1).sort((x,y)=>(y.imp||0)-(x.imp||0)||prog(y)-prog(x));return[...a,...rest].slice(0,3)}
@@ -1677,7 +1678,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  switch(a){
  case'open':e.preventDefault();openGoal(id);break;
  case'close':closeSheet();break;
- case'bell':{const was=state.bell;state.bell=!state.bell;if(was){const ids=notifs().map(n=>n[0]);setS(s=>{s.nRead=[...new Set([...(s.nRead||[]),...ids])].slice(-300)})}render();break}
+ case'bell':{state.bell=!state.bell;state.metp=false;if(state.bell){const r=nRead();const ids=notifs().map(n=>n[0]);state.bellNew=ids.filter(i=>!r.includes(i));if(state.bellNew.length)setS(s=>{s.nRead=[...new Set([...(s.nRead||[]),...ids])].slice(-300)})}render();break}
+ case'nhide':{const v=b.dataset.v;setS(s=>{s.nHide=[...new Set([...(s.nHide||[]),v])].slice(-400)});$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');break}
+ case'nclear':{const ids=notifs().map(n=>n[0]);setS(s=>{s.nHide=[...new Set([...(s.nHide||[]),...ids])].slice(-400)});state.bell=false;render();toast('Notifications effacées ✿');break}
  case'ngo':{state.bell=false;const ids=notifs().map(n=>n[0]);setS(s=>{s.nRead=[...new Set([...(s.nRead||[]),...ids])].slice(-300)});setTimeout(render,50);break}
  case'low':state.lowPick=null;setS(s=>s.low=!s.low);render();break;
  case'stepdone':{const g=gById(b.dataset.g);upd('g-'+g.id,x=>{const s=x.steps.find(s=>s.id===b.dataset.s);if(s){s.done=true;s.at=TODAY()}});petals();toast('+5 pétales. '+rnd(st.msgs));render();break}
