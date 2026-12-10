@@ -1037,6 +1037,14 @@ body[data-hd=libre] nav.main,body[data-hd=libre] .modes{background:color-mix(in 
 .tvra{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tvc.hasimg{display:grid;grid-template-columns:72px 1fr;column-gap:12px}.tvc.hasimg>*:not(.tvcov){grid-column:2}.tvcov{grid-row:1/span 6;width:72px;height:102px;padding:0;border:0;background:none;cursor:pointer;position:relative;align-self:start}.tvcov img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}.tvcov i{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:13px;background:var(--card);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;box-shadow:0 1px 4px #0003}
 .seg{display:inline-flex;background:color-mix(in srgb,var(--pink) 40%,var(--card));border-radius:99px;padding:4px;gap:4px}.seg button{border:0;background:none;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}.seg button.on{background:var(--card);color:var(--a1);box-shadow:0 2px 8px -4px var(--a1)}
+
+/* stickers du carnet toujours au-dessus (photos, bas de page, encadrés voisins) */
+.pages{position:relative;z-index:6}
+.paper .stk{z-index:5}.paper.deco .stk.sel{z-index:7}
+
+.decobar{transition:opacity .25s,transform .25s}
+body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%) translateY(40%)}
+.book:has(.paper.deco){margin-bottom:48vh}
 </style>
 </head>
 <body>
@@ -1333,8 +1341,11 @@ function paperStk(j,pg){return(j.stk||[]).map((s,i)=>{if((s.p||1)!==(pg||1))retu
 function galleryHTML(){const ds=myDrawings();return`<div class="row between"><h3>Mes dessins</h3><div class="row"><button class="btn sm" data-act="draw">Dessiner</button><button class="btn sm ghost" data-act="dimport">+ Importer</button></div></div>
  ${ds.length?`<div class="dgal">${ds.map(k=>`<button class="dth" data-act="dview" data-v="${k}"><img src="${imgSrc(D[k])}" alt="Mon dessin" loading="lazy"></button>`).join('')}</div>`:`<p class="small muted">Dessine ici avec ton stylet, ou importe tes dessins de ta tablette (Procreate, Notes, Photos…). Ils deviennent aussi des stickers pour ton carnet.</p>`}`}
 function dview(k){const v=D[k];if(!v)return;const o=document.createElement('div');o.id='dvOv';o.className='dv-ov';o.innerHTML=`<div class="dv-in"><img src="${imgSrc(v)}" alt="Mon dessin"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn sm" data-act="dtopage" data-v="${k}">Mettre sur ma page du jour</button><button class="btn sm ghost solid" data-act="dicon" data-v="${k}">En faire un sticker ou une icône</button><button class="btn sm ghost solid" data-act="ddel" data-v="${k}">Supprimer</button><button class="btn sm ghost solid" data-act="dvclose">Fermer</button></div></div>`;o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.appendChild(o)}
-function addStkToPage(v,z){const k='j-'+state.jDay;D[k]=D[k]||{};upd(k,j=>{j.stk=(j.stk||[]).concat({p:state.jLast||state.jPage||1,s:v,x:Math.round(z>1?30:50+Math.random()*35),y:Math.round(z>1?20:Math.random()*80),r:Math.round(Math.random()*30-15),z:z||1}).slice(-40)});state.selStk=(D[k].stk||[]).length-1}
+function stkVisY(pg){const el=$(pg===2?'#paper2':'#paper')||$('#paper');if(!el)return null;const r=el.getBoundingClientRect();if(!r.height)return null;const bar=$('.decobar:not(.min):not(.top)');const bottom=bar?bar.getBoundingClientRect().top:innerHeight;const top=$('.decobar.top:not(.min)')?$('.decobar.top').getBoundingClientRect().bottom:0;const want=top+(bottom-top)*(.25+Math.random()*.35);return Math.max(2,Math.min(92,Math.round((want-r.top)/r.height*100)))}
+function addStkToPage(v,z){const k='j-'+state.jDay;D[k]=D[k]||{};const pg=state.jLast||state.jPage||1;const vy=stkVisY(pg);upd(k,j=>{j.stk=(j.stk||[]).concat({p:pg,s:v,x:Math.round(z>1?30:15+Math.random()*60),y:vy!=null?vy:Math.round(z>1?20:Math.random()*80),r:Math.round(Math.random()*30-15),z:z||1}).slice(-40)});state.selStk=(D[k].stk||[]).length-1}
 /* glisser, agrandir, tourner les stickers */
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.paper.deco .stk'))document.body.classList.add('stkdrag')},true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>document.body.classList.remove('stkdrag')));
 let stkDrag=null;const stkPts=new Map();
 function stkApply(d){const z=d.z,el=d.el;el.style.width=el.style.height=Math.round(52*z)+'px';el.style.transform=`rotate(${d.r}deg)`;el.style.left=d.x+'%';el.style.top=d.y+'%';const t=el.querySelector('.stk-tools');if(t)t.style.transform=`rotate(${-d.r}deg)`}
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('.paper.deco .stk');if(!el||el.classList.contains('lk')||e.target.closest('button'))return;e.preventDefault();
