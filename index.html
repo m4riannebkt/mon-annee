@@ -1194,7 +1194,8 @@ const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(+n||0);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
 const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
-const safeImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(String(u||''))?String(u):'';
+const safeImg=u=>{u=String(u||'');if(u.startsWith('ref:img-')){const d=D[u.slice(4)];u=String(d&&d.data||'')}return/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u)?u:''};
+function storePhoto(data){const k='img-'+uid();D[k]={kind:'photo',data};save(k);return'ref:'+k}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -2518,12 +2519,12 @@ let pickNote='';
 $('#filePick').addEventListener('change',async e=>{pickNote='';if(pickMode==='lumipack'){await lumiPackFiles([...e.target.files]);return}if(pickMode==='lumione'){for(const f of [...e.target.files].slice(0,12)){try{await lumiOne(f)}catch(err){}}toast('Image ajoutée 🌟');render();return}const files=[...e.target.files].slice(0,12);let n=0;for(const f of files){try{
  if(pickMode==='potimg'){const fo=state.imgFor;if(fo){const data=await shrinkPng(f,360);if(fo.k==='g')upd('g-'+fo.id,x=>x.potImg=data);else upd('w-'+fo.id,x=>x.img=data);state.imgFor=null}}
  else if(pickMode==='book'){const data=await shrink(f,500,.8);upd(state.bkE,x=>x.img=data)}
- else if(pickMode==='cpref'||pickMode==='cpph'){const data=await shrink(f,900,.72);upd(state.cp,c=>{const a=pickMode==='cpref'?'ref':'ph';c[a]=c[a]||[];c[a].push(data)})}
+ else if(pickMode==='cpref'||pickMode==='cpph'){const data=storePhoto(await shrink(f,900,.72));upd(state.cp,c=>{const a=pickMode==='cpref'?'ref':'ph';c[a]=c[a]||[];c[a].push(data)})}
  else if(pickMode==='outfit'){const data=await shrink(f,700,.78);upd(state.ofK,o=>{o.p=o.p||{};o.p[state.ofS]=data})}
  else if(pickMode==='mm'){const data=await shrink(f,600,.75);updc(MMK(),m=>{m.imgs=m.imgs||[];m.imgs[state.mmI||0]=data})}
- else if(pickMode==='pin'){const data=await shrink(f,900,.72);upd(state.pin,p=>{p.ph=p.ph||[];p.ph.push(data)})}
+ else if(pickMode==='pin'){const data=storePhoto(await shrink(f,900,.72));upd(state.pin,p=>{p.ph=p.ph||[];p.ph.push(data)})}
  else if(pickMode==='board'){const data=await shrink(f,1000,.72);const k='v-'+uid();D[k]={b:state.board,data,note:'',at:Date.now()+n};save(k)}
- else if(pickMode==='dessin'){const data=f.type==='image/png'?await shrinkPng(f,1400):await shrinkFit(f,1600);const k='img-'+uid();D[k]={kind:'dessin',data,at:Date.now()+n};save(k);state.stkTab='dessins'}
+ else if(pickMode==='dessin'){let data=f.type==='image/png'?await shrinkPng(f,1400):await shrinkFit(f,1600);if(data.length>800000)data=await shrinkFit(f,1600);const k='img-'+uid();D[k]={kind:'dessin',data,at:Date.now()+n};save(k);state.stkTab='dessins'}
  else if(pickMode==='icon'){const data=f.type==='image/gif'&&f.size<400000?await readURL(f):await shrinkPng(f,320);const k='img-'+uid();D[k]={kind:'icon',data};save(k);if(state.icSlot)setIcon(state.icSlot,k)}
  else if(pickMode==='proche'){const data=await shrink(f,360,.82);upd('pp-'+state.pp,p=>p.photo=data)}
  else if(pickMode==='garden'){const data=await shrinkFit(f,2400);const k='img-'+uid();D[k]={kind:'garden',data};save(k);setS(s=>{s.gardenBg=k})}
@@ -2557,7 +2558,8 @@ async function callOther(pv,content,maxTok){const key=provKey(pv);const blocks=t
 async function claudeJSON(prompt){if(!apiKey()){openClaude(prompt.split(/Réponds uniquement en JSON/i)[0].trim()+'\n\nRéponds simplement, en français, sous forme de petite liste.');throw{code:'opened'}}
  const t=await callClaude(prompt+'\n\nRéponds uniquement avec le JSON demandé, sans texte autour.');const m=t.match(/[\[{][\s\S]*[\]}]/);if(!m)throw{code:'invalid_json'};try{return JSON.parse(m[0])}catch(e){throw{code:'invalid_json'}}}
 const aiErr=e=>({opened:'J’ai ouvert Claude avec ta demande toute prête.',bad_key:`Ta clé ${aiName()} ne marche pas, vérifie-la dans Perso.`,rate_limited:'Trop de demandes, réessaie dans un moment.',refused:`${aiName()} n’a pas pu répondre à ça.`,invalid_json:'Réponse illisible, réessaie.'}[e&&e.code]||`${aiName()} n’a pas pu répondre, réessaie plus tard.`);
-async function shrinkPng(f,max){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/png'))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+async function shrinkPng(f,max){let d=await shrinkPng0(f,max);let m=max;while(d.length>700000&&m>200){m=Math.round(m*.8);d=await shrinkPng0(f,m)}return d}
+async function shrinkPng0(f,max){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/png'))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
 async function shrinkFit(f,max){let q=.88,d=await shrink(f,max,q);while(d.length>900000&&q>.5){q-=.08;d=await shrink(f,max,q)}if(d.length>900000)d=await shrink(f,Math.round(max*.7),.7);return d}
 function notify(m){try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('Lumiii',{body:m,icon:'icons/icon-192.png'}));else new Notification('Mon année 2027',{body:m})}catch(e){}}
