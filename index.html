@@ -322,6 +322,7 @@ nav.main a:hover img{transform:rotate(-8deg) scale(1.08)}
 .fr-cam .frbox{position:relative;width:100%;overflow:hidden}.fr-cam .phw{position:absolute;overflow:hidden;z-index:0;border-radius:3px}.fr-cam .phw .ph,.pic .fr-cam .phw .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}.fr-cam.under .phw{z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.2)}.fr-cam .frbox .fr,.pic .fr-cam .frbox .fr{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .pww{position:relative}.pww input{padding-right:46px;width:100%}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer;padding:4px 6px;line-height:1}
 .mde{display:none}@media (max-width:480px){.mdw{display:none}.mde{display:inline}}
+.lgtx{display:flex;flex-direction:column;line-height:1.05}.lgclk{font-family:var(--body,Poppins),sans-serif;font-size:11.5px;font-weight:600;color:var(--muted,#8a6b72);letter-spacing:.2px;margin-top:2px;white-space:nowrap}.lgclk b{color:#c2547e;font-weight:700}
 .bellw{position:relative;flex:none;margin-left:auto}
 .bell{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}
 .bell img{width:44px;height:44px;border-radius:50%;box-shadow:0 3px 10px rgba(60,40,120,.25);animation:bspin 14s linear infinite}
@@ -681,7 +682,7 @@ h1 .ltw:nth-child(odd){transform:rotate(-4deg)}h1 .ltw:nth-child(even){transform
 </svg>
 
 <header class="top">
- <a class="logo" id="logo" href="#accueil"><img src="img/etoile-irisee-02.webp" alt=""><span id="logoTxt">Lumiii</span></a>
+ <a class="logo" id="logo" href="#accueil"><img src="img/etoile-irisee-02.webp" alt=""><span class="lgtx"><span id="logoTxt">Lumiii</span><span id="lgClock" class="lgclk"></span></span></a>
  <nav class="main" id="nav"></nav>
  <div class="bellw" id="bellw"></div>
  <div class="modes" id="modes" role="group" aria-label="Clair ou sombre"></div>
@@ -1090,7 +1091,7 @@ const VIEWS=[['accueil','Accueil','i-home'],['objectifs','Objectifs','i-folder']
 const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)||h==='proches'||h==='bilan'?h:'accueil'};
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'fait',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
-function render(){try{if(D.settings)migrateRw()}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=navHTML(false);$('#logoTxt').textContent='Lumiii';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair','☀️'],['auto','Auto','✨'],['sombre','Sombre','🌙']].map(([m,n,e])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde">${e}</span></button>`).join('');
+function render(){try{if(D.settings)migrateRw()}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=navHTML(false);$('#logoTxt').textContent='Lumiii';tickClock();$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair','☀️'],['auto','Auto','✨'],['sombre','Sombre','🌙']].map(([m,n,e])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde">${e}</span></button>`).join('');
  const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,perso:vPerso,proches:vProches,bilan:vBilan}[v])();
  after(v)}
 let pendingRender=false;
@@ -1324,6 +1325,8 @@ const stepPetals=()=>allSteps().reduce((a,[,n])=>a+Math.floor(num(n)/10000)*10,0
 function stepsHTML(){const n=stepsOf(TODAY());const p=Math.min(1,n/10000);const wk=Array.from({length:7},(_,i)=>addDays(TODAY(),i-6));return`<div class="stepbox"><div class="row between"><b>👟 Mes pas aujourd’hui</b><span class="small muted">+10 pétales tous les 10 000 pas</span></div><div class="row" style="margin-top:6px;align-items:center"><input type="number" min="0" step="100" id="stepsin" value="${n||''}" placeholder="0" style="width:8em"><b class="big" style="font-size:24px">${n.toLocaleString('fr-FR')}</b><span class="small muted">/ 10 000</span></div><div class="bar" style="margin-top:6px"><i style="width:${p*100}%"></i></div><div class="stepwk">${wk.map(d=>{const v=stepsOf(d);return`<span title="${fdate(d)} : ${v} pas"><i style="height:${Math.min(100,v/150)}%"></i><small>${JOURS[pd(d).getDay()].slice(0,1)}</small></span>`}).join('')}</div><details class="small" style="margin-top:6px"><summary style="font-weight:700">Automatique avec ton iPhone</summary><p>Un Raccourci iPhone peut lire tes pas dans Santé et les envoyer ici chaque soir. Je t’explique comment le créer dans le guide d’installation.</p></details></div>`}
 function stepsFromUrl(){const q=new URLSearchParams(location.search);const n=q.get('pas');if(n==null)return;const d=/^\d{4}-\d{2}-\d{2}$/.test(q.get('jour')||'')?q.get('jour'):TODAY();q.delete('pas');q.delete('jour');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);const v=parseInt(String(n).replace(/\D/g,''))||0;setSteps(d,v);toast('👟 '+v.toLocaleString('fr-FR')+' pas enregistrés');render()}
 
+function tickClock(){const el=document.getElementById('lgClock');if(!el)return;const d=new Date();const j=d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');const h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});el.innerHTML=`${j} · <b>${h}</b>`}
+setInterval(tickClock,15000);document.addEventListener('visibilitychange',tickClock);
 const PREP=()=>new Date().getMonth()===11;
 const YEAR=()=>{const d=new Date();return d.getMonth()===11?d.getFullYear()+1:d.getFullYear()};
 const titleTxt=()=>{const t=ST().title||'';if(!t||/^Mon année \d{4}$/.test(t.trim()))return'Mon année '+YEAR();return t.replace(/\{an(née)?\}/gi,YEAR())};
