@@ -51,8 +51,10 @@ async function pinterest(docs) {
     console.log('Pinterest', b.id, pins.length, err);
   }
 }
-const NT = process.env.NOTION_TOKEN;
-const NH = { Authorization: 'Bearer ' + NT, 'Notion-Version': '2022-06-28' };
+const NTS = [process.env.NOTION_TOKEN, process.env.NOTION_TOKEN_2, process.env.NOTION_TOKEN_3].filter(Boolean);
+const NT = NTS.length > 0;
+let NH = {};
+const nUse = i => { NH = { Authorization: 'Bearer ' + NTS[i], 'Notion-Version': '2022-06-28' }; };
 function rt(a) { return (a || []).map(x => x.plain_text || '').join(''); }
 async function nBlocks(id, depth, out) {
   let cursor = '';
@@ -84,11 +86,17 @@ async function notion(docs) {
     const cv = cur.exists && cur.data().v;
     if (cv && now - (cv.at || 0) < 30 * 60 * 1000 && !pg.force) continue;
     let title = '', text = '', err = '';
-    try {
+    let found = false;
+    for (let ti = 0; ti < NTS.length && !found; ti++) {
+      nUse(ti);
       const r = await fetch('https://api.notion.com/v1/pages/' + pg.id, { headers: NH });
-      if (r.ok) { const j = await r.json(); const tp = Object.values(j.properties || {}).find(x => x.type === 'title'); title = tp ? rt(tp.title) : ''; }
-      const out = []; await nBlocks(pg.id, 2, out); text = out.join('\n').slice(0, 80000);
-    } catch (e) { err = String(e.message || e).slice(0, 200); }
+      if (!r.ok) { err = r.status === 404 ? 'Page introuvable : dans Notion, ••• › Connexions › ajoute Lumiii (dans le bon compte).' : 'Notion ' + r.status; continue; }
+      found = true; err = '';
+      try {
+        const j = await r.json(); const tp = Object.values(j.properties || {}).find(x => x.type === 'title'); title = tp ? rt(tp.title) : '';
+        const out = []; await nBlocks(pg.id, 2, out); text = out.join('\n').slice(0, 80000);
+      } catch (e) { err = String(e.message || e).slice(0, 200); }
+    }
     await ref.set({ v: { id: pg.id, title: title || (cv && cv.title) || 'Page Notion', text, err, at: now }, u: now, s: admin.firestore.FieldValue.serverTimestamp() });
     console.log('Notion', pg.id, text.length, err);
   }

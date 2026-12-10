@@ -26,3 +26,5 @@ jobs:
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_TOKEN_2: ${{ secrets.NOTION_TOKEN_2 }}
+          NOTION_TOKEN_3: ${{ secrets.NOTION_TOKEN_3 }}
