@@ -1,0 +1,27 @@
+name: Notifications Lumiii
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: notifs
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: notifs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: notifs/package-lock.json
+      - run: npm ci --omit=dev
+        working-directory: notifs
+      - run: node send.mjs
+        working-directory: notifs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
