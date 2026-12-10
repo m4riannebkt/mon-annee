@@ -959,7 +959,8 @@ async function push(k){if(writing[k]){again.add(k);return}writing[k]=true;
 let SYNC='local';
 const syncTxt=()=>({wait:'Connexion à ta sauvegarde…',ok:'Synchronisé sur tous tes appareils',local:'Sauvegardé sur cet appareil seulement',login:'Connecte-toi pour synchroniser',err:'Synchro indisponible pour le moment, tes changements restent ici'}[SYNC]);
 function setSync(s){SYNC=s;document.querySelectorAll('.syncTxt').forEach(el=>el.textContent=syncTxt());const dot=$('#syncDot');if(dot)dot.dataset.s=s}
-const getCfg=()=>{try{return JSON.parse(localStorage.getItem('vb-firebase')||'null')}catch(e){return null}};
+const FB_DEFAULT={apiKey:"AIzaSyBUij9kmq7jXmqcuYrWfqQuX6esLAKkYmc",authDomain:"mon-annee.firebaseapp.com",projectId:"mon-annee",storageBucket:"mon-annee.firebasestorage.app",messagingSenderId:"702604272055",appId:"1:702604272055:web:fd4e8b84b9c320630e0832"};
+const getCfg=()=>{try{const c=JSON.parse(localStorage.getItem('vb-firebase')||'null');if(c&&c.apiKey)return c}catch(e){}return /github\.io$/.test(location.hostname)?FB_DEFAULT:null};
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)})}
 let fbReady=false,fuser=null,unsub=null;
 async function initFirebase(){const cfg=getCfg();if(!cfg||!cfg.apiKey){setSync('local');return}
