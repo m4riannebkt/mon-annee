@@ -920,15 +920,25 @@ body[data-hd=libre] nav.main,body[data-hd=libre] .modes{background:color-mix(in 
 .balloons{position:absolute;top:6%;left:0;right:0;text-align:center;font-size:42px;letter-spacing:30px;animation:pfl 3s ease-in-out infinite;z-index:1}
 .etstage.sc-sleepy .etsay,.etstage.sc-dance .etsay{color:inherit}
 .pai{position:absolute;pointer-events:none;height:auto;transform:translate(-50%,calc(-50% + var(--ay,0%))) scale(var(--as,1));left:50%;z-index:3}
-.pai.s-top{top:6%;width:52%}.pai.c-couronne{width:46%;top:8%}.pai.c-pousse{width:34%;top:2%}.pai.c-fete{width:38%;top:-6%}.pai.c-chapeau{width:60%;top:12%}.pai.c-oreilles{width:84%;top:16%}.pai.c-noeud{width:46%;top:8%;left:62%}
-.pai.s-eyes{top:53%;width:56%}.pai.s-neck{top:84%;height:34%;width:auto;max-width:70%}.pai.s-head{top:42%;width:106%}
-.pai.s-top{max-height:58%;width:auto;max-width:60%}.pai.c-oreilles{max-width:none}
-.pai.s-back{top:46%;width:260%;z-index:-1}.pai.s-side{top:82%;left:96%;width:36%}
+.pai.s-top{top:8%;width:54%;max-height:60%}.pai.c-couronne{width:52%;top:9%}.pai.c-pousse{width:52%;top:0%}.pai.c-fete{width:42%;top:-4%;max-height:70%}.pai.c-chapeau{width:70%;top:13%;max-width:72%}.pai.c-oreilles{width:74%;top:17%;max-width:none}.pai.c-noeud{width:52%;top:9%;left:64%}
+.pai.s-eyes{top:51%;left:51%;width:82%}.pai.s-neck{top:91%;height:46%;width:auto;max-width:90%}.pai.s-head{top:42%;width:108%}
+.pai.s-back{top:46%;height:135%;width:auto;max-width:290%;z-index:-1}.pai.s-side{top:84%;left:96%;width:44%}
 .dcrow{margin:10px 0}.dcthumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
 .dct{position:relative;flex:0 0 auto;width:74px;height:96px;border-radius:12px;border:2px solid transparent;background-size:cover;background-position:center;cursor:pointer}.dct.on{border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 30%,transparent)}.dct i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:13px}
 .act{position:relative;flex:0 0 auto;width:72px;height:72px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:6px;cursor:pointer}.act img{width:100%;height:100%;object-fit:contain}.act.on{border-color:var(--a1);background:color-mix(in srgb,var(--pink) 18%,var(--card))}.act[disabled]{opacity:.45}
 .dct .x,.act .x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);font-size:14px;line-height:18px;text-align:center;display:none}.dct:hover .x,.act:hover .x,.dct.on .x,.act.on .x{display:block}
 .accadj{margin-top:10px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--pink) 10%,transparent)}.accrow{display:flex;align-items:center;gap:10px;margin-top:6px}.accrow img{width:40px;height:40px;object-fit:contain}.accrow label{flex:1}.accrow input{width:100%}
+.jarc{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.jar2{position:relative;width:120px;cursor:pointer;transition:transform .2s}.jar2:hover{transform:rotate(-3deg)}.jar2>img{display:block;width:100%;height:auto;position:relative;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+.jarin2{position:absolute;z-index:1;overflow:hidden;border-radius:12px 12px 24px 24px}.jarin2 i{position:absolute;width:15px;height:15px;background:var(--c);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.jarch{display:flex;gap:4px}.jarch button{width:28px;height:28px;padding:2px;border-radius:8px;border:1.5px solid transparent;background:none;cursor:pointer;opacity:.6}.jarch button.on{border-color:var(--a1);opacity:1}.jarch img{width:100%;height:100%;object-fit:contain}
+.hbrow2{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1.5px dashed var(--line)}.hbrow2:last-child{border-bottom:0}
+.hbring{position:relative;width:58px;height:58px;flex:none;border-radius:50%;border:0;cursor:pointer;background:conic-gradient(var(--hc) calc(var(--p)*1%),color-mix(in srgb,var(--hc) 18%,transparent) 0);display:grid;place-items:center;transition:transform .15s}.hbring:active{transform:scale(.92)}
+.hbring span{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:24px}
+.hbcount{font:800 15px var(--body);color:var(--hc);filter:brightness(.8)}
+.hbslots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}.hbslots button{width:32px;height:32px;border-radius:50%;border:0;background:color-mix(in srgb,var(--hc) 12%,transparent);font-size:17px;cursor:pointer;filter:grayscale(1);opacity:.4;transition:transform .2s,opacity .2s}.hbslots button.on{filter:none;opacity:1;background:color-mix(in srgb,var(--hc) 30%,transparent);animation:hbpop .35s}
+@keyframes hbpop{50%{transform:scale(1.25)}}
+.hbweek{display:flex;gap:4px}.hbweek i{width:20px;height:20px;border-radius:50%;font:700 10px/20px var(--body);text-align:center;font-style:normal;color:var(--muted,#999);background:color-mix(in srgb,var(--ink) 6%,transparent)}.hbweek i.on{background:var(--hc);color:#fff}.hbweek i.half{background:color-mix(in srgb,var(--hc) 40%,transparent);color:#fff}.hbweek i.today{outline:2px solid var(--a1);outline-offset:1px}
 .petim{border:2px solid transparent;border-radius:14px;background:var(--card);padding:4px;cursor:pointer;aspect-ratio:1}.petim.on{border-color:var(--a1)}.petim img{width:100%;height:100%;object-fit:contain}
 .huebar{-webkit-appearance:none;appearance:none;height:14px;border-radius:99px;background:linear-gradient(90deg,#f27aa6,#f2a35a,#e8d24a,#7fd18b,#5ec8e0,#7f8ef0,#c27af2,#f27aa6);border:0;padding:0}
 </style>
@@ -1839,7 +1849,8 @@ function libHTML(){const bs=books();const f=state.bkF||'encours';const list=bs.f
 /* ---------- bocal à souvenirs ---------- */
 const JK=()=>'jar-'+YEAR();
 function jarHTML(){const j=D[JK()]||{it:[]};const n=(j.it||[]).length;const open=TODAY()>=YEAR()+'-12-31'||TODAY()<YEAR()+'-01-01'&&false;const fill=Math.min(100,n*2.5);
- return`<div class="jarw"><div class="jar" data-act="jarpick" title="Piocher un bonheur"><div class="jarlid"></div><div class="jarin">${Array.from({length:Math.min(n,40)},(_,i)=>`<i style="left:${(hsh(i+3)*78+6).toFixed(0)}%;bottom:${Math.min(86,Math.floor(i/6)*12+hsh(i+9)*8).toFixed(0)}%;transform:rotate(${(hsh(i+5)*90).toFixed(0)}deg);--c:${['#f7b6cf','#f2c14e','#b9a6f0','#9fd6c0','#a8d4f5'][i%5]}"></i>`).join('')}</div></div>
+ const ji=[1,2,3].includes(ST().jarImg)?ST().jarImg:3;const box={1:[18,40,82,90],2:[24,34,76,92],3:[14,26,86,92]}[ji];
+ return`<div class="jarw"><div class="jarc"><div class="jar2" data-act="jarpick" title="Piocher un bonheur"><div class="jarin2" style="left:${box[0]}%;top:${box[1]}%;right:${100-box[2]}%;bottom:${100-box[3]}%">${Array.from({length:Math.min(n,40)},(_,i)=>`<i style="left:${(hsh(i+3)*80+4).toFixed(0)}%;bottom:${Math.min(88,Math.floor(i/6)*11+hsh(i+9)*8).toFixed(0)}%;transform:rotate(${(hsh(i+5)*90).toFixed(0)}deg);--c:${['#f7b6cf','#f2c14e','#b9a6f0','#9fd6c0','#a8d4f5'][i%5]}"></i>`).join('')}</div><img src="img/bocal-${ji}.webp" alt=""></div><div class="jarch">${[1,2,3].map(k=>`<button class="${ji===k?'on':''}" data-act="jarimg" data-v="${k}" aria-label="Bocal ${k}"><img src="img/bocal-${k}.webp" alt=""></button>`).join('')}</div></div>
  <div style="flex:1;min-width:0"><div class="small muted" style="font-weight:700">Mon bocal à bonheurs</div><div class="hand" style="font-size:22px;color:var(--a1)">${n?n+' petit'+(n>1?'s':'')+' bonheur'+(n>1?'s':''):'Il attend ton premier bonheur'}</div>
  ${state.jarAdd?`<form id="jarf" class="row" style="gap:6px;margin-top:6px"><input id="jart" placeholder="Un petit bonheur…" maxlength="160" style="flex:1"><button class="btn sm">Glisser</button></form>`:`<div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-act="jaradd">✨ Glisser un bonheur</button>${n?`<button class="btn sm ghost" data-act="jarpick">Piocher</button>`:''}</div>`}
  ${state.jarShow?`<div class="jarnote hand">${esc(state.jarShow.t)}<span class="small muted"> · ${fmtD(pd(state.jarShow.d))}</span></div>`:''}
@@ -1853,8 +1864,9 @@ function hbDone(h,d){return hbCount(h,d)>=Math.max(1,num(h.n)||1)}
 function habitsHTML(){const t=TODAY();const dim=new Date(+t.slice(0,4),+t.slice(5,7),0).getDate();const hs=habits();
  return`<div class="row between"><div class="small muted" style="font-weight:700">Mes habitudes en perles</div><button class="btn sm ghost" data-act="hbedit">${state.hbEd?'✓ Fini':'✏️'}</button></div>
  ${state.hbEd?`<div class="lst">${hs.map(h=>`<div class="li it hbedr"><input data-hb="e" data-id="${h.id}" value="${esc(h.e||'')}" style="width:3em;text-align:center" aria-label="Emoji"><input data-hb="t" data-id="${h.id}" value="${esc(h.t)}" aria-label="Habitude"><input type="number" min="1" max="20" data-hb="n" data-id="${h.id}" value="${num(h.n)||1}" style="width:4em" title="Combien de fois par jour"><input type="color" data-hb="c" data-id="${h.id}" value="${esc(h.c||'#f7b6cf')}" style="width:44px;padding:2px"><button class="x" data-act="hbdel" data-id="${h.id}" aria-label="Supprimer">×</button></div>`).join('')}</div><button class="btn sm soft" data-act="hbnew">+ Une habitude</button><p class="small muted">Le chiffre, c’est combien de fois par jour (par exemple 6 verres d’eau).</p>`:
- hs.map(h=>{const c=hbCount(h,t),n=Math.max(1,num(h.n)||1);return`<div class="hbrow"><button class="hbbtn ${c>=n?'done':''}" data-act="hbtap" data-id="${h.id}" style="--hc:${h.c||'#f7b6cf'}"><span>${esc(h.e||'✿')}</span></button><div style="flex:1;min-width:0"><div class="row between"><b>${esc(h.t)}</b><span class="small muted">${n>1?`${Math.min(c,n)}/${n}`:c>=n?'Fait ✓':''}${c?` <button class="lnk" data-act="hbminus" data-id="${h.id}" aria-label="Retirer un">−</button>`:''}</span></div>
- <div class="bracelet">${Array.from({length:dim},(_,i)=>{const d=t.slice(0,8)+pad(i+1);const ok=hbDone(h,d);return`<i class="${ok?'on':''} ${d===t?'today':''}" style="--hc:${h.c||'#f7b6cf'}" title="${i+1}"></i>`}).join('')}</div></div></div>`}).join('')}`}
+ hs.map(h=>{const c=Math.min(hbCount(h,t),Math.max(1,num(h.n)||1)),n=Math.max(1,num(h.n)||1);const wk=Array.from({length:7},(_,i)=>addDays(t,i-6));return`<div class="hbrow2" style="--hc:${h.c||'#f7b6cf'}"><button class="hbring" data-act="hbtap" data-id="${h.id}" style="--p:${Math.round(c/n*100)}" aria-label="+1 ${esc(h.t)}"><span>${esc(h.e||'✿')}</span></button><div style="flex:1;min-width:0"><div class="row between"><b>${esc(h.t)}</b><span class="hbcount">${c>=n?'✓ ':''}${c}/${n}</span></div>
+ <div class="hbslots">${Array.from({length:n},(_,i)=>`<button class="${i<c?'on':''}" data-act="hbset" data-id="${h.id}" data-v="${i+1}" aria-label="${i+1}">${esc(h.e||'✿')}</button>`).join('')}</div>
+ <div class="hbweek">${wk.map(d=>`<i class="${hbDone(h,d)?'on':hbCount(h,d)?'half':''} ${d===t?'today':''}" title="${fmtD(pd(d))}">${JOURS[pd(d).getDay()].slice(0,1)}</i>`).join('')}</div></div></div>`}).join('')}`}
 
 /* ---------- cosplans ---------- */
 const cosplans=()=>Object.keys(D).filter(k=>k.startsWith('cp-')&&D[k]).map(k=>Object.assign({k},D[k])).sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
@@ -1957,7 +1969,7 @@ async function lumiImport(files){let nd=0,na=0,skip=0;const nmap={};
  for(const f of files){const m=/lumi-(acc-)?([a-z]+)-(\d+)(?:-(jour|nuit))?\./i.exec(f.name||'');
   try{if(m){const acc=!!m[1],cat=m[2].toLowerCase();if(acc?!ASLOT[cat]:!DCAT.some(c=>c[0]===cat)){skip++;continue}
     let src=f.size<650000?await readURL(f):(acc?await shrinkPng(f,420):await shrink(f,1200,.78));if(!safeImg(src)){skip++;continue}
-    const key=(acc?'a':'d')+cat+m[3];if(!nmap[key])nmap[key]=nextN(acc?'ac':'dc',cat)+Object.keys(nmap).filter(k=>k.startsWith((acc?'a':'d')+cat)).length;const n=nmap[key];
+    const key=(acc?'a':'d')+cat+m[3];if(!nmap[key])nmap[key]=nextN(acc?'ac':'dc',cat);const n=nmap[key];
     if(acc){const id=uid();D['ac-'+id]={id,cat,n,src};save('ac-'+id);na++}
     else{const v=(m[4]||'jour').toLowerCase();const id=uid();D['dc-'+id]={id,cat,n,v,src};save('dc-'+id);nd++}}
    else skip++}catch(err){skip++}}
@@ -2577,6 +2589,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'bkdel':{const k=state.bkE,old=D[k];delete D[k];save(k);state.bkE='';render();toast('Lecture retirée',()=>{D[k]=old;save(k);render()});break}
  case'jaradd':state.jarAdd=true;state.jarShow=null;render();setTimeout(()=>{const i=$('#jart');i&&i.focus()},60);break;
  case'jarpick':{const it=(D[JK()]||{}).it||[];if(!it.length){state.jarAdd=true;render();break}state.jarShow=it[Math.floor(Math.random()*it.length)];render();break}
+ case'jarimg':setS(x=>x.jarImg=+b.dataset.v);render();break;
+ case'hbset':{const h=habits().find(x=>x.id===b.dataset.id);if(!h)break;const t=TODAY(),k=HBK();D[k]=D[k]||{};D[k][h.id]=D[k][h.id]||{};const v=+b.dataset.v;const cur=num(D[k][h.id][t]);const was=hbDone(h,t);D[k][h.id][t]=cur===v?v-1:v;save(k);if(!was&&hbDone(h,t)){petals(12);toast('Bravo, c’est fait pour aujourd’hui ✨')}render();break}
  case'hbtap':{const h=habits().find(x=>x.id===b.dataset.id);if(!h)break;const t=TODAY(),k=HBK();D[k]=D[k]||{};D[k][h.id]=D[k][h.id]||{};const n=Math.max(1,num(h.n)||1);const was=hbDone(h,t);D[k][h.id][t]=Math.min(n,num(D[k][h.id][t])+1);save(k);if(!was&&hbDone(h,t)){petals(12);toast('Une perle de plus ✨')}render();break}
  case'hbminus':{const k=HBK(),id=b.dataset.id,t=TODAY();if(D[k]&&D[k][id]){D[k][id][t]=Math.max(0,num(D[k][id][t])-1);save(k)}render();break}
  case'hbedit':state.hbEd=!state.hbEd;if(state.hbEd&&!ST().habits)setS(s=>s.habits=habits().map(x=>Object.assign({},x)));render();break;
