@@ -1761,6 +1761,7 @@ function cacheLocal(){clearTimeout(cacheT);cacheT=setTimeout(()=>{if(IDB.db)IDB.
 const LOCAL=k=>k.startsWith('loc-');
 let COL=null,confirmed=false,pushedAll=false,serverEmpty=false;
 const dirty=new Set(),writing={},again=new Set(),timers={};
+const APPW=102;/* version d’écriture : les règles Firebase refusent les vieilles versions */
 let LU={};try{LU=JSON.parse(localStorage.getItem('vb-lu')||'{}')||{}}catch(e){LU={}}
 function writePend(){try{localStorage.setItem('vb-lu',JSON.stringify(LU))}catch(e){}try{const o={};Object.keys(LU).forEach(k=>{o[k]=D[k]===undefined?null:D[k]});const j=JSON.stringify(o);if(j.length<1500000)localStorage.setItem('vb-pend',j);else localStorage.removeItem('vb-pend')}catch(e){}}
 function localWins(k,su){if(writing[k])return true;const lu=LU[k]||0;if(!dirty.has(k)&&!lu)return false;if(!su)return true;if(lu&&lu>su)return true;if(!lu&&dirty.has(k))return true;delete LU[k];dirty.delete(k);clearTimeout(timers[k]);saveLU();return false}
@@ -1778,7 +1779,7 @@ addEventListener('pagehide',()=>{writePend();flushAll()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){writePend();flushAll()}});
 function flush(k){if(!COL||!confirmed)return;if(serverEmpty&&!pushedAll){pushedAll=true;Object.keys(D).forEach(x=>!LOCAL(x)&&push(x));return}push(k)}
 async function push(k){if(writing[k]){again.add(k);return}writing[k]=true;
- try{const t=LU[k];const v=D[k];const ts=firebase.firestore.FieldValue.serverTimestamp();if(v)await COL.doc(k).set({v:clone(v),u:Date.now(),s:ts});else await COL.doc(k).set({v:null,u:Date.now(),s:ts});dirty.delete(k);if(LU[k]===t){delete LU[k];saveLU()}}
+ try{const t=LU[k];const v=D[k];const ts=firebase.firestore.FieldValue.serverTimestamp();if(v)await COL.doc(k).set({v:clone(v),u:Date.now(),s:ts,w:APPW});else await COL.doc(k).set({v:null,u:Date.now(),s:ts,w:APPW});dirty.delete(k);if(LU[k]===t){delete LU[k];saveLU()}}
  catch(e){toast(String(e&&e.code||'').includes('resource')||String(e&&e.message||'').includes('size')?'Cet élément est trop lourd pour la synchro (image trop grande ?).':'Synchro en pause, tes changements restent sur cet appareil.')}
  finally{writing[k]=false;if(again.has(k)){again.delete(k);push(k)}}}
 let SYNC='local';
