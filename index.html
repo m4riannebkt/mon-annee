@@ -864,6 +864,37 @@ body[data-hd=libre] nav.main,body[data-hd=libre] .modes{background:color-mix(in 
 .jrbt{font-weight:800}.jrbd{display:flex;gap:4px;flex-wrap:wrap}.jrbd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--hc);background:transparent;transition:background .3s,transform .3s}.jrbd i.on{background:radial-gradient(circle at 35% 30%,#fff,var(--hc) 55%);transform:scale(1.1)}
 .jrq p{font-family:var(--hand,'Dancing Script');font-size:22px;margin:0 0 4px;line-height:1.3}
 body.dayon #nav,body.dayon #bnav{display:none}
+.bxrow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
+.bxbox{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;color:var(--a1)}.bxbox img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.18));transition:transform .2s}.bxbox:hover img{transform:rotate(-6deg) scale(1.05)}
+.bxbox img.shk{animation:bxshk .5s}@keyframes bxshk{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.08)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+.bxout{padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--a2) 16%,var(--card));border:1.5px dashed color-mix(in srgb,var(--a1) 40%,transparent);animation:cbin .45s both}
+.bxtag{display:inline-block;font-size:11px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--a1);color:#fff}.bxt{font-size:26px;margin:6px 0;color:var(--a1);line-height:1.2}
+.bxpal{display:flex;gap:6px;align-items:center}.bxpal i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+@media(max-width:600px){.bxrow{grid-template-columns:80px minmax(0,1fr)}.bxbox img{width:70px;height:70px}.bxt{font-size:21px}}
+.zhw{display:flex;align-items:center;gap:14px;margin:8px 0 10px}.zhh{font-size:54px;line-height:1;font-weight:700;color:var(--a1);font-family:"Noto Serif SC","Songti SC","PingFang SC",serif;animation:cbin .5s both}
+.zhw>span:last-child{display:flex;flex-direction:column}.zhp{font-size:20px}.zhs{opacity:.8}
+.zhl{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:240px;overflow:auto}.zhli{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;background:color-mix(in srgb,var(--a2) 14%,var(--card))}.zhli>span{flex:1;font-size:13px}
+.zhlh{all:unset;cursor:pointer;font-size:24px;color:var(--a1);min-width:2.2em}
+.cppg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}@media(max-width:760px){.cppg{grid-template-columns:1fr}}.home>.cppat,.home>.coutc{grid-column:1/-1}.cppat h4{margin:8px 0 6px;font-family:var(--disp)}
+.cpmes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}.cpm{display:grid;grid-template-columns:minmax(0,1fr) 4.2em auto;gap:6px;align-items:center}
+.cppc{grid-template-columns:auto minmax(0,1fr) auto auto auto!important}
+.cptis{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-bottom:8px}.cpt{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--a2) 12%,var(--card));border:1px solid var(--line)}
+.cptimg{all:unset;cursor:pointer;width:64px;height:64px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--card) 0 6px,color-mix(in srgb,var(--a2) 25%,var(--card)) 6px 12px);font-size:12px;font-weight:700}.cptimg img{width:100%;height:100%;object-fit:cover}.cptf{display:flex;flex-direction:column;gap:6px}
+.cpsti{grid-template-columns:auto minmax(0,1fr) auto auto!important}.cpstimg{all:unset;cursor:pointer;width:42px;height:42px;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.2)}.cpstimg img{width:100%;height:100%;object-fit:cover}
+.coutg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.coutt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:var(--card);border:1.5px dashed color-mix(in srgb,var(--a1) 35%,var(--line));color:var(--ink);position:relative;transition:transform .2s,background .3s}.coutt:hover{transform:translateY(-3px)}
+.coutt svg{width:100%;height:22px;color:var(--a1)}.coutt.ok{background:color-mix(in srgb,var(--a3,#a8d5ba) 30%,var(--card));border-style:solid}.coutt.ok::after{content:"✓";position:absolute;right:10px;top:8px;font-weight:900;color:var(--a1)}
+.coutlv{align-self:flex-start;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:#e6f4ea}.coutlv.lv-moyen{background:#fff0c9}.coutlv.lv-difficile{background:#ffd9e0}.coutd{font-size:11px;font-weight:700;color:var(--a1)}
+
+.dsch{display:flex;gap:14px;align-items:center}.dsch>img{width:64px;height:64px;object-fit:contain}
+.dscpipe{display:flex;align-items:center;gap:6px;margin-bottom:14px;flex-wrap:wrap}.dscarr{color:var(--a1);font-weight:900;font-size:20px}
+.dscst{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:70px;padding:8px 12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);animation:cbin .4s calc(var(--i)*70ms) both;color:var(--ink)}.dscst b{font-size:22px;font-family:var(--disp);color:var(--a1)}.dscst span{font-size:12px;font-weight:700}.dscst.on{background:var(--a1);color:#fff}.dscst.on b{color:#fff}
+.dscg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.dscc{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 6px 16px -10px rgba(60,30,30,.35);animation:cbin .4s both}
+.dscc.st-croquis{border-color:#f4c76b}.dscc.st-fini{border-color:#8fd0a5}.dscc.st-publie{border-color:var(--a1);background:color-mix(in srgb,var(--a2) 14%,var(--card))}
+.dscimg{all:unset;cursor:pointer;height:110px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:repeating-linear-gradient(45deg,var(--card) 0 8px,color-mix(in srgb,var(--a2) 18%,var(--card)) 8px 16px);font-size:12px;font-weight:700;color:var(--a1)}.dscimg img{width:100%;height:100%;object-fit:contain}
+.dscsts{display:flex;gap:4px;flex-wrap:wrap}.dscsts .chip{font-size:11px;padding:3px 8px}.dscc>.x{position:absolute;right:6px;top:6px}
+.dscadd{all:unset;cursor:pointer;display:grid;place-items:center;align-content:center;gap:4px;min-height:200px;border-radius:20px;border:2px dashed color-mix(in srgb,var(--a1) 45%,transparent);color:var(--a1);font-weight:800}.dscadd span{font-size:36px;line-height:1}
 .cbsec{margin:0 0 22px}.cbsh{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 10px;padding:6px 16px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,transparent)}.cbsh h3{margin:0;font-family:var(--disp);font-size:22px}.cbsh .small{opacity:.85}
 .cbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .cbtile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px;border-radius:24px 24px 24px 8px;background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 75%,var(--card)),var(--card));border:1.5px solid color-mix(in srgb,var(--cc) 80%,var(--line));box-shadow:0 6px 18px -10px rgba(80,30,40,.35);position:relative;overflow:hidden;animation:cbin .5s calc(var(--i,0)*60ms) both cubic-bezier(.2,.9,.3,1.2);transition:transform .25s,box-shadow .25s;color:var(--ink)}
@@ -1973,7 +2004,7 @@ const STK={};
 
 /* ---------- navigation ---------- */
 const VIEWS=[['accueil','Accueil','i-home'],['objectifs','Objectifs','i-folder'],['board','Vision board','i-board'],['carnet','Carnet','i-carnet'],['planning','Planning','i-clock'],['epargne','Épargne','i-money'],['journal','Journal','i-journal'],['focus','Focus','i-focus'],['petales','Pétales','i-petal'],['etoile','Lumi','i-star'],['perso','Perso','i-perso']];
-const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)||['proches','bilan','outfits','lettre','fond','carte','cosplay','revisions','permis','voyage','vie','contenu','jour'].includes(h)?h:(!h&&ST().dayMode?'jour':'accueil')};
+const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)||['proches','bilan','outfits','lettre','fond','carte','cosplay','revisions','permis','voyage','vie','contenu','jour','discord'].includes(h)?h:(!h&&ST().dayMode?'jour':'accueil')};
 function bnavPins(){const p=ST().bnavPins;return(Array.isArray(p)&&p.length?p:['planning','focus','etoile','perso']).filter(k=>VIEWS.some(v=>v[0]===k)).slice(0,4)}
 function bnavHTML(){const r=route();const pins=['accueil',...bnavPins().filter(k=>k!=='accueil')];const one=k=>{const t=(VIEWS.find(v=>v[0]===k)||[])[1]||k;return`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt=""><small>${esc(t)}</small></a>`};
  return pins.map(one).join('')+`<button class="bmore ${!pins.includes(r)?'on':''}" data-act="bmore" aria-label="Tous les onglets"><b>⋯</b><small>Plus</small></button>`}
@@ -1982,7 +2013,7 @@ function bmoreHTML(){const pins=bnavPins();return`<div class="bmsheet" id="bmS">
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'home',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
 function render(){try{if(D.settings){migrateRw();migrateChat()}}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=bnavHTML();{const bm=$('#bmS');if(bm)bm.remove()}{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde"><img src="${iconSrc(icon('md-'+m))}" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></span></button>`).join('');
- const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour}[v])();document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
+ const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour,discord:vDiscord}[v])();document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
  after(v)}
 let pendingRender=false;
 function softRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pendingRender=true;return}render();if(openId)renderSheet()}
@@ -2342,19 +2373,47 @@ function habitsHTML(){const t=TODAY();const dim=new Date(+t.slice(0,4),+t.slice(
 const cosplans=()=>Object.keys(D).filter(k=>k.startsWith('cp-')&&D[k]).map(k=>Object.assign({k},D[k])).sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
 const CPST=[['idee','Idée ✨'],['encours','En cours 🧵'],['fini','Fini 💖']];
 function cpProg(c){const s=c.steps||[];return s.length?s.filter(x=>x.done).length/s.length:0}
+const CPMES=['Tour de poitrine','Tour de taille','Tour de hanches','Longueur du dos','Carrure (épaule à épaule)','Tour de bras','Longueur de bras','Tour de cou','Entrejambe','Hauteur totale','Tour de tête (perruque)','Pointure'];
+function cpLast(k){return cosplans().find(c=>c.k!==k&&(c.mes||[]).some(m=>m.v))}
+function cpPatron(cur){const L=(a,f)=>(cur[a]||[]).map(f).join('');const lastM=cpLast(cur.k);
+ return`<section class="card cppat"><h3>Mon patron</h3>
+ <div class="cppg"><div><h4>Mes mesures <span class="small muted">en cm</span></h4><div class="cpmes">${L('mes',m=>`<div class="cpm"><input data-cpl="mes" data-id="${m.id}" data-f="t" value="${esc(m.t)}" aria-label="Mesure"><input data-cpl="mes" data-id="${m.id}" data-f="v" value="${esc(m.v||'')}" inputmode="decimal" placeholder="cm" aria-label="Valeur"><button class="x" data-act="cpldel" data-l="mes" data-id="${m.id}" aria-label="Retirer">×</button></div>`)}</div>
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm soft" data-act="cpladd" data-l="mes">+ Mesure</button>${(cur.mes||[]).length?'':`<button class="btn sm ghost" data-act="cpmesbase">Mesures de base</button>`}${lastM?`<button class="btn sm ghost" data-act="cpmescopy" data-k="${lastM.k}">Reprendre celles de ${esc(lastM.t||'mon dernier cosplay')}</button>`:''}</div></div>
+ <div><h4>Pièces à couper</h4><div class="lst">${L('pcs',x=>`<div class="li it cppc"><button class="check ${x.ok?'done':''}" data-act="cplok" data-l="pcs" data-id="${x.id}" aria-label="Coupée"></button><input data-cpl="pcs" data-id="${x.id}" data-f="t" value="${esc(x.t)}" placeholder="Devant de veste…"><input data-cpl="pcs" data-id="${x.id}" data-f="n" value="${esc(x.n||'')}" inputmode="numeric" placeholder="Nb" style="width:3.2em" aria-label="Combien"><input data-cpl="pcs" data-id="${x.id}" data-f="tis" value="${esc(x.tis||'')}" placeholder="Tissu" style="width:7em"><button class="x" data-act="cpldel" data-l="pcs" data-id="${x.id}" aria-label="Retirer">×</button></div>`)}</div><button class="btn sm soft" data-act="cpladd" data-l="pcs">+ Pièce</button>
+ ${(cur.pcs||[]).length?`<p class="small muted">${(cur.pcs||[]).filter(x=>x.ok).length} sur ${(cur.pcs||[]).length} coupée${(cur.pcs||[]).length>1?'s':''}</p>`:''}</div></div>
+ <h4 style="margin-top:14px">Mes tissus</h4><div class="cptis">${L('tis',x=>`<div class="cpt"><button class="cptimg" data-act="cptisimg" data-id="${x.id}" aria-label="Photo du tissu">${x.img?`<img src="${safeImg(x.img)}" alt="">`:'<span>Photo</span>'}</button><div class="cptf"><input data-cpl="tis" data-id="${x.id}" data-f="t" value="${esc(x.t)}" placeholder="Satin rose, simili cuir…"><div class="row" style="gap:6px;flex-wrap:nowrap"><input data-cpl="tis" data-id="${x.id}" data-f="m" value="${esc(x.m||'')}" inputmode="decimal" placeholder="mètres" style="width:6em"><input data-cpl="tis" data-id="${x.id}" data-f="p" value="${esc(x.p||'')}" inputmode="decimal" placeholder="€" style="width:5em"><button class="check ${x.ok?'done':''}" data-act="cplok" data-l="tis" data-id="${x.id}" aria-label="Acheté" title="Acheté"></button><button class="x" data-act="cpldel" data-l="tis" data-id="${x.id}" aria-label="Retirer">×</button></div></div></div>`)}</div><button class="btn sm soft" data-act="cpladd" data-l="tis">+ Tissu</button><p class="small muted" style="margin-top:6px">Le prix des tissus s’ajoute à ton budget plus bas.</p></section>
+ ${coutureHTML()}`}
+const COUT=[['droit','Point droit','Le point de base, pour assembler deux tissus.','facile','M2 10h22 M26 10h22 M50 10h22 M74 10h22'],
+ ['arriere','Point arrière','Solide comme une machine, à la main.','facile','M2 10h18 M14 10h18 M26 10h18 M38 10h18 M50 10h18 M62 10h18 M74 10h18'],
+ ['zigzag','Zigzag','Pour finir les bords et coudre l’extensible.','facile','M2 16l10-12l10 12l10-12l10 12l10-12l10 12l10-12l10 12'],
+ ['surfil','Surfilage','Empêche le tissu de s’effilocher.','facile','M4 4l6 14M16 4l6 14M28 4l6 14M40 4l6 14M52 4l6 14M64 4l6 14M76 4l6 14M2 4h92'],
+ ['glisse','Point glissé (invisible)','Pour fermer une ouverture sans que ça se voie.','moyen','M2 18h10v-12h12v12h12v-12h12v12h12v-12h12v12h12'],
+ ['ourlet','Point d’ourlet','Pour les bas de jupe et de manche.','moyen','M2 18l8-12M18 18l8-12M34 18l8-12M50 18l8-12M66 18l8-12M82 18l8-12M2 6h92'],
+ ['bati','Bâti','Grand point provisoire pour tenir avant de coudre.','facile','M2 10h18 M34 10h18 M66 10h18'],
+ ['fronce','Fronces','Pour donner du volume (manches bouffantes, jupons).','moyen','M2 10q6-10 12 0t12 0t12 0t12 0t12 0t12 0t12 0'],
+ ['pince','Pince','Pour ajuster à la forme du corps.','moyen','M10 4L48 18L86 4'],
+ ['bouton','Coudre un bouton','Et faire une boutonnière propre.','facile','M30 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0M36 6l4 8M44 6l-4 8'],
+ ['zip','Poser une fermeture éclair','Invisible ou apparente, pour robes et vestes.','difficile','M48 2v16M42 4h12M42 8h12M42 12h12M42 16h12'],
+ ['biais','Poser un biais','Pour des bords nets et arrondis.','moyen','M2 6h92M2 14h92M2 10h92'],
+ ['doublure','Doubler un vêtement','Pour un rendu pro à l’intérieur.','difficile','M6 2h84v16h-84zM12 6h72v8h-72z'],
+ ['mousse','Travailler la mousse EVA','Pour armures et accessoires (thermoformage).','moyen','M8 18q40-30 80 0']];
+function coutureHTML(){const dn=(D.cout||{}).d||{};const n=COUT.filter(x=>dn[x[0]]).length;
+ return`<section class="card coutc"><div class="row between"><h3>Mes points de couture</h3><span class="chip">${n} / ${COUT.length} appris</span></div><div class="bar" style="margin:8px 0 12px"><i style="width:${Math.round(n/COUT.length*100)}%"></i></div>
+ <div class="coutg">${COUT.map(([k,t,d,lv,path])=>`<button class="coutt ${dn[k]?'ok':''}" data-act="coutok" data-k="${k}"><svg viewBox="0 0 96 20" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${k==='bati'||k==='droit'?'':'0'}"/></svg><b>${esc(t)}</b><span class="small">${esc(d)}</span><span class="coutlv lv-${lv}">${lv}</span>${dn[k]?`<span class="coutd">Appris le ${pd(dn[k]).getDate()} ${MOIS[pd(dn[k]).getMonth()]}</span>`:''}</button>`).join('')}</div>
+ <p class="small muted" style="margin-top:8px">Touche un point quand tu l’as appris. Il est partagé entre tous tes cosplans.</p></section>`}
 function vCosplay(){const cs=cosplans();const cur=state.cp&&D[state.cp]?Object.assign({k:state.cp},D[state.cp]):null;
- if(cur){const tot=(cur.mat||[]).reduce((a,m)=>a+num(m.p),0),paid=(cur.mat||[]).filter(m=>m.ok).reduce((a,m)=>a+num(m.p),0);const dl=cur.d?Math.round((pd(cur.d)-pd(TODAY()))/864e5):null;
+ if(cur){const tot=(cur.mat||[]).concat(cur.tis||[]).reduce((a,m)=>a+num(m.p),0),paid=(cur.mat||[]).concat(cur.tis||[]).filter(m=>m.ok).reduce((a,m)=>a+num(m.p),0);const dl=cur.d?Math.round((pd(cur.d)-pd(TODAY()))/864e5):null;
   return`<div class="row between page-title"><h2>🧵 ${esc(cur.t||'Mon cosplan')}</h2><button class="chip" data-act="cpback">‹ Mes cosplans</button></div><div class="home">
   <section class="card"><label>Personnage</label><input data-cp="t" value="${esc(cur.t||'')}" placeholder="Nom du personnage"><div class="grid2"><div><label>Série / univers</label><input data-cp="s" value="${esc(cur.s||'')}"></div><div><label>Pour quand (convention, shooting…)</label><input type="date" data-cp="d" value="${esc(cur.d||'')}"></div></div>
   <label>Convention / événement</label><input data-uk="${cur.k}" data-uf="con" value="${esc(cur.con||'')}" placeholder="Japan Expo, Paris Manga…"><div class="row" style="margin-top:8px">${CPST.map(([k,n])=>`<button class="chip ${(cur.st||'idee')===k?'on':''}" data-act="cpst" data-v="${k}">${n}</button>`).join('')}${dl!=null?`<span class="chip">${dl>0?'J-'+dl:dl===0?'C’est aujourd’hui !':'Passé'}</span>`:''}</div>
   <h3 style="margin-top:16px">Mes références</h3><div class="cpimgs">${(cur.ref||[]).map((x,i)=>`<figure class="pic"><img src="${safeImg(x)}" alt=""><button class="x" data-act="cprefdel" data-i="${i}" aria-label="Retirer">×</button></figure>`).join('')}<button class="pinadd" data-act="cpref">＋ Références</button></div>
-  <h3 style="margin-top:16px">Mes étapes</h3><div class="bar"><i style="width:${Math.round(cpProg(cur)*100)}%"></i></div><div class="lst">${(cur.steps||[]).map(s=>`<div class="li it"><button class="check ${s.done?'done':''}" data-act="cpstep" data-id="${s.id}" aria-label="Fait"></button><input data-cpstep="${s.id}" value="${esc(s.t)}"><button class="x" data-act="cpstepdel" data-id="${s.id}" aria-label="Supprimer">×</button></div>`).join('')}</div><button class="btn sm soft" data-act="cpstepadd">+ Étape</button>${(cur.steps||[]).length?'':`<button class="btn sm ghost" data-act="cpstepsugg">Étapes de base</button>`}<button class="btn sm gold" data-act="cpai">${esc(ST().petName||'Lumi')} fait mon plan (étapes + matériel)</button></section>
-  <section class="card"><h3>Matériel et budget</h3><div class="lst">${(cur.mat||[]).map(m=>`<div class="li it" style="grid-template-columns:auto minmax(0,1fr) 5.5em auto"><button class="check ${m.ok?'done':''}" data-act="cpmatok" data-id="${m.id}" aria-label="Acheté"></button><input data-cpmat="${m.id}" data-f="t" value="${esc(m.t)}" placeholder="Tissu, perruque…"><input type="number" data-cpmat="${m.id}" data-f="p" value="${esc(m.p||'')}" placeholder="€"><button class="x" data-act="cpmatdel" data-id="${m.id}" aria-label="Supprimer">×</button></div>`).join('')}</div><button class="btn sm soft" data-act="cpmatadd">+ Matériel</button>
+  <h3 style="margin-top:16px">Mes étapes</h3><div class="bar"><i style="width:${Math.round(cpProg(cur)*100)}%"></i></div><div class="lst">${(cur.steps||[]).map(s=>`<div class="li it cpsti"><button class="check ${s.done?'done':''}" data-act="cpstep" data-id="${s.id}" aria-label="Fait"></button><input data-cpstep="${s.id}" value="${esc(s.t)}">${s.img?`<button class="cpstimg" data-act="cpstimg" data-id="${s.id}" aria-label="Changer la photo"><img src="${safeImg(s.img)}" alt=""></button>`:`<button class="chip" data-act="cpstimg" data-id="${s.id}">Photo</button>`}<button class="x" data-act="cpstepdel" data-id="${s.id}" aria-label="Supprimer">×</button></div>`).join('')}</div><button class="btn sm soft" data-act="cpstepadd">+ Étape</button>${(cur.steps||[]).length?'':`<button class="btn sm ghost" data-act="cpstepsugg">Étapes de base</button>`}<button class="btn sm gold" data-act="cpai">${esc(ST().petName||'Lumi')} fait mon plan (étapes + matériel)</button></section>
+  ${cpPatron(cur)}<section class="card"><h3>Matériel et budget</h3><div class="lst">${(cur.mat||[]).map(m=>`<div class="li it" style="grid-template-columns:auto minmax(0,1fr) 5.5em auto"><button class="check ${m.ok?'done':''}" data-act="cpmatok" data-id="${m.id}" aria-label="Acheté"></button><input data-cpmat="${m.id}" data-f="t" value="${esc(m.t)}" placeholder="Tissu, perruque…"><input type="number" data-cpmat="${m.id}" data-f="p" value="${esc(m.p||'')}" placeholder="€"><button class="x" data-act="cpmatdel" data-id="${m.id}" aria-label="Supprimer">×</button></div>`).join('')}</div><button class="btn sm soft" data-act="cpmatadd">+ Matériel</button>
    <p style="margin-top:10px"><b>${eur(tot)}</b> en tout · <b>${eur(paid)}</b> déjà acheté</p>
    <h3 style="margin-top:16px">Mon avancée en photos</h3><div class="cpimgs">${(cur.ph||[]).map((x,i)=>`<figure class="pic"><span class="tape"></span><img src="${safeImg(x)}" alt=""><button class="x" data-act="cpphdel" data-i="${i}" aria-label="Retirer">×</button></figure>`).join('')}<button class="pinadd" data-act="cpph">＋ Photos</button></div>
    <label>Notes (mesures, patrons, liens…)</label><textarea class="ta" data-cp="note" rows="3">${esc(cur.note||'')}</textarea><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sm ghost danger" data-act="cpdel">🗑️ Supprimer ce cosplan</button></div></section></div>`}
  return`<div class="row between page-title"><h2>🧵 Mes cosplans</h2><button class="btn" data-act="cpnew">+ Nouveau cosplay</button></div>
- ${cs.length?`<div class="cpgrid">${cs.map(c=>{const dl=c.d?Math.round((pd(c.d)-pd(TODAY()))/864e5):null;return`<button class="cpc" data-act="cpopen" data-k="${c.k}">${(c.ref||[])[0]?`<img src="${safeImg(c.ref[0])}" alt="">`:'<span class="cpph0">🧵</span>'}<span class="cpb"><b>${esc(c.t||'Sans nom')}</b><span class="small muted">${esc(c.s||'')}</span><span class="small">${(CPST.find(x=>x[0]===(c.st||'idee'))||CPST[0])[1]}${dl!=null&&dl>=0?' · J-'+dl:''}</span><span class="bar"><i style="width:${Math.round(cpProg(c)*100)}%"></i></span></span></button>`}).join('')}</div>`:`<div class="empty"><p>Une fiche par cosplay : tes références, ton matériel et ton budget, tes étapes de couture et les photos de ton avancée.</p><button class="btn" data-act="cpnew">Créer mon premier cosplan</button></div>`}`}
+ ${cs.length?`<div class="cpgrid">${cs.map(c=>{const dl=c.d?Math.round((pd(c.d)-pd(TODAY()))/864e5):null;return`<button class="cpc" data-act="cpopen" data-k="${c.k}">${(c.ref||[])[0]?`<img src="${safeImg(c.ref[0])}" alt="">`:'<span class="cpph0">🧵</span>'}<span class="cpb"><b>${esc(c.t||'Sans nom')}</b><span class="small muted">${esc(c.s||'')}</span><span class="small">${(CPST.find(x=>x[0]===(c.st||'idee'))||CPST[0])[1]}${dl!=null&&dl>=0?' · J-'+dl:''}</span><span class="bar"><i style="width:${Math.round(cpProg(c)*100)}%"></i></span></span></button>`}).join('')}</div>`:`<div class="empty"><p>Une fiche par cosplay : tes références, ton matériel et ton budget, tes étapes de couture et les photos de ton avancée.</p><button class="btn" data-act="cpnew">Créer mon premier cosplan</button></div>`}${coutureHTML()}`}
 
 /* ---------- mode révisions ---------- */
 const exams=()=>(ST().exams||[]).slice().sort((a,b)=>(a.d||'').localeCompare(b.d||''));
@@ -2587,11 +2646,11 @@ function tabNamesSec(){const st=ST();return`<section class="card"><h3>Noms de me
 
 const EVK={'':['Moment',''],sport:['Sport','halteres'],rev:['Révisions','notebook'],art:['Dessin, créa','palette'],rdv:['Rendez-vous','horloge'],repos:['Repos','sceau-lune']};
 /* ---------- accueil à ranger ---------- */
-const HKEYS=['banner','tiles','today','music','money','note','goals','petals','univers','quote','month','habits','jar'];
-const SECN={banner:'Bannière',tiles:'Mes onglets',today:'Aujourd’hui',music:'Musique',money:'Épargne',note:'Mot du jour',goals:'Mes objectifs',petals:'Pétales',univers:'Mon univers',quote:'Citation du jour',month:'Mot du mois',habits:'Habitudes en perles',jar:'Bocal à bonheurs'};
+const HKEYS=['banner','tiles','today','music','money','note','goals','petals','univers','quote','month','habits','jar','zh'];
+const SECN={banner:'Bannière',tiles:'Mes onglets',today:'Aujourd’hui',music:'Musique',money:'Épargne',note:'Mot du jour',goals:'Mes objectifs',petals:'Pétales',univers:'Mon univers',quote:'Citation du jour',month:'Mot du mois',habits:'Habitudes en perles',jar:'Bocal à bonheurs',zh:'Mot chinois du jour'};
 function homeOrder(){const o=(ST().homeOrder||[]).filter(k=>HKEYS.includes(k));return[...o,...HKEYS.filter(k=>!o.includes(k))]}
 const homeHidden=()=>ST().homeHide||[];
-const HW0={banner:8,tiles:4,today:4,music:2,money:2,note:4,goals:8,petals:4,univers:4,quote:4,month:4,habits:4,jar:4};const homeW=k=>(ST().homeW||{})[k]||HW0[k];
+const HW0={banner:8,tiles:4,today:4,music:2,money:2,note:4,goals:8,petals:4,univers:4,quote:4,month:4,habits:4,jar:4,zh:4};const homeW=k=>(ST().homeW||{})[k]||HW0[k];
 function masonry(){const hs=document.querySelector('.hs');if(!hs)return;const on=innerWidth>=760;hs.classList.toggle('mas',on);for(const el of hs.children){if(!el.dataset||!el.dataset.sec)continue;if(!on){el.style.gridRowEnd='';continue}const h=el.getBoundingClientRect().height;el.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+18)/4))}}
 let masRO=null;function masonryWatch(){masRO&&masRO.disconnect();const hs=document.querySelector('.hs');if(!hs)return;masonry();masRO=new ResizeObserver(()=>requestAnimationFrame(masonry));[...hs.children].forEach(c=>masRO.observe(c))}
 addEventListener('resize',()=>requestAnimationFrame(masonry));
@@ -2939,10 +2998,138 @@ const SKI=['Ta main dans 3 positions','Un personnage de Haikyu en tenue de tous 
 const skIdea=(off)=>{let h=0;for(const c of TODAY())h=(h*31+c.charCodeAt(0))>>>0;return SKI[(h+(off||0))%SKI.length]};
 const sketches=()=>Object.keys(D).filter(k=>k.startsWith('sk-')&&D[k]).map(k=>Object.assign({k},D[k])).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.at||0)-(a.at||0));
 function skStreak(){const ds=new Set(sketches().map(s=>s.d));let n=0,d=TODAY();if(!ds.has(d))d=addDays(d,-1);while(ds.has(d)){n++;d=addDays(d,-1)}return n}
+const BOXC={perso:['Personnages',['une sorcière qui fait ses courses','un pirate à la retraite','une idole sur scène','un chevalier en pyjama','une fleuriste','un gamer très concentré','un personnage de ton anime préféré en tenue de tous les jours','une grand-mère cool','un détective sous la pluie','une danseuse','un chanteur de rue','ton OC dans un autre univers','une princesse en baskets','un boulanger à l’aube','une astronaute qui rentre chez elle']],
+ anim:['Animaux',['un chat qui dort en boule','un renard dans la neige','une grenouille avec un parapluie','un lapin pâtissier','un hibou qui lit','un poisson rouge qui rêve','un chien qui attend devant la porte','une abeille fatiguée','un dragon minuscule','un panda qui fait du sport','un escargot voyageur','une méduse lumineuse','un hamster dans une tasse']],
+ obj:['Objets',['ta tasse préférée','une vieille clé','ta paire de chaussures','un appareil photo','une plante en pot','une lampe allumée','un sac renversé','une bougie','un vinyle','une machine à coudre','des lunettes posées sur un livre','un trousseau de clés','une boîte à musique']],
+ deco:['Décors',['une fenêtre la nuit','un coin de rue sous la pluie','un café cosy','une gare vide','une chambre en bazar','une forêt avec de la brume','une plage en hiver','un marché','une serre pleine de plantes','un toit au coucher du soleil','une bibliothèque géante','un petit village dans les nuages']],
+ food:['Gourmandises',['un bubble tea','une part de fraisier','des ramen fumants','des onigiri avec des visages','un croissant','une glace qui fond','un bento kawaii','des macarons','une pizza vue de dessus','un chocolat chaud avec des guimauves','des mochis','un petit-déj du dimanche']],
+ mode:['Mode',['une tenue d’hiver toute douce','un look de soirée','une tenue de festival','un uniforme scolaire revisité','une tenue de cosplay de rêve','des chaussures inventées','un sac à main original','un look pastel','une tenue de sport stylée','un chapeau extravagant','une robe inspirée des fleurs','un look vintage']],
+ fant:['Fantastique',['une potion et son étiquette','une créature de la forêt','une maison dans un arbre','une carte au trésor','un esprit de la pluie','une baguette magique','un château flottant','un monstre gentil','une sirène d’eau douce','une boutique magique','un portail vers un autre monde','une étoile tombée par terre']],
+ exo:['Exercices',['des mains dans 5 positions','des yeux dans 5 styles','des plis de tissu','une pose dynamique','un visage de profil','des cheveux au vent','un personnage de dos','10 expressions du même visage','une perspective de ta chambre','des pieds','un personnage qui court','des mains qui tiennent un objet']]};
+const BOXD=['en 10 minutes','sans lever le crayon','avec seulement 3 couleurs','en tout petit','en très grand','en style chibi','en noir et blanc','avec ta main gauche','avec des formes rondes','en style aquarelle','avec un fond étoilé','en 3 versions différentes','avec une palette pastel','en lignes très douces','sans gomme','avec une lumière du soir'];
+const BOXP=[['#f7b6cf','#c2547e','#fff1e6'],['#a8d5ba','#3f7d5c','#f4f1de'],['#b8c0ff','#6c63ff','#fff3b0'],['#ffcf9c','#e76f51','#264653'],['#cdb4db','#ffafcc','#a2d2ff'],['#e9c46a','#2a9d8f','#f4a261'],['#d4a5a5','#392f5a','#ffeedd'],['#ffd6e0','#7bdff2','#f2b5d4']];
+function boxDraw(){const c=state.bxCat||'';const keys=c&&BOXC[c]?[c]:Object.keys(BOXC);const k=keys[Math.floor(Math.random()*keys.length)];const L=BOXC[k][1];const r=a=>a[Math.floor(Math.random()*a.length)];state.bxDraw={k,s:r(L),d:r(BOXD),p:Math.floor(Math.random()*BOXP.length)};state.bxN=(state.bxN||0)+1}
+function boxHTML(){if(!state.bxDraw)boxDraw();const x=state.bxDraw;const cat=state.bxCat||'';const t=x.s[0].toUpperCase()+x.s.slice(1)+', '+x.d;
+ return`<div class="card bxcard"><div class="row between" style="gap:8px;flex-wrap:wrap"><h3 style="margin:0">Ma boîte à idées</h3><div class="row" style="gap:6px;flex-wrap:wrap"><button class="chip ${!cat?'on':''}" data-act="bxcat" data-v="">Tout</button>${Object.entries(BOXC).map(([k,[n]])=>`<button class="chip ${cat===k?'on':''}" data-act="bxcat" data-v="${k}">${n}</button>`).join('')}</div></div>
+ <div class="bxrow"><button class="bxbox" data-act="bxgo" aria-label="Piocher une idée"><img src="img/cadeau.webp" alt="" class="${state.bxN?'shk':''}" style="--n:${state.bxN||0}"><span>Piocher</span></button>
+ <div class="bxout" key="${state.bxN||0}"><span class="bxtag">${esc(BOXC[x.k][0])}</span><p class="hand bxt">${esc(t)}</p><div class="bxpal"><span class="small muted">Palette :</span>${BOXP[x.p].map(c=>`<i style="background:${c}"></i>`).join('')}</div></div></div>
+ <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn gold" data-act="skadd" data-v="${esc(t)}">+ Ajouter mon dessin</button><button class="chip" data-act="draw">Dessiner ici</button></div></div>`}
+const ZHW=[['你好','nǐ hǎo','bonjour'],
+['谢谢','xièxie','merci'],
+['朋友','péngyou','ami, amie'],
+['猫','māo','chat'],
+['狗','gǒu','chien'],
+['花','huā','fleur'],
+['星星','xīngxing','étoile'],
+['月亮','yuèliang','lune'],
+['太阳','tàiyáng','soleil'],
+['水','shuǐ','eau'],
+['茶','chá','thé'],
+['米饭','mǐfàn','riz cuit'],
+['面条','miàntiáo','nouilles'],
+['苹果','píngguǒ','pomme'],
+['草莓','cǎoméi','fraise'],
+['蛋糕','dàngāo','gâteau'],
+['喜欢','xǐhuan','aimer bien'],
+['爱','ài','aimer, amour'],
+['开心','kāixīn','joyeux, content'],
+['累','lèi','fatigué'],
+['漂亮','piàoliang','joli, belle'],
+['可爱','kě’ài','mignon'],
+['学习','xuéxí','étudier'],
+['老师','lǎoshī','professeur'],
+['学生','xuésheng','élève, étudiant'],
+['书','shū','livre'],
+['画画','huà huà','dessiner'],
+['唱歌','chàng gē','chanter'],
+['跳舞','tiào wǔ','danser'],
+['音乐','yīnyuè','musique'],
+['电影','diànyǐng','film'],
+['动漫','dòngmàn','anime'],
+['衣服','yīfu','vêtements'],
+['裙子','qúnzi','jupe, robe'],
+['鞋子','xiézi','chaussures'],
+['颜色','yánsè','couleur'],
+['红色','hóngsè','rouge'],
+['粉色','fěnsè','rose'],
+['绿色','lǜsè','vert'],
+['蓝色','lánsè','bleu'],
+['今天','jīntiān','aujourd’hui'],
+['明天','míngtiān','demain'],
+['昨天','zuótiān','hier'],
+['早上','zǎoshang','matin'],
+['晚上','wǎnshang','soir'],
+['时间','shíjiān','temps, heure'],
+['家','jiā','maison, famille'],
+['妈妈','māma','maman'],
+['爸爸','bàba','papa'],
+['姐姐','jiějie','grande sœur'],
+['妹妹','mèimei','petite sœur'],
+['哥哥','gēge','grand frère'],
+['弟弟','dìdi','petit frère'],
+['钱','qián','argent'],
+['买','mǎi','acheter'],
+['贵','guì','cher'],
+['便宜','piányi','pas cher'],
+['吃','chī','manger'],
+['喝','hē','boire'],
+['睡觉','shuì jiào','dormir'],
+['起床','qǐ chuáng','se lever'],
+['走','zǒu','marcher, partir'],
+['跑步','pǎo bù','courir'],
+['运动','yùndòng','sport'],
+['排球','páiqiú','volley-ball'],
+['飞机','fēijī','avion'],
+['旅行','lǚxíng','voyager'],
+['中国','Zhōngguó','Chine'],
+['法国','Fǎguó','France'],
+['中文','Zhōngwén','chinois (langue)'],
+['法语','Fǎyǔ','français (langue)'],
+['说','shuō','parler, dire'],
+['听','tīng','écouter'],
+['看','kàn','regarder, lire'],
+['写','xiě','écrire'],
+['大','dà','grand'],
+['小','xiǎo','petit'],
+['多','duō','beaucoup'],
+['少','shǎo','peu'],
+['好','hǎo','bien, bon'],
+['不','bù','ne… pas'],
+['是','shì','être'],
+['有','yǒu','avoir'],
+['没有','méiyǒu','ne pas avoir'],
+['天气','tiānqì','météo'],
+['下雨','xià yǔ','il pleut'],
+['下雪','xià xuě','il neige'],
+['冷','lěng','froid'],
+['热','rè','chaud'],
+['春天','chūntiān','printemps'],
+['夏天','xiàtiān','été'],
+['秋天','qiūtiān','automne'],
+['冬天','dōngtiān','hiver'],
+['梦想','mèngxiǎng','rêve'],
+['加油','jiāyóu','courage, vas-y'],
+['慢慢来','mànmàn lái','doucement, prends ton temps'],
+['没关系','méi guānxi','ce n’est pas grave'],
+['生日快乐','shēngrì kuàilè','joyeux anniversaire'],
+['晚安','wǎn’ān','bonne nuit'],
+['再见','zàijiàn','au revoir'],
+['对不起','duìbuqǐ','pardon'],
+['漫画','mànhuà','manga, BD'],
+['手机','shǒujī','téléphone'],
+['电脑','diànnǎo','ordinateur'],
+['朋友圈','péngyou quān','fil d’actu (WeChat)']];
+function zhToday(off){let h=0;for(const c of TODAY())h=(h*33+c.charCodeAt(0))>>>0;return ZHW[(h+(off||0))%ZHW.length]}
+function zhSay(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Ton appareil ne sait pas lire le chinois à voix haute.')}}
+function zhHTML(){const w=zhToday(state.zhOff||0);const L=((D.zh||{}).l||[]);const has=L.some(x=>x[0]===w[0]);
+ return`<div class="zhb"><div class="row between"><div class="small muted" style="font-weight:700">Mot chinois du jour</div><button class="chip" data-act="zhnext">Un autre</button></div>
+ <div class="zhw"><span class="zhh" lang="zh">${esc(w[0])}</span><span><b class="zhp">${esc(w[1])}</b><span class="zhs">${esc(w[2])}</span></span></div>
+ <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm soft" data-act="zhsay" data-v="${esc(w[0])}">Écouter</button><button class="btn sm ${has?'ghost':''}" data-act="zhkeep">${has?'Dans mes mots':'Je le garde'}</button>${L.length?`<button class="chip ${state.zhList?'on':''}" data-act="zhlist">Mes mots · ${L.length}</button>`:''}</div>
+ ${state.zhList&&L.length?`<div class="zhl">${L.map((x,i)=>`<div class="zhli"><button class="zhlh" data-act="zhsay" data-v="${esc(x[0])}" lang="zh">${esc(x[0])}</button><span><b>${esc(x[1])}</b> · ${esc(x[2])}</span><button class="x" data-act="zhdel" data-i="${i}" aria-label="Retirer">×</button></div>`).join('')}</div>`:''}</div>`}
 function croquisHTML(){const L=sketches();const idea=skIdea(state.skOff||0);const Y=String(new Date().getFullYear());const ny=L.filter(s=>(s.d||'').startsWith(Y)).length;const sel=state.skCmp||[];
  const A=L.find(s=>s.k===sel[0])||L[L.length-1],B=L.find(s=>s.k===sel[1])||L[0];
  const byM={};L.forEach(s=>{const m=(s.d||'').slice(0,7);(byM[m]=byM[m]||[]).push(s)});
- return`<div class="home"><section class="stack"><div class="card skidea"><div class="small muted" style="font-weight:700">Idée du jour</div><p class="hand" style="font-size:26px;margin:4px 0 8px;color:var(--a1)">${esc(idea)}</p><div class="row" style="gap:8px"><button class="btn gold" data-act="skadd" data-v="${esc(idea)}">+ Ajouter mon dessin</button><button class="chip" data-act="skidea">Une autre idée</button><button class="chip" data-act="draw">Dessiner ici</button></div></div>
+ return`<div class="home"><section class="stack">${boxHTML()}
  <div class="card"><div class="pmbig"><div><b>${ny}</b><span>dessin${ny>1?'s':''} en ${Y}</span></div><div><b>${skStreak()}</b><span>jour${skStreak()>1?'s':''} d’affilée</span></div></div></div>
  ${L.length>=2?`<div class="card"><h3>Avant / après</h3><div class="skcmp"><figure><img src="${safeImg(A.img)}" alt=""><figcaption>${esc(fdate(A.d))}</figcaption></figure><figure><img src="${safeImg(B.img)}" alt=""><figcaption>${esc(fdate(B.d))}</figcaption></figure></div><p class="small muted" style="margin:6px 0 0">${(()=>{const m=Math.round((pd(B.d)-pd(A.d))/864e5/30);return m>=1?m+' mois de progrès entre les deux ✦':'Touche « Comparer » sur deux dessins pour les mettre côte à côte.'})()}</p>${sel.length?'<button class="chip" data-act="skcmpx">Revenir au premier et au dernier</button>':''}</div>`:''}</section>
  <section class="card"><h3>Mes dessins</h3>${L.length?Object.entries(byM).map(([m,l])=>`<div class="small muted" style="font-weight:800;margin:10px 0 6px">${MOIS[+m.slice(5)-1]} ${m.slice(0,4)}</div><div class="skgrid">${l.map(s=>`<figure class="skc ${sel.includes(s.k)?'on':''}"><img src="${safeImg(s.img)}" alt="" loading="lazy"><input data-uk="${s.k}" data-uf="t" value="${esc(s.t||'')}" placeholder="Titre"><div class="row between"><input type="date" data-uk="${s.k}" data-uf="d" value="${esc(s.d||'')}" aria-label="Date"><button class="chip sm" data-act="skcmp" data-k="${s.k}">Comparer</button><button class="x" data-act="skdel" data-k="${s.k}" aria-label="Supprimer">×</button></div></figure>`).join('')}</div>`).join(''):'<p class="small muted">Prends en photo tes croquis (ou importe tes dessins numériques) : ils se rangent ici par mois.</p>'}</section></div>`}
@@ -3209,6 +3396,7 @@ function vHomeScreen(){const st=ST(),gs=goals(),stars=gs.filter(g=>g.star);const
   petals:()=>`<section data-sec="petals" class="w s4 d4">${petalMini()}</section>`,
   habits:()=>`<section data-sec="habits" class="w s4 d4">${habitsHTML()}</section>`,
   jar:()=>`<section data-sec="jar" class="w s4 d4">${jarHTML()}</section>`,
+  zh:()=>`<section data-sec="zh" class="w s4 d4">${zhHTML()}</section>`,
   quote:()=>`<section data-sec="quote" class="w s4 d4">${quoteHTML()}</section>`,
   month:()=>`<section data-sec="month" class="w s4 d4">${monthHTML()}</section>`,
   univers:()=>`<section data-sec="univers" class="w s4 d4">${universHTML()}<p class="small syncTxt" style="margin-top:12px">${esc(syncTxt())}</p></section>`};
@@ -3246,7 +3434,8 @@ function carnetSecs(){const n=(a,one,many)=>a?a+' '+(a>1?many:one):'';const fait
  ['proj','Mes projets','Ce que tu prépares',[
   {id:'cosplay',href:'#cosplay',t:'Cosplay',d:'Tes cosplans et le matériel',img:'cintres',c:'#ffdcd0',n:n(cp.length,'cosplan','cosplans')},
   {id:'voyage',href:'#voyage',t:'Voyages',d:'Tes destinations et ton budget',img:'nuage-irise',c:'#d9f1f4',n:n(tr.length,'voyage','voyages')},
-  {id:'contenu',href:'#contenu',t:'Mon contenu',d:'Idées de vidéos et réseaux',img:'ordi-stickers',c:'#f3e0ff',n:n(ideas,'idée','idées')}]],
+  {id:'contenu',href:'#contenu',t:'Mon contenu',d:'Idées de vidéos et réseaux',img:'ordi-stickers',c:'#f3e0ff',n:n(ideas,'idée','idées')},
+  {id:'discord',href:'#discord',t:'Mon serveur Discord',d:'Emojis, merch et idées',img:'ic-discord-fraise',c:'#e3e4ff',n:n(((D.dsc||{}).it||[]).length,'idée','idées')}]],
  ['vie','Ma vie pratique','Les choses sérieuses, rangées',[
   {id:'permis',href:'#permis',t:'Permis',d:'Code et heures de conduite',img:'rosette',c:'#fff0bf',n:''},
   {id:'vie',href:'#vie',t:'Vie pratique',d:'Santé, papiers, abonnements',img:'coeur-verre',c:'#ffe0e8',n:''}]]]}
@@ -3368,6 +3557,16 @@ function vJour(){const st=ST(),t=TODAY(),m=t.slice(0,7),nm=st.petName||'Lumi';co
  <section class="card jrc" style="--i:2"><h3>Mon humeur</h3><div class="moods" style="margin-top:8px">${moods.map((x,i)=>`<button class="${j.mood===i?'on':''}" data-act="mood" data-v="${i}">${moodSVG(i)}${x}</button>`).join('')}</div></section>
  <section class="card jrc jrq" style="--i:3"><p>« ${esc(quoteOfDay())} »</p><span class="small muted">— ${esc(nm)}</span></section>
  </div>`}
+const DSCT=[['emoji','Emojis','Les emojis de ton serveur'],['merch','Merch','Stickers, badges, porte-clés…'],['idee','Idées pour le serveur','Salons, événements, rôles…']];
+const DSCS=[['idee','Idée'],['croquis','Croquis'],['fini','Fini'],['publie','Publié']];
+function vDiscord(){const d=D.dsc||{};const it=d.it||[];const tab=state.dscT||'emoji';const L=it.filter(x=>x.type===tab);const f=state.dscF||'';const LL=f?L.filter(x=>(x.st||'idee')===f):L;
+ const cnt=k=>it.filter(x=>x.type===tab&&(x.st||'idee')===k).length;const pub=it.filter(x=>x.st==='publie').length;
+ return`<div class="row between page-title"><h2>Mon serveur Discord</h2>${d.u?`<a class="btn" href="${esc(d.u)}" target="_blank" rel="noopener">Ouvrir mon serveur</a>`:''}</div>
+ <section class="card dsch"><img src="img/ic-discord-fraise.webp" alt=""><div style="flex:1;min-width:0"><label for="dscu">Lien de ton serveur</label><input id="dscu" data-dsc="u" value="${esc(d.u||'')}" placeholder="https://discord.gg/…"><p class="small muted" style="margin:6px 0 0">${it.length?`${it.length} idée${it.length>1?'s':''} en tout · ${pub} publiée${pub>1?'s':''}`:'Note ici tes idées d’emojis, de merch et pour ton serveur, et suis leur avancée.'}</p></div></section>
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0 10px">${DSCT.map(([k,n])=>`<button class="chip ${tab===k?'on':''}" data-act="dsct" data-v="${k}">${n} · ${it.filter(x=>x.type===k).length}</button>`).join('')}</div>
+ <div class="dscpipe">${DSCS.map(([k,n],i)=>`<button class="dscst ${f===k?'on':''}" data-act="dscf" data-v="${f===k?'':k}" style="--i:${i}"><b>${cnt(k)}</b><span>${n}</span></button>`).join('<span class="dscarr" aria-hidden="true">›</span>')}</div>
+ <div class="dscg">${LL.map(x=>`<article class="dscc st-${x.st||'idee'}"><button class="dscimg" data-act="dscimg" data-id="${x.id}" aria-label="Image">${x.img?`<img src="${safeImg(x.img)}" alt="">`:'<span>Ajouter une image</span>'}</button><input data-dsci="${x.id}" data-f="t" value="${esc(x.t||'')}" placeholder="${tab==='emoji'?'Nom de l’emoji (:fraise_love:)':tab==='merch'?'Sticker holographique…':'Un salon dessin, un concours…'}">${tab==='merch'?`<input data-dsci="${x.id}" data-f="p" value="${esc(x.p||'')}" inputmode="decimal" placeholder="Prix de vente €">`:''}<div class="dscsts">${DSCS.map(([k,n])=>`<button class="chip ${(x.st||'idee')===k?'on':''}" data-act="dscst" data-id="${x.id}" data-v="${k}">${n}</button>`).join('')}</div><button class="x" data-act="dscdel" data-id="${x.id}" aria-label="Supprimer">×</button></article>`).join('')}
+ <button class="dscadd" data-act="dscadd"><span>+</span>${tab==='emoji'?'Un emoji':tab==='merch'?'Un article':'Une idée'}</button></div>`}
 function vJournal(){const d=state.jDay,k='j-'+d,j=D[k]||{};const pg=state.jPage||1;const meals=j.meals||[];const moods=['Fanée','Bof','Ça va','Bien','Épanouie'];
  const sl=j.sleep||{};const dur=sleepDur(sl);const wk=Array.from({length:7},(_,i)=>addDays(d,i-6));
  return`<div class="row between page-title"><h2>Mon journal</h2><a class="chip" href="#lettre">💌 Lettre à moi</a><div class="row"><button class="btn sm ghost" data-act="jmove" data-n="-1" aria-label="Jour précédent">‹</button><b>${JOURS[pd(d).getDay()]} ${fdate(d)}</b><button class="btn sm ghost" data-act="jmove" data-n="1" aria-label="Jour suivant">›</button></div></div>
@@ -3540,7 +3739,7 @@ function addDep(g,a){a=num(a);if(!a)return;upd('g-'+g.id,x=>{x.dep=x.dep||[];x.d
 function setS(fn){if(!D.settings)D.settings=defaults();D.settings=Object.assign(defaults(),D.settings);fn(D.settings);save('settings')}
 async function shrink(file,max=1000,q=.72){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 let pickMode='';
-function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='lumipack'||mode==='icpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['lchphoto','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket'].includes(mode);f.value='';f.click()}
+function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='lumipack'||mode==='icpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['lchphoto','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg'].includes(mode);f.value='';f.click()}
 let pickNote='';
 $('#dirPick').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;const TXT=/\.(txt|md|markdown|csv|tsv|json|html?|css|js|ts|py|java|c|cpp|h|xml|yml|yaml|ini|log|tex|srt|rtf)$/i;
  const path=f=>f.webkitRelativePath||f.name;const name=(path(fs[0]).split('/')[0])||'mes fichiers';const visible=fs.filter(f=>!path(f).split('/').some(p=>p.startsWith('.')));
@@ -3560,6 +3759,8 @@ $('#filePick').addEventListener('change',async e=>{pickNote='';if(pickMode==='tv
  else if(pickMode==='papimg'){const data=storePhoto(await shrink(f,1400,.8));const id=state.papId;updc(PA,x=>{const y=(x.l||[]).find(z=>z.id===id);if(y)y.img=data})}
  else if(pickMode==='sketch'){const data=storePhoto(await shrink(f,1100,.78));const k='sk-'+uid();D[k]={img:data,d:TODAY(),t:state.skT||'',at:Date.now()};save(k)}
  else if(pickMode==='vyimg'){const data=storePhoto(await shrink(f,1100,.75));if(state.vy)updc(state.vy,x=>x.img=data)}
+ else if(pickMode==='dscimg'){const data=storePhoto(await shrink(f,600,.8));const x=((D.dsc||{}).it||[]).find(y=>y.id===state.dscImg);if(x){x.img=data;save('dsc')}}
+ else if(pickMode==='cpimg1'){const data=storePhoto(await shrink(f,900,.72));const t=state.cpImgFor||{};upd(state.cp,c=>{const x=(c[t.l]||[]).find(y=>y.id===t.id);if(x)x.img=data})}
  else if(pickMode==='cpref'||pickMode==='cpph'){const data=storePhoto(await shrink(f,900,.72));upd(state.cp,c=>{const a=pickMode==='cpref'?'ref':'ph';c[a]=c[a]||[];c[a].push(data)})}
  else if(pickMode==='outfit'){const data=await shrink(f,700,.78);upd(state.ofK,o=>{o.p=o.p||{};o.p[state.ofS]=data})}
  else if(pickMode==='mm'){const data=await shrink(f,600,.75);updc(MMK(),m=>{m.imgs=m.imgs||[];m.imgs[state.mmI||0]=data})}
@@ -3732,6 +3933,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'pmdel':liDel(PM,b.dataset.l,b.dataset.id);render();break;
  case'pmg':updc(PM,x=>{x.g=x.g===b.dataset.v?'':b.dataset.v});render();break;
  case'skadd':state.skT=b.dataset.v||'';pick('sketch');break;
+ case'zhnext':state.zhOff=(state.zhOff||0)+1;render();break;
+ case'zhsay':zhSay(b.dataset.v);break;
+ case'zhkeep':{const w=zhToday(state.zhOff||0);D.zh=D.zh||{l:[]};D.zh.l=D.zh.l||[];if(!D.zh.l.some(x=>x[0]===w[0])){D.zh.l.unshift(w);save('zh');petals(2);toast('Ajouté à tes mots ✦')}render();break}
+ case'zhlist':state.zhList=!state.zhList;render();break;
+ case'zhdel':{const i=+b.dataset.i;const L=(D.zh||{}).l||[];const x=L.splice(i,1)[0];save('zh');render();toast('Mot retiré',()=>{L.splice(i,0,x);save('zh');render()});break}
+ case'bxgo':boxDraw();render();break;
+ case'bxcat':state.bxCat=b.dataset.v;boxDraw();render();break;
  case'skidea':state.skOff=(state.skOff||0)+1;render();break;
  case'skcmp':{const c=(state.skCmp||[]).filter(x=>x!==b.dataset.k);c.push(b.dataset.k);state.skCmp=c.slice(-2);const L=sketches();if(state.skCmp.length===2){state.skCmp.sort((a,b2)=>((D[a]||{}).d||'').localeCompare((D[b2]||{}).d||''))}render();break}
  case'skcmpx':state.skCmp=[];render();break;
@@ -3909,6 +4117,20 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'cpstepadd':upd(state.cp,c=>{c.steps=c.steps||[];c.steps.push({id:uid(),t:'',done:false})});render();setTimeout(()=>{const l=[...document.querySelectorAll('[data-cpstep]')].pop();l&&l.focus()},60);break;
  case'cpstepsugg':upd(state.cp,c=>{c.steps=['Rassembler mes références','Prendre mes mesures','Lister et acheter le matériel','Faire le patron','Couper le tissu','Coudre les pièces principales','Perruque et coiffure','Accessoires et props','Essayage et retouches','Make-up test','Le grand jour ✨'].map(t=>({id:uid(),t,done:false}))});render();break;
  case'cpstepdel':upd(state.cp,c=>c.steps=c.steps.filter(x=>x.id!==b.dataset.id));render();break;
+ case'dsct':state.dscT=b.dataset.v;state.dscF='';render();break;
+ case'dscf':state.dscF=b.dataset.v;render();break;
+ case'dscadd':{D.dsc=D.dsc||{};D.dsc.it=D.dsc.it||[];D.dsc.it.unshift({id:uid(),type:state.dscT||'emoji',t:'',st:state.dscF||'idee'});save('dsc');render();setTimeout(()=>{const i=document.querySelector('[data-dsci]');i&&i.focus()},50);break}
+ case'dscst':{const x=((D.dsc||{}).it||[]).find(y=>y.id===b.dataset.id);if(!x)break;x.st=b.dataset.v;save('dsc');if(x.st==='publie'){petals(10);toast('Publié ! Bravo ✦')}render();break}
+ case'dscdel':{const L=(D.dsc||{}).it||[];const i=L.findIndex(y=>y.id===b.dataset.id);if(i<0)break;const x=L.splice(i,1)[0];save('dsc');render();toast('Supprimé',()=>{L.splice(i,0,x);save('dsc');render()});break}
+ case'dscimg':state.dscImg=b.dataset.id;pick('dscimg');break;
+ case'cpladd':{const l=b.dataset.l;upd(state.cp,c=>{c[l]=c[l]||[];c[l].push({id:uid(),t:''})});render();break}
+ case'cpldel':{const l=b.dataset.l,id=b.dataset.id;const c0=D[state.cp];const i=(c0[l]||[]).findIndex(x=>x.id===id);const x=c0[l][i];upd(state.cp,c=>c[l].splice(i,1));render();toast('Retiré',()=>{upd(state.cp,c=>c[l].splice(i,0,x));render()});break}
+ case'cplok':{const l=b.dataset.l,id=b.dataset.id;upd(state.cp,c=>{const x=(c[l]||[]).find(y=>y.id===id);if(x)x.ok=!x.ok});render();break}
+ case'cpmesbase':upd(state.cp,c=>{c.mes=CPMES.map(t=>({id:uid(),t,v:''}))});render();break;
+ case'cpmescopy':{const src=D[b.dataset.k];if(!src)break;upd(state.cp,c=>{c.mes=(src.mes||[]).map(m=>({id:uid(),t:m.t,v:m.v}))});render();toast('Mesures reprises');break}
+ case'cpstimg':state.cpImgFor={l:'steps',id:b.dataset.id};pick('cpimg1');break;
+ case'cptisimg':state.cpImgFor={l:'tis',id:b.dataset.id};pick('cpimg1');break;
+ case'coutok':{const k=b.dataset.k;D.cout=D.cout||{d:{}};D.cout.d=D.cout.d||{};if(D.cout.d[k])delete D.cout.d[k];else{D.cout.d[k]=TODAY();petals(5);toast('Bravo, un nouveau point appris ✦')}save('cout');render();break}
  case'cpmatadd':upd(state.cp,c=>{c.mat=c.mat||[];c.mat.push({id:uid(),t:'',p:'',ok:false})});render();break;
  case'cpmatok':upd(state.cp,c=>{const m=c.mat.find(x=>x.id===b.dataset.id);m.ok=!m.ok});render();break;
  case'cpmatdel':upd(state.cp,c=>c.mat=c.mat.filter(x=>x.id!==b.dataset.id));render();break;
@@ -4113,6 +4335,9 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;if(
  if(d.hb){setS(s=>{s.habits=s.habits||habits().slice();const h=s.habits.find(x=>x.id===d.id);if(h)h[d.hb]=d.hb==='n'?Math.max(1,num(v)||1):v});return}
  if(d.cp){upd(state.cp,c=>c[d.cp]=v);return}
  if(d.cpstep){upd(state.cp,c=>{const x=c.steps.find(y=>y.id===d.cpstep);if(x)x.t=v});return}
+ if(d.dsc){D.dsc=D.dsc||{};D.dsc[d.dsc]=/^https?:\/\//.test(v)||!v?v:'https://'+v;save('dsc');return}
+ if(d.dsci){const x=((D.dsc||{}).it||[]).find(y=>y.id===d.dsci);if(x){x[d.f]=v;save('dsc')}return}
+ if(d.cpl){upd(state.cp,c=>{const x=(c[d.cpl]||[]).find(y=>y.id===d.id);if(x)x[d.f]=v});return}
  if(d.cpmat){upd(state.cp,c=>{const x=c.mat.find(y=>y.id===d.cpmat);if(x)x[d.f]=v});return}
  if(d.pethue){setS(s=>s.petHue=+v);petRender();document.querySelectorAll('.petim img').forEach(i=>i.style.filter=`hue-rotate(${+v}deg) saturate(${ST().petSat==null?1:ST().petSat})`);return}
  if(d.petsat){setS(s=>s.petSat=+v);petRender();document.querySelectorAll('.petim img').forEach(i=>i.style.filter=`hue-rotate(${num(ST().petHue)}deg) saturate(${+v})`);return}
