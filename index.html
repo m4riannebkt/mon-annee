@@ -1308,6 +1308,12 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 .bkimgcase .bkcv .bkspine{height:100%;width:calc(var(--w,40px)*.85)}.bkimgcase .bkcv .bkspine.jk{width:auto!important;height:100%!important;aspect-ratio:.18}
 .bkpackhint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-8px 0 12px}
 .cv-uni{background:linear-gradient(160deg,#f6c9d3,#eaa9b8)}.jfront.cv-uni{--bd:#b4586a}
+
+.jrl{position:relative;z-index:3;margin:0 0 6px}.jrl small{display:block;font-size:12px;font-weight:800;color:#8a6a6a;letter-spacing:.2px;line-height:32px;height:32px}
+.jrt{font-family:var(--hand,'Dancing Script'),cursive;font-size:23px;line-height:32px;margin:0;color:#3f2a2e;white-space:pre-wrap;word-break:break-word}
+.jrt.small{font-size:18px}
+.jrmood{display:flex;align-items:center;gap:10px;position:relative;z-index:3;height:64px}.jrmood svg{width:52px;height:52px}
+.jrempty{position:relative;z-index:3;font-family:var(--hand,'Dancing Script'),cursive;font-size:21px;color:#a88;line-height:32px;margin:0}
 /* papiers */
 .jpg{--ink:#4b2f33;--soft:#8a6a6a;--card:#fffaf3;--line:#e6d3c8;color:#4b2f33}
 .pp-creme{background:#fffaf1 repeating-linear-gradient(transparent 0 31px,rgba(214,150,150,.32) 31px 32px)}
@@ -3957,7 +3963,16 @@ function jCovDeco(cls){const fl=(n,x,y,w,r)=>`<img class="jdeco" src="img/${n}.w
  if(cls==='cv-pivoines')return[['fleur-08',-6,30,44,-10],['fleur-02',52,40,46,12],['fleur-06',14,66,40,4],['fleur-09',60,78,38,-14],['papillon-rose',38,48,14,8]].map(a=>fl(...a)).join('');
  return''}
 function jCoverHTML(cv,d){const t=ST().jTitle||'Mon carnet';return`<div class="jface jfront ${cv.cls}" style="${cv.st}">${jCovDeco(cv.cls)}<i class="jspine"></i><div class="jcp"><b class="jcpv">Lumiii | B<small>${esc(t)}</small></b><b class="jcpw">Lumiii.</b><div class="jcpi"><i>B</i>${pd(d).getFullYear()} · ${JOURS[pd(d).getDay()]} ${fdate(d)}<span></span>LUMIII</div></div><div class="jlabel"><b class="jbrand">Lumiii</b><div class="jlines"><span><em>No.</em>${esc(t)}</span><span><em>Date</em>${pd(d).getFullYear()}</span></div></div><i class="jband"></i></div><div class="jface jback"><div class="jex"><span>Mes jours, mes pensées,</span><b class="hand">mes petits bonheurs</b></div></div>`}
-function jBody(n,d,j){const moods=['Fanée','Bof','Ça va','Bien','Épanouie'];const meals=j.meals||[];const sl=j.sleep||{};const dur=sleepDur(sl);
+function jRead(d){const m=(state.jMode||{})[d];return m?m==='r':d<TODAY()}
+function jBodyR(n,d,j){const moods=['Fanée','Bof','Ça va','Bien','Épanouie'];const L=(t,v)=>v?`<div class="jrl"><small>${esc(t)}</small><p class="jrt">${esc(v)}</p></div>`:'';const none='<p class="jrempty">Rien d’écrit ce jour-là.</p>';
+ if(n===1){const h=(j.mood!=null?`<div class="jrmood">${moodSVG(j.mood)}<span class="jrt">${moods[j.mood]}</span></div>`:'')+L('Ma journée',j.note)+L('Mon énergie',j.energy);return h||none}
+ if(n===3){const h=L('Un moment qui m’a fait sourire',j.g1)+L('Une chose dont je suis fière',j.g2)+L('Un merci',j.g3)+L('Demain, une seule chose',j.demain);return h||none}
+ if(n===4){const q=jQs(d);const h=L(q[0],j.qa1)+L(q[1],j.qa2);return h||none}
+ if(n===5){const ms=(j.meals||[]).filter(m=>m.txt);return ms.length?ms.map(m=>`<div class="jrl"><small>${esc(m.m)}${m.love?' · j’ai aimé':''}</small><p class="jrt">${esc(m.txt)}</p></div>`).join('')+(j.kcal?`<p class="jrt small">Environ ${esc(j.kcal.min)} à ${esc(j.kcal.max)} kcal</p>`:''):none}
+ if(n===6){const sl=j.sleep||{},du=sleepDur(sl);const wk=Array.from({length:7},(_,i)=>addDays(d,i-6));return(sl.bed||sl.wake?`<div class="jrl"><small>Mon sommeil</small><p class="jrt">Couchée à ${esc(sl.bed||'?')}, réveillée à ${esc(sl.wake||'?')}${du?` · ${Math.floor(du/60)} h ${pad(du%60)}`:''}</p></div>`:none)+`<div class="jwk" style="margin-top:14px">${wk.map(x=>{const jj=D['j-'+x]||{};const dd=sleepDur(jj.sleep||{});return`<div class="jwkd ${x===d?'on':''}"><i style="height:${Math.min(100,dd/600*100)}%"></i><span class="jwm">${jj.mood!=null?moodSVG(jj.mood):''}</span><small>${JOURS[pd(x).getDay()].slice(0,2)}</small></div>`}).join('')}</div>`}
+ if(n===2)return`<div class="photos">${(j.ph||[]).map(p=>framed(safeImg(p),'Photo du jour','')).join('')}</div>`;
+ return''}
+function jBody(n,d,j){if(jRead(d)&&!state.deco)return jBodyR(n,d,j);const moods=['Fanée','Bof','Ça va','Bien','Épanouie'];const meals=j.meals||[];const sl=j.sleep||{};const dur=sleepDur(sl);
  if(n===1)return`<div class="moods">${moods.map((m,i)=>`<button class="${j.mood===i?'on':''}" data-act="mood" data-v="${i}">${moodSVG(i)}${m}</button>`).join('')}</div>
  <label for="jn">Ma journée en quelques mots</label><textarea id="jn" data-j="note" rows="6" placeholder="Ce qui m'a fait du bien, ce qui était dur…">${esc(j.note||'')}</textarea>
  <label>Mon énergie</label><div class="row">${['petite','moyenne','grande'].map(e=>`<button class="chip ${j.energy===e?'on':''}" data-act="energy" data-v="${e}">${e}</button>`).join('')}</div>`;
@@ -3983,7 +3998,7 @@ function jSetHTML(){const s=ST(),cv=s.jCover||'pois',pp=s.jPaper||'creme';
  <label>Papier des pages</label><div class="jsws">${JPAP.map(([k,n])=>`<button class="jsw ${pp===k?'on':''}" data-act="jpap" data-v="${k}"><i class="jmini pg pp-${k}"></i><span>${n}</span></button>`).join('')}${jImgs('jpaper').map(k=>`<span class="jsw ${pp===k?'on':''}"><button class="jmini pg pp-img" data-act="jpap" data-v="${k}" style="background-image:url('${imgSrc(D[k])}')" aria-label="Mon papier"></button><span>Mon papier</span><button class="x jswx" data-act="jimgdel" data-k="${k}" aria-label="Supprimer">×</button></span>`).join('')}<button class="jsw add" data-act="jpapadd"><i class="jmini pg">+</i><span>Importer</span></button></div>
  <p class="small muted" style="margin:8px 0 0">Tes images importées restent dans ton compte, rien que pour toi.</p></section>`}
 function vJournal(){const d=state.jDay,k='j-'+d,j=D[k]||{};const s=ST();const cv=jCov(s.jCover),pap=jPap(s.jPaper);const wide=jWide();const open=!!state.jOpen;
- const head=`<div class="row between page-title"><h2>Mon journal</h2><div class="row" style="gap:6px"><button class="btn sm ghost" data-act="jmove" data-n="-1" aria-label="Jour précédent">‹</button><b>${JOURS[pd(d).getDay()]} ${fdate(d)}</b><button class="btn sm ghost" data-act="jmove" data-n="1" aria-label="Jour suivant">›</button></div><div class="row" style="gap:6px"><a class="chip" href="#lettre">Lettre à moi</a><button class="chip ${state.jSet?'on':''}" data-act="jset">Couverture et papier</button>${open?'<button class="chip" data-act="jclose">Fermer le carnet</button>':''}</div></div>${state.jSet?jSetHTML():''}`;
+ const head=`<div class="row between page-title"><h2>Mon journal</h2><div class="row" style="gap:6px"><button class="btn sm ghost" data-act="jmove" data-n="-1" aria-label="Jour précédent">‹</button><b>${JOURS[pd(d).getDay()]} ${fdate(d)}</b><button class="btn sm ghost" data-act="jmove" data-n="1" aria-label="Jour suivant">›</button></div><div class="row" style="gap:6px"><a class="chip" href="#lettre">Lettre à moi</a><button class="chip ${state.jSet?'on':''}" data-act="jset">Couverture et papier</button>${open?`<button class="chip ${jRead(d)?'':'on'}" data-act="jedit">${jRead(d)?'Modifier':'Terminé'}</button><button class="chip" data-act="jclose">Fermer le carnet</button>`:''}</div></div>${state.jSet?jSetHTML():''}`;
  if(!open)return head+`<div class="jbk closed ${wide?'wide':''} ${state.jAnim==='close'?'closing':''}" id="jbk"><div class="jholder"><div class="jpaperunder paper ${pap.cls}" style="${pap.st}"></div><div class="jcov" data-act="jopen" role="button" tabindex="0" aria-label="Ouvrir mon carnet">${jCoverHTML(cv,d)}</div></div><p class="jhint small muted">Touche la couverture pour ouvrir ton carnet</p></div>`;
  const i=jIdx(state.jPage||1);const vis=wide?[JPG[Math.floor(i/2)*2][0],(JPG[Math.floor(i/2)*2+1]||[])[0]].filter(Boolean):[JPG[i][0]];
  return head+`<div class="jbk open ${wide?'wide':''} ${state.jAnim==='open'?'justopen':''}" id="jbk">
@@ -4451,6 +4466,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'decotop':state.decoTop=!state.decoTop;render();break;
  case'jpage':jGo(+b.dataset.v);break;
  case'jturn':jTurn(+b.dataset.n);break;
+ case'jedit':{const d=state.jDay;state.jMode=state.jMode||{};state.jMode[d]=jRead(d)?'e':'r';render();break}
  case'jopen':{const bk=$('#jbk');if(!bk||bk.classList.contains('opening'))break;if(matchMedia('(prefers-reduced-motion:reduce)').matches){state.jOpen=true;render();break}bk.classList.add('opening');setTimeout(()=>{state.jOpen=true;state.jAnim='open';render();state.jAnim=null},760);break}
  case'jclose':state.jOpen=false;state.deco=false;state.selStk=-1;state.jAnim='close';render();state.jAnim=null;break;
  case'jset':state.jSet=!state.jSet;render();break;
