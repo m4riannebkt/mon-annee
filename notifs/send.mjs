@@ -112,10 +112,13 @@ for (const u of users) {
   }
   const subsSnap = await docs.where(admin.firestore.FieldPath.documentId(), '>=', 'psub-').where(admin.firestore.FieldPath.documentId(), '<', 'psub.').get();
   const subs = subsSnap.docs.map(d => ({ id: d.id, v: d.data().v })).filter(s => s.v && s.v.sub && s.v.on !== false);
+  console.log('Appareils abonnés :', subs.length);
   if (!subs.length) continue;
   const q = await docs.doc('pushq').get();
   const items = (q.exists && q.data().v && q.data().v.items) || [];
   const due = items.filter(it => it.at <= now && it.at > now - WINDOW);
+  const nx = items.filter(it => it.at > now).sort((a, b) => a.at - b.at)[0];
+  console.log('Prévues :', items.length, '· à envoyer :', due.length, '· prochaine :', nx ? new Date(nx.at).toISOString() : '-');
   if (!due.length) continue;
   const sref = u.collection('meta').doc('pushsent');
   const ss = await sref.get();
