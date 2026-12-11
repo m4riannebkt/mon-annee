@@ -3,13 +3,16 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
 concurrency:
   group: notifs
   cancel-in-progress: false
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,3 +31,11 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_TOKEN_2: ${{ secrets.NOTION_TOKEN_2 }}
           NOTION_TOKEN_3: ${{ secrets.NOTION_TOKEN_3 }}
+      - name: Relais (relance le prochain envoi dans 4 min)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 240
+          n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow notifs.yml --json status --jq '[.[]|select(.status=="queued" or .status=="waiting" or .status=="pending")]|length')
+          if [ "$n" = "0" ]; then gh workflow run notifs.yml -R "$GITHUB_REPOSITORY" --ref main; else echo "Un envoi est déjà prévu"; fi
