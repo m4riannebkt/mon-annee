@@ -1321,6 +1321,35 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 .jrdem{position:relative;z-index:3;margin-top:14px;padding:6px 14px;border-left:4px solid #e9a3b2;background:rgba(255,255,255,.35);border-radius:0 12px 12px 0}.jrdem small{font-size:12px;font-weight:800;color:#8a6a6a}
 .jrmeals{display:grid;gap:8px;position:relative;z-index:3}.jrmeal{display:flex;align-items:center;gap:10px;padding:2px 0;border-bottom:1.5px dashed rgba(200,150,150,.35)}.jrmeal b{font-size:12px;color:#8a6a6a;min-width:74px}.jrmeal .jrt{flex:1}
 .jrsl{position:relative;z-index:3}.jrslbar{position:relative;height:22px;border-radius:12px;background:linear-gradient(90deg,#f6d0a8,#2f2d5e 37%,#2f2d5e 60%,#f8d58a);margin:8px 10px 26px}.jrslbar i{position:absolute;top:-4px;bottom:-4px;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.2)}.jrslbar span{position:absolute;top:26px;transform:translateX(-50%);font-size:11px;font-weight:800;color:#8a6a6a;white-space:nowrap}
+
+/* styles de lecture */
+.jrs-scrap .jrmoods span:not(.on),.jrs-lettre .jrmoods span:not(.on),.jrs-surli .jrmoods span:not(.on){display:none}
+.jrs-scrap .jrl,.jrs-scrap .jrri,.jrs-scrap .jrmeal,.jrs-scrap .jrdem{position:relative;background:#fffdf8;border-radius:4px;padding:10px 14px 8px;margin:14px 6px 8px;box-shadow:0 2px 6px rgba(90,50,50,.14);border:0;transform:rotate(-1.2deg)}
+.jrs-scrap .jrl:nth-of-type(2n),.jrs-scrap .jrri:nth-child(2n),.jrs-scrap .jrmeal:nth-child(2n){transform:rotate(1.1deg);background:#fdf1f4}
+.jrs-scrap .jrri:nth-child(3n),.jrs-scrap .jrmeal:nth-child(3n){background:#f2f7ee}
+.jrs-scrap .jrl::before,.jrs-scrap .jrri::before,.jrs-scrap .jrmeal::before,.jrs-scrap .jrdem::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:repeating-linear-gradient(45deg,rgba(233,163,178,.75) 0 6px,rgba(255,220,228,.75) 6px 12px);transform:rotate(-3deg)}
+.jrs-scrap .jrl small,.jrs-scrap .jrri small,.jrs-scrap .jrdem small{line-height:18px;height:auto;text-transform:uppercase;font-size:10.5px;letter-spacing:1px;color:#b0707e}
+.jrs-scrap .jrt{line-height:28px}
+.jrs-scrap .jrstar{display:none}
+.jrs-scrap .jrmoods span.on{background:#fffdf8;box-shadow:0 2px 6px rgba(90,50,50,.14);transform:rotate(-4deg);padding:8px 14px;border-radius:50%}
+.jrs-scrap .jrmoods svg{width:58px;height:58px}
+.jrs-lettre .jrmoods{position:absolute;top:6px;right:46px;margin:0}.jrs-lettre .jrmoods span.on{background:none;box-shadow:none;transform:rotate(8deg)}.jrs-lettre .jrmoods svg{width:70px;height:70px}.jrs-lettre .jrmoods small{font-family:var(--hand,'Dancing Script'),cursive;font-size:18px;font-weight:400;color:#c0576f}
+.jrs-lettre .jrl small,.jrs-lettre .jrri small,.jrs-lettre .jrdem small{font-family:'Crimson Pro','Young Serif',serif;font-style:italic;font-weight:400;font-size:15px;color:#a07a80;text-transform:none;letter-spacing:0}
+.jrs-lettre .jrt{font-size:25px}
+.jrs-lettre .jrstar{display:none}.jrs-lettre .jrri{display:block}
+.jrs-lettre .jrri small::before,.jrs-lettre .jrl small::before{content:"~ "}
+.jrs-lettre .jrdem{border:0;background:none;padding:0;text-align:right}
+.jrs-lettre .jren i{width:16px;height:16px;border-radius:0;background:#ecd3d8;clip-path:path('M8 15C3 11 0 8 0 5a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 10z')}.jrs-lettre .jren i.on{background:#d9667f}
+.jrs-lettre .jrmeal{border:0}.jrs-lettre .jrmeal b{font-family:'Crimson Pro','Young Serif',serif;font-style:italic;font-weight:400;font-size:15px}
+.jrs-surli .jrl small,.jrs-surli .jrri small,.jrs-surli .jrdem small,.jrs-surli .jrmeal b{display:inline;font-size:13px;font-weight:800;color:#4a3236;background:linear-gradient(transparent 45%,rgba(249,180,196,.75) 45%,rgba(249,180,196,.75) 88%,transparent 88%);padding:0 4px;line-height:32px}
+.jrs-surli .jrl:nth-of-type(2n) small,.jrs-surli .jrri:nth-child(2) small,.jrs-surli .jrmeal:nth-child(2n) b{background:linear-gradient(transparent 45%,rgba(250,222,120,.8) 45%,rgba(250,222,120,.8) 88%,transparent 88%)}
+.jrs-surli .jrri:nth-child(3) small,.jrs-surli .jrmeal:nth-child(3n) b{background:linear-gradient(transparent 45%,rgba(170,215,160,.8) 45%,rgba(170,215,160,.8) 88%,transparent 88%)}
+.jrs-surli .jrdem small{background:linear-gradient(transparent 45%,rgba(160,200,240,.8) 45%,rgba(160,200,240,.8) 88%,transparent 88%)}
+.jrs-surli .jrl small{height:auto}
+.jrs-surli .jrdem{border:0;background:none;padding:0}
+.jrs-surli .jrstar{fill:none;stroke:#d9667f;stroke-width:1.6}
+.jrs-surli .jrmoods span.on{background:none;box-shadow:none;border:2.5px solid #d9667f;border-radius:52% 48% 55% 45%/48% 55% 45% 52%;transform:rotate(-3deg)}
+.jrs-surli .jren i{width:18px;height:18px;border-radius:50%;background:none;border:2px solid #d9667f}.jrs-surli .jren i.on{background:#f4a9b8}
 /* papiers */
 .jpg{--ink:#4b2f33;--soft:#8a6a6a;--card:#fffaf3;--line:#e6d3c8;color:#4b2f33}
 .pp-creme{background:#fffaf1 repeating-linear-gradient(transparent 0 31px,rgba(214,150,150,.32) 31px 32px)}
@@ -3995,13 +4024,14 @@ function jBody(n,d,j){if(jRead(d)&&!state.deco)return jBodyR(n,d,j);const moods=
  ${!j.ink2&&!(j.stk||[]).some(x=>x.p===2)&&!(j.ph||[]).length?`<p class="small muted pgempty">Une page blanche rien que pour toi : dessine, colle des autocollants ou une photo.</p>`:''}<button class="chip" data-act="jphoto" style="position:relative;z-index:3">+ Photo</button>`;
  return''}
 function jSheet(n,side,d,j,pap,wide){const i=jIdx(n),t=JPG[i][1];const prev=(side!=='r')&&i>0,next=(side!=='l')&&i<JPG.length-1;
- return`<div class="jsheet ${side}" data-pg="${n}"><div class="jscroll"><section class="paper jpg ${pap.cls} ${state.deco?'deco':''}" id="jp-${n}" data-pg="${n}" style="${pap.st}"><span class="tape"></span>${inkImg(j,n)}${paperStk(j,n)}<div class="jph"><span class="hand">${t}</span><small>${JOURS[pd(d).getDay()]} ${fdate(d)}</small></div>${jBody(n,d,j)}</section></div>
+ return`<div class="jsheet ${side}" data-pg="${n}"><div class="jscroll"><section class="paper jpg ${pap.cls} ${state.deco?'deco':''} ${jRead(d)&&!state.deco?'jrs-'+(ST().jRS||'ligne'):''}" id="jp-${n}" data-pg="${n}" style="${pap.st}"><span class="tape"></span>${inkImg(j,n)}${paperStk(j,n)}<div class="jph"><span class="hand">${t}</span><small>${JOURS[pd(d).getDay()]} ${fdate(d)}</small></div>${jBody(n,d,j)}</section></div>
  <div class="jfoot ${next?'cr':''} ${prev&&wide?'cl':''}">${prev?`<button class="chip jnav" data-act="jturn" data-n="-1" aria-label="Page précédente">‹</button>`:''}<button class="chip" data-act="ink" data-v="${n}">Dessiner ici</button><span style="flex:1"></span><span class="pgn">${i+1} / ${JPG.length}</span>${next?`<button class="chip jnav" data-act="jturn" data-n="1" aria-label="Page suivante">›</button>`:''}</div>
  ${next?'<i class="jcorner r" data-act="jturn" data-n="1" title="Tourner la page"></i>':''}${prev&&wide?'<i class="jcorner l" data-act="jturn" data-n="-1" title="Page précédente"></i>':''}</div>`}
 function jSetHTML(){const s=ST(),cv=s.jCover||'pois',pp=s.jPaper||'creme';
  return`<section class="card jsetc"><div class="row between"><h3 style="margin:0">Mon carnet, à mon goût</h3><button class="x" data-act="jset" aria-label="Fermer">×</button></div>
  <label>Nom sur la couverture</label><input data-jt value="${esc(s.jTitle||'')}" placeholder="Mon carnet" maxlength="28">
  <label>Couverture</label><div class="jsws">${JCOV.map(([k,n])=>`<button class="jsw ${cv===k?'on':''}" data-act="jcov" data-v="${k}"><i class="jmini cv-${k}"></i><span>${n}</span></button>`).join('')}${jImgs('jcover').map(k=>`<span class="jsw ${cv===k?'on':''}"><button class="jmini cv-img" data-act="jcov" data-v="${k}" style="background-image:url('${imgSrc(D[k])}')" aria-label="Ma couverture"></button><span>Ma couverture</span><button class="x jswx" data-act="jimgdel" data-k="${k}" aria-label="Supprimer">×</button></span>`).join('')}<button class="jsw add" data-act="jcovadd"><i class="jmini">+</i><span>Importer</span></button><button class="jsw add" data-act="bkpack" title="Importer un pack de couvertures (.zip)"><i class="jmini">zip</i><span>Importer un pack</span></button></div>
+ <label>Jours passés (mode lecture)</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['ligne','Lignes'],['scrap','Scrapbook'],['lettre','Lettre'],['surli','Surligneur']].map(([k,n])=>`<button class="chip ${(s.jRS||'ligne')===k?'on':''}" data-act="jrs" data-v="${k}">${n}</button>`).join('')}</div>
  <label>Papier des pages</label><div class="jsws">${JPAP.map(([k,n])=>`<button class="jsw ${pp===k?'on':''}" data-act="jpap" data-v="${k}"><i class="jmini pg pp-${k}"></i><span>${n}</span></button>`).join('')}${jImgs('jpaper').map(k=>`<span class="jsw ${pp===k?'on':''}"><button class="jmini pg pp-img" data-act="jpap" data-v="${k}" style="background-image:url('${imgSrc(D[k])}')" aria-label="Mon papier"></button><span>Mon papier</span><button class="x jswx" data-act="jimgdel" data-k="${k}" aria-label="Supprimer">×</button></span>`).join('')}<button class="jsw add" data-act="jpapadd"><i class="jmini pg">+</i><span>Importer</span></button></div>
  <p class="small muted" style="margin:8px 0 0">Tes images importées restent dans ton compte, rien que pour toi.</p></section>`}
 function vJournal(){const d=state.jDay,k='j-'+d,j=D[k]||{};const s=ST();const cv=jCov(s.jCover),pap=jPap(s.jPaper);const wide=jWide();const open=!!state.jOpen;
@@ -4477,6 +4507,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'jopen':{const bk=$('#jbk');if(!bk||bk.classList.contains('opening'))break;if(matchMedia('(prefers-reduced-motion:reduce)').matches){state.jOpen=true;render();break}bk.classList.add('opening');setTimeout(()=>{state.jOpen=true;state.jAnim='open';render();state.jAnim=null},760);break}
  case'jclose':state.jOpen=false;state.deco=false;state.selStk=-1;state.jAnim='close';render();state.jAnim=null;break;
  case'jset':state.jSet=!state.jSet;render();break;
+ case'jrs':setS(x=>x.jRS=b.dataset.v);render();break;
  case'jcov':setS(x=>x.jCover=b.dataset.v);render();break;
  case'jpap':setS(x=>x.jPaper=b.dataset.v);render();break;
  case'jcovadd':pick('jcovimg');break;
