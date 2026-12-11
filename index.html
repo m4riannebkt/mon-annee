@@ -1642,8 +1642,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.targe
 document.addEventListener('input',e=>{if(e.target.id==='lchIn'){const t=e.target;t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px'}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='askPl'){e.preventDefault();const b=document.querySelector('[data-act=askplan]');b&&b.click()}});
 /* glisser, agrandir, tourner les stickers */
-document.addEventListener('pointerdown',e=>{if(e.target.closest('.paper.deco .stk'))document.body.classList.add('stkdrag')},true);
-['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>document.body.classList.remove('stkdrag')));
+let stkDn=null,stkFadeT=0;const stkUnfade=()=>{clearTimeout(stkFadeT);stkDn=null;document.body.classList.remove('stkdrag')};
+document.addEventListener('pointerdown',e=>{stkUnfade();if(e.target.closest('.paper.deco .stk'))stkDn={x:e.clientX,y:e.clientY}},true);
+document.addEventListener('pointermove',e=>{if(!stkDn)return;if(Math.hypot(e.clientX-stkDn.x,e.clientY-stkDn.y)>12)document.body.classList.add('stkdrag');clearTimeout(stkFadeT);stkFadeT=setTimeout(stkUnfade,700)},true);
+['pointerup','pointercancel','touchend','touchcancel','lostpointercapture'].forEach(t=>window.addEventListener(t,stkUnfade,true));
 let stkDrag=null;const stkPts=new Map();
 function stkApply(d){const z=d.z,el=d.el;el.style.width=el.style.height=Math.round(52*z)+'px';el.style.transform=`rotate(${d.r}deg)`;el.style.left=d.x+'%';el.style.top=d.y+'%';const t=el.querySelector('.stk-tools');if(t)t.style.transform=`rotate(${-d.r}deg)`}
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('.paper.deco .stk');if(!el||el.classList.contains('lk')||e.target.closest('button'))return;e.preventDefault();
