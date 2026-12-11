@@ -1209,6 +1209,122 @@ button.tlt{background:none;border:0;cursor:pointer;color:inherit;font-family:inh
 .decobar{transition:opacity .25s,transform .25s}
 body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%) translateY(40%)}
 .book:has(.paper.deco){margin-bottom:48vh}
+/* ===== carnet v114 ===== */
+.jbk{--jh:clamp(440px,calc(100dvh - 280px),760px);position:relative;perspective:2400px;margin:8px auto 18px;max-width:min(100%,540px)}
+.jbk.wide{max-width:min(100%,calc(var(--jh)*1.42 + 46px));padding-right:46px}
+.jholder{position:relative;height:var(--jh)}
+.jcov{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.55,.06,.25,1),opacity .85s;cursor:pointer;z-index:3;outline:none}
+.jbk.wide .jcov,.jbk.wide .jpaperunder{left:50%;width:50%}
+.jpaperunder{position:absolute;inset:0;border-radius:6px 18px 18px 6px!important;border:1.5px solid var(--line);opacity:0;transition:opacity .4s}
+.jbk.opening .jpaperunder{opacity:1}
+.jface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px 18px 18px 6px;overflow:hidden}
+.jfront{box-shadow:0 20px 34px rgba(60,30,30,.28),inset 0 0 0 1.5px rgba(255,255,255,.22);background-color:#f3b9c9}
+.jback{transform:rotateY(180deg);border-radius:18px 6px 6px 18px;background:#fbf3e6 radial-gradient(circle at 20% 20%,#f6d9df 0 8%,transparent 9%) 0 0/46px 46px;display:grid;place-items:center}
+.jex{background:#fffaf2;border-radius:14px;padding:14px 20px;text-align:center;color:#7a4b52;box-shadow:0 4px 14px rgba(60,30,30,.12)}.jex span{display:block;font-size:13px}.jex b{font-size:24px;color:#b4586a}
+.jcov:hover .jfront{filter:brightness(1.04)}.jbk.closed:not(.opening) .jcov:hover{transform:rotateY(-7deg)}
+.jbk.wide.opening .jcov{transform:rotateY(-178deg)}
+.jbk:not(.wide).opening .jcov{transform:rotateY(-105deg);opacity:0}
+.jbk.closing .jcov{animation:jshut .8s cubic-bezier(.55,.06,.25,1) both}
+.jbk:not(.wide).closing .jcov{animation-name:jshutS}
+@keyframes jshut{from{transform:rotateY(-178deg)}to{transform:none}}
+@keyframes jshutS{from{transform:rotateY(-105deg);opacity:0}to{transform:none;opacity:1}}
+.jspine{position:absolute;left:0;top:0;bottom:0;width:20px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 60%,rgba(0,0,0,.08));z-index:2}
+.jlabel{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#fffaf0;border-radius:12px;padding:14px 26px 12px;text-align:center;box-shadow:0 6px 16px rgba(40,20,20,.22);color:#6b3d45;min-width:56%;z-index:2;background-image:linear-gradient(transparent 0 calc(100% - 10px),rgba(180,90,106,.25) calc(100% - 10px) calc(100% - 9px),transparent 0);border:2px solid rgba(180,90,106,.25)}
+.jlabel small{display:block;font-family:var(--disp);font-size:clamp(16px,2.4vw,22px);font-weight:700;color:#b4586a}.jlabel b{display:block;font-family:var(--disp);font-size:clamp(28px,5vw,44px);line-height:1.05}.jlabel span{display:block;font-size:12px;margin-top:4px;opacity:.8}
+.jband{position:absolute;right:13%;top:-4%;bottom:-4%;width:11px;border-radius:6px;background:linear-gradient(90deg,#7a2c3d,#a84a5d,#7a2c3d);box-shadow:0 0 6px rgba(0,0,0,.25);z-index:3;transition:transform .35s ease,opacity .35s}
+.jbk.opening .jband{transform:translateX(90px) rotate(8deg);opacity:0}
+.jdeco{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));z-index:1}
+.jhint{display:table;margin:12px auto 0;background:var(--card);padding:5px 14px;border-radius:99px;animation:jpulse 2.4s ease-in-out infinite}
+@keyframes jpulse{50%{opacity:.45}}
+/* couvertures */
+.cv-pois{background-color:#f3b9c9;background-image:radial-gradient(#fff 21%,transparent 23%),radial-gradient(#fff 21%,transparent 23%);background-size:34px 34px;background-position:0 0,17px 17px}
+.jlace{position:absolute;left:0;right:0;bottom:12%;height:30px;background:radial-gradient(circle at 50% 0,#fffdf8 10px,transparent 11px) 0 100%/24px 24px repeat-x,linear-gradient(#fffdf8,#fffdf8) 0 0/100% 12px no-repeat;opacity:.95;z-index:1}
+.cv-lin{background-color:#a77d5c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23f6e6b8'%3E%3Cpath d='M30 12l3 7 7 .6-5.4 4.6 1.7 7L30 27.4 23.7 31l1.7-7L20 19.6l7-.6z'/%3E%3Cpath d='M120 70l2 4.5 4.8.4-3.6 3 1.1 4.7-4.3-2.5-4.3 2.5 1.1-4.7-3.6-3 4.8-.4z'/%3E%3Cpath d='M60 118l2.6 6 6.4.5-4.8 4.1 1.5 6.2L60 131.5l-5.7 3.3 1.5-6.2-4.8-4.1 6.4-.5z'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px)}
+.cv-volutes{background-color:#6f9a5b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='%23cfe5a8' stroke-width='3' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M40 40m-5 0a5 5 0 1 1 10 0a10 10 0 1 1-20 0a15 15 0 1 1 30 0a20 20 0 1 1-40 0'/%3E%3Cpath d='M105 100m-4 0a4 4 0 1 1 8 0a8 8 0 1 1-16 0a12 12 0 1 1 24 0a16 16 0 1 1-32 0'/%3E%3C/g%3E%3Cpath fill='%23fff3b0' d='M110 20l2 4.5 4.8.4-3.6 3 1.1 4.7-4.3-2.5-4.3 2.5 1.1-4.7-3.6-3 4.8-.4z M25 105l2 4.5 4.8.4-3.6 3 1.1 4.7-4.3-2.5-4.3 2.5 1.1-4.7-3.6-3 4.8-.4z'/%3E%3C/svg%3E")}
+.cv-ciel{background-color:#8fb3d8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23eef3e2' stroke-width='3.5' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M60 60m-6 0a6 6 0 1 1 12 0a12 12 0 1 1-24 0a18 18 0 1 1 36 0a24 24 0 1 1-48 0'/%3E%3Cpath d='M140 135m-5 0a5 5 0 1 1 10 0a10 10 0 1 1-20 0a15 15 0 1 1 30 0'/%3E%3Cpath d='M0 150q30-20 60 0t60 0 60 0'/%3E%3C/g%3E%3C/svg%3E")}
+.jmoon{position:absolute;right:12%;top:8%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fbe58a,#eec24f);box-shadow:0 0 26px rgba(251,229,138,.7);z-index:1}
+.cv-galaxie{background-color:#1f1c48;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='20' r='1.2'/%3E%3Ccircle cx='70' cy='12' r='.9'/%3E%3Ccircle cx='100' cy='60' r='1.4'/%3E%3Ccircle cx='40' cy='80' r='1'/%3E%3Ccircle cx='85' cy='105' r='.8'/%3E%3Ccircle cx='20' cy='110' r='1.3'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 25% 25%,rgba(150,110,220,.75),transparent 45%),radial-gradient(circle at 80% 75%,rgba(225,110,170,.65),transparent 45%)}
+.cv-fleuri{background-color:#fbeee0;background-image:radial-gradient(circle at 30% 30%,#f9dfe4,transparent 60%),radial-gradient(circle at 80% 80%,#e3f0d8,transparent 55%)}
+.cv-meduse{background:linear-gradient(170deg,#2a7395,#11365a 70%,#0b2440)}
+.jmed{position:absolute;width:calc(28% * var(--s));height:auto;animation:jfloat 6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.4s);z-index:1}
+@keyframes jfloat{50%{transform:translateY(-10px)}}
+.cv-img{background-size:cover;background-position:center}
+/* papiers */
+.jpg{--ink:#4b2f33;--soft:#8a6a6a;--card:#fffaf3;--line:#e6d3c8;color:#4b2f33}
+.pp-creme{background:#fffaf1 repeating-linear-gradient(transparent 0 31px,rgba(214,150,150,.32) 31px 32px)}
+.pp-blanc{background:#fffdf9}
+.pp-grille{background-color:#f1e5c6;background-image:linear-gradient(rgba(120,105,70,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(120,105,70,.2) 1px,transparent 1px);background-size:24px 24px}
+.pp-ciel{background-color:#bed3e4;background-image:repeating-linear-gradient(transparent 0 33px,rgba(36,70,130,.5) 33px 34px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23eef1dc' stroke-width='5' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M70 70m-7 0a7 7 0 1 1 14 0a14 14 0 1 1-28 0a21 21 0 1 1 42 0a28 28 0 1 1-56 0'/%3E%3Cpath d='M170 165m-6 0a6 6 0 1 1 12 0a12 12 0 1 1-24 0a18 18 0 1 1 36 0'/%3E%3Cpath d='M0 190q35-25 70 0t75 0 75 0'/%3E%3C/g%3E%3C/svg%3E")}
+.pp-rose{background-color:#fdf0f2;background-image:repeating-linear-gradient(transparent 0 27px,#efcdd4 27px 28px)}
+.pp-img{background-size:100% auto;background-repeat:repeat-y;background-position:top center}
+.jpg.pp-grille::before,.jpg.pp-ciel::before,.jpg.pp-rose::before,.jpg.pp-img::before,.jpg.pp-blanc::before{display:none}
+.jpg.pp-grille::after{content:"";position:absolute;right:8px;bottom:8px;width:70px;height:70px;background:url(img/patch-greenstar.webp) 0 0/42px no-repeat,url(img/patch-greenstar.webp) 26px 26px/40px no-repeat;pointer-events:none;opacity:.95}
+.jpg.pp-grille .tape{background:repeating-linear-gradient(90deg,rgba(135,165,90,.55) 0 7px,transparent 7px 14px),repeating-linear-gradient(0deg,rgba(135,165,90,.45) 0 7px,#eef0dc 7px 14px)}
+.jpg.pp-ciel::after{content:"";position:absolute;right:20px;top:14px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fbe58a,#ecc04c);opacity:.9;pointer-events:none}
+.jpg.pp-ciel .tape{display:none}
+.jpg.pp-rose::after{content:"";position:absolute;right:10px;bottom:10px;width:60px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23e99bad'%3E%3Ccircle cx='30' cy='18' r='8'/%3E%3Ccircle cx='41' cy='27' r='8'/%3E%3Ccircle cx='37' cy='40' r='8'/%3E%3Ccircle cx='23' cy='40' r='8'/%3E%3Ccircle cx='19' cy='27' r='8'/%3E%3C/g%3E%3Ccircle cx='30' cy='30' r='5' fill='%23fff6f7'/%3E%3Cpath fill='%23c97b8c' d='M8 8l1.5 4 4 1.5-4 1.5L8 19l-1.5-4L2.5 13.5l4-1.5zM52 46l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.jpg.pp-rose .tape{background:color-mix(in srgb,#e99bad 55%,transparent)}
+/* livre ouvert */
+.jspread{display:grid;grid-template-columns:minmax(0,1fr);height:var(--jh);filter:drop-shadow(0 14px 22px rgba(60,30,30,.18))}
+.jbk.wide .jspread{grid-template-columns:1fr 1fr}
+.jsheet{position:relative;height:var(--jh);display:flex;flex-direction:column;border-radius:6px 18px 18px 6px;overflow:hidden;border:1.5px solid #e6d3c8;background:#fffaf3}
+.jsheet.l{border-radius:18px 4px 4px 18px;border-right:0}.jsheet.r{border-radius:4px 18px 18px 4px}
+.jsheet.l::after,.jsheet.r::after{content:"";position:absolute;top:0;bottom:0;width:34px;pointer-events:none;z-index:8}
+.jsheet.l::after{right:0;background:linear-gradient(90deg,transparent,rgba(60,30,30,.16))}.jsheet.r::after{left:0;background:linear-gradient(-90deg,transparent,rgba(60,30,30,.16))}
+.jscroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+.jscroll>.jpg{min-height:100%;box-sizing:border-box;border:0;border-radius:0;padding:24px 22px 26px 36px;margin:0}
+.jpg .tape{left:calc(50% - 55px);top:-6px}
+.jph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px;position:relative;z-index:3}.jph .hand{font-size:26px;color:#b4586a}.jph small{color:#8a6a6a}
+.jpg label,.jpg .moods,.jpg .row,.jpg textarea,.jpg input,.jpg .li,.jpg .grid2,.jpg .ritual,.jpg .jsub,.jpg .jwk,.jpg .jdur,.jpg .chip,.jpg .btn,.jpg #kcalOut{position:relative;z-index:3}
+.jpg input,.jpg textarea{background:rgba(255,255,255,.62);color:#4b2f33}
+.jpg .ritual{background:rgba(255,255,255,.45)}
+.jpg textarea{min-height:120px}
+.jsub{margin:0 0 6px}.jdur{font-weight:800;margin:10px 0 0}
+.jwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.jwkd{position:relative;height:120px;border-radius:12px;background:rgba(255,255,255,.55);border:1.5px solid #ead8cf;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden}
+.jwkd i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#cfdcf3,#a9bfe8);border-radius:10px 10px 0 0}.jwkd.on{border-color:#d98b9b}
+.jwkd .jwm{position:relative;width:30px;height:30px;margin-bottom:4px}.jwkd small{position:relative;font-weight:800;margin-bottom:4px}
+.jfoot{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border-top:1.5px dashed #ead8cf;background:rgba(255,250,243,.94);position:relative;z-index:9;color:#4b2f33}
+.jfoot.cr{padding-right:58px}.jfoot.cl{padding-left:58px}.jfoot .chip{background:#fff;color:#4b2f33}.jnav{font-size:18px;font-weight:800;min-width:38px}
+.jcorner{position:absolute;bottom:0;width:46px;height:46px;z-index:10;cursor:pointer;transition:width .25s,height .25s}
+.jcorner.r{right:0;background:linear-gradient(135deg,transparent 50%,#efe2d6 50%,#fff 70%);border-top-left-radius:10px;box-shadow:-3px -3px 6px rgba(60,30,30,.12)}
+.jcorner.l{left:0;background:linear-gradient(225deg,transparent 50%,#efe2d6 50%,#fff 70%);border-top-right-radius:10px;box-shadow:3px -3px 6px rgba(60,30,30,.12)}
+.jcorner:hover{width:64px;height:64px}
+.jfoot~.jcorner{bottom:0}
+.jribbon{position:absolute;top:-8px;left:calc(50% - 30px);width:16px;height:90px;background:#c2475f;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);z-index:11;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.jbk:not(.wide) .jribbon{left:auto;right:28px}
+.jbk.wide .jribbon{left:calc(50% - 23px - 30px)}
+.jtabs{display:flex;gap:6px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none}
+.jtab{flex:none;border:0;border-radius:12px 12px 4px 4px;padding:7px 12px 9px;background:color-mix(in srgb,var(--rb) 45%,#fff);color:#4b2f33;font-weight:800;font-size:13px;cursor:pointer;transition:transform .2s,background .2s;transform:translateY(4px)}
+.jtab.on{background:var(--rb);color:#fff;transform:none;box-shadow:0 4px 10px color-mix(in srgb,var(--rb) 50%,transparent)}
+.jbk.wide .jtabs{position:absolute;right:0;top:34px;flex-direction:column;overflow:visible;padding:0;gap:8px;z-index:12}
+.jbk.wide .jtab{writing-mode:vertical-rl;border-radius:4px 14px 14px 4px;padding:8px 8px;transform:translateX(-8px);height:calc((var(--jh) - 80px)/6 - 8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;text-align:center}
+.jbk.wide .jtab.on,.jbk.wide .jtab:hover{transform:none}
+.jbk.justopen .jsheet{animation:jin .45s ease both}.jbk.justopen .jsheet.r{animation-delay:.05s}
+@keyframes jin{from{opacity:.4;filter:brightness(1.06)}to{opacity:1;filter:none}}
+.jflip{z-index:20;pointer-events:none;transform-style:preserve-3d;margin:0!important}
+.jflip.fw{transform-origin:left center;animation:jflipF .8s linear both}
+.jflip.bw{transform-origin:right center;animation:jflipB .8s linear both}
+.jflip::before{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:linear-gradient(90deg,rgba(60,30,30,.0),rgba(60,30,30,.18));animation:jshade .8s linear both}
+.jflip.bw::before{background:linear-gradient(-90deg,rgba(60,30,30,0),rgba(60,30,30,.18))}
+.jbk.wide .jflip::before{animation-name:jshadeW}
+@keyframes jflipF{0%{transform:rotateY(0);animation-timing-function:ease-in}50%{transform:rotateY(-90deg);animation-timing-function:ease-out}100%{transform:rotateY(-180deg)}}
+@keyframes jflipB{0%{transform:rotateY(0);animation-timing-function:ease-in}50%{transform:rotateY(90deg);animation-timing-function:ease-out}100%{transform:rotateY(180deg)}}
+@keyframes jshade{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+@keyframes jshadeW{0%{opacity:0;background-color:transparent}49%{background-color:transparent}50%{opacity:1;background-color:#fbf4ea}100%{opacity:1;background-color:#fbf4ea}}
+.jbk:not(.wide) .jflip.fw{animation-name:jflipFS}.jbk:not(.wide) .jflip.bw{animation-name:jflipBS}
+@keyframes jflipFS{0%{transform:rotateY(0);opacity:1}70%{opacity:1}100%{transform:rotateY(-120deg);opacity:0}}
+@keyframes jflipBS{0%{transform:rotateY(0);opacity:1}70%{opacity:1}100%{transform:rotateY(120deg);opacity:0}}
+.decocard{margin-top:4px}
+.jsetc{margin:0 auto 12px;max-width:900px}
+.jsws{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.jsw{display:grid;justify-items:center;gap:4px;background:none;border:0;cursor:pointer;color:var(--ink);font-size:12px;font-weight:700;position:relative;padding:4px;border-radius:12px;width:86px;text-align:center}
+.jsw.on{background:color-mix(in srgb,var(--a1) 16%,transparent)}
+.jmini{display:grid;place-items:center;width:62px;height:82px;border-radius:4px 10px 10px 4px;border:1.5px solid var(--line);box-shadow:0 4px 10px rgba(60,30,30,.14);font-style:normal;font-size:26px;color:var(--soft);background-color:var(--card);padding:0;cursor:pointer}
+.jmini.pg{border-radius:4px}.jsw.on .jmini{outline:3px solid var(--a1);outline-offset:2px}
+.jmini.cv-pois{background-size:14px 14px;background-position:0 0,7px 7px}
+.jswx{position:absolute;top:-4px;right:2px;background:var(--card)!important;width:22px;height:22px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.jcov,.jflip,.jhint{transition:none!important;animation:none!important}}
 .aiidea{font-family:var(--body);font-size:15px;display:grid;gap:2px;padding:10px 12px;margin-top:8px;border-radius:16px;background:color-mix(in srgb,var(--pink) 30%,var(--card));animation:ptIn .35s both}.aiidea:nth-child(2){animation-delay:.08s}.aiidea:nth-child(3){animation-delay:.16s}
 .ptile .pic img,.phead .pic img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
 .ncat>span img{width:30px;height:30px;object-fit:contain;display:block}
@@ -1707,7 +1823,7 @@ function paperStk(j,pg){return(j.stk||[]).map((s,i)=>{if((s.p||1)!==(pg||1))retu
 function galleryHTML(){const ds=myDrawings();return`<div class="row between"><h3>Mes dessins</h3><div class="row"><button class="btn sm" data-act="draw">Dessiner</button><button class="btn sm ghost" data-act="dimport">+ Importer</button></div></div>
  ${ds.length?`<div class="dgal">${ds.map(k=>`<button class="dth" data-act="dview" data-v="${k}"><img src="${imgSrc(D[k])}" alt="Mon dessin" loading="lazy"></button>`).join('')}</div>`:`<p class="small muted">Dessine ici avec ton stylet, ou importe tes dessins de ta tablette (Procreate, Notes, Photos…). Ils deviennent aussi des stickers pour ton carnet.</p>`}`}
 function dview(k){const v=D[k];if(!v)return;const o=document.createElement('div');o.id='dvOv';o.className='dv-ov';o.innerHTML=`<div class="dv-in"><img src="${imgSrc(v)}" alt="Mon dessin"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn sm" data-act="dtopage" data-v="${k}">Mettre sur ma page du jour</button><button class="btn sm ghost solid" data-act="dicon" data-v="${k}">En faire un sticker ou une icône</button><button class="btn sm ghost solid" data-act="ddel" data-v="${k}">Supprimer</button><button class="btn sm ghost solid" data-act="dvclose">Fermer</button></div></div>`;o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.appendChild(o)}
-function stkVisY(pg){const el=$(pg===2?'#paper2':'#paper')||$('#paper');if(!el)return null;const r=el.getBoundingClientRect();if(!r.height)return null;const bar=$('.decobar:not(.min):not(.top)');const bottom=bar?bar.getBoundingClientRect().top:innerHeight;const top=$('.decobar.top:not(.min)')?$('.decobar.top').getBoundingClientRect().bottom:0;const want=top+(bottom-top)*(.25+Math.random()*.35);return Math.max(2,Math.min(92,Math.round((want-r.top)/r.height*100)))}
+function stkVisY(pg){const el=$('#jp-'+pg);if(!el)return null;const r=el.getBoundingClientRect();if(!r.height)return null;const sc=el.closest('.jscroll');const sr=sc?sc.getBoundingClientRect():{top:0,bottom:innerHeight};const bar=$('.decobar:not(.min):not(.top)');let bottom=Math.min(sr.bottom,bar?bar.getBoundingClientRect().top:innerHeight);let top=Math.max(sr.top,0,$('.decobar.top:not(.min)')?$('.decobar.top').getBoundingClientRect().bottom:0);if(bottom<=top+30){top=Math.max(sr.top,0);bottom=Math.min(sr.bottom,innerHeight)}const want=top+(bottom-top)*(.25+Math.random()*.35);return Math.max(2,Math.min(92,Math.round((want-r.top)/r.height*100)))}
 function addStkToPage(v,z){const k='j-'+state.jDay;D[k]=D[k]||{};const pg=state.jLast||state.jPage||1;const vy=stkVisY(pg);upd(k,j=>{j.stk=(j.stk||[]).concat({p:pg,s:v,x:Math.round(z>1?30:15+Math.random()*60),y:vy!=null?vy:Math.round(z>1?20:Math.random()*80),r:Math.round(Math.random()*30-15),z:z||1}).slice(-40)});state.selStk=(D[k].stk||[]).length-1}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='lchIn'&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();const b=document.querySelector('[data-act=lchsend]');b&&b.click()}});
 document.addEventListener('input',e=>{if(e.target.id==='lchIn'){const t=e.target;t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px'}});
@@ -1745,7 +1861,7 @@ function openDraw(pg){if($('#drawOv'))return;const o=document.createElement('div
  <div class="row"><label class="small" style="margin:0;display:flex;gap:6px;align-items:center">Taille<input type="range" min="1" max="40" value="5" data-dsize style="width:110px"></label>${pg?'':'<button class="chip" data-dpaper>Papier</button>'}<span class="dr-pen" hidden><button class="chip" data-dpen>Stylet seulement</button></span><button class="chip" data-dundo>Annuler</button><button class="chip" data-dclear>Tout effacer</button><span style="flex:1"></span>${pg?'<button class="chip" data-dmin>▾</button>':''}<button class="btn sm ghost solid" data-dquit>Fermer</button><button class="btn sm" data-dsave>Enregistrer</button></div></div>
  ${pg?'':'<div class="dr-wrap paper-l"><canvas></canvas></div>'}`;
  document.body.appendChild(o);let w,c,r;
- if(pg){w=$(pg===1?'#paper':'#paper2');if(!w){o.remove();return}c=document.createElement('canvas');c.className='inkc';w.appendChild(c);w.classList.add('inking');r={width:w.clientWidth,height:w.scrollHeight};}
+ if(pg){w=$('#jp-'+pg);if(!w){o.remove();return}c=document.createElement('canvas');c.className='inkc';w.appendChild(c);w.classList.add('inking');r={width:w.clientWidth,height:w.scrollHeight};}
  else{document.body.style.overflow='hidden';w=o.querySelector('.dr-wrap');c=o.querySelector('canvas');r=w.getBoundingClientRect()}
  const dpr=Math.min(2,devicePixelRatio||1);
  c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);c.style.width=r.width+'px';c.style.height=r.height+'px';
@@ -1789,8 +1905,9 @@ async function saveInk(){const c=DR.c,pg=DR.pg,w=c.width,h=c.height,id=DR.x.getI
  const k='img-'+uid();D[k]={kind:'encre',data,at:Date.now()};save(k);upd(jk,j=>{j['ink'+pg]=k});if(old){D[old]=null;save(old)}closeDraw();toast('Dessin enregistré sur ta page');render()}
 /* tourner les pages en glissant (portrait) */
 let pgSw=null;
-document.addEventListener('pointerdown',e=>{const p=e.target.closest('.pages');if(!p||$('.paper.deco')||$('#drawOv')||e.target.closest('input,textarea,button,select,.stk'))return;const pg=e.target.closest('.pg');if(pg)state.jLast=+pg.dataset.pg;if(matchMedia('(orientation:landscape) and (min-width:700px)').matches)return;pgSw={x:e.clientX,y:e.clientY}});
-document.addEventListener('pointerup',e=>{if(!pgSw)return;const dx=e.clientX-pgSw.x,dy=e.clientY-pgSw.y;pgSw=null;if(Math.abs(dx)>70&&Math.abs(dy)<50){const cur=state.jPage||1,n=dx<0?Math.min(2,cur+1):Math.max(1,cur-1);if(n!==cur){state.jPage=n;state.jLast=n;state.turn=true;render();state.turn=false}}});
+document.addEventListener('pointerdown',e=>{const p=e.target.closest('.jspread');if(!p)return;const pg=e.target.closest('.jpg');if(pg)state.jLast=+pg.dataset.pg;if($('.paper.deco')||$('#drawOv')||e.target.closest('input,textarea,button,select,.stk,.jcorner')||e.pointerType==='mouse')return;pgSw={x:e.clientX,y:e.clientY}});
+document.addEventListener('pointerup',e=>{if(!pgSw)return;const dx=e.clientX-pgSw.x,dy=e.clientY-pgSw.y;pgSw=null;if(Math.abs(dx)>60&&Math.abs(dy)<50)jTurn(dx<0?1:-1)});
+document.addEventListener('keydown',e=>{if(!state.jOpen||route()!=='journal'||$('#drawOv')||e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowRight')jTurn(1);else if(e.key==='ArrowLeft')jTurn(-1)});
 /* météo */
 const WMO={0:['Grand soleil','sun'],1:['Plutôt ensoleillé','sun'],2:['Quelques nuages','part'],3:['Nuageux','cloud'],45:['Brouillard','fog'],48:['Brouillard givrant','fog'],51:['Bruine légère','rain'],53:['Bruine','rain'],55:['Bruine forte','rain'],56:['Bruine verglaçante','rain'],57:['Bruine verglaçante','rain'],61:['Petite pluie','rain'],63:['Pluie','rain'],65:['Forte pluie','rain'],66:['Pluie verglaçante','rain'],67:['Pluie verglaçante','rain'],71:['Petite neige','snow'],73:['Neige','snow'],75:['Forte neige','snow'],77:['Grains de neige','snow'],80:['Averses','rain'],81:['Averses','rain'],82:['Grosses averses','rain'],85:['Averses de neige','snow'],86:['Averses de neige','snow'],95:['Orage','storm'],96:['Orage et grêle','storm'],99:['Orage et grêle','storm']};
 const WIC={sun:'☀️',moon:'🌙',part:'⛅',cloud:'☁️',fog:'🌫️',rain:'🌧️',snow:'❄️',storm:'⛈️'};
@@ -2055,7 +2172,7 @@ function bmoreHTML(){const pins=bnavPins();return`<div class="bmsheet" id="bmS">
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'home',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
 function render(){try{if(D.settings){migrateRw();migrateChat()}}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=bnavHTML();{const bm=$('#bmS');if(bm)bm.remove()}{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde"><img src="${iconSrc(icon('md-'+m))}" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></span></button>`).join('');
- const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour,discord:vDiscord,capsule:vCapsule,jardin:vJardin}[v])();document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
+ const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour,discord:vDiscord,capsule:vCapsule,jardin:vJardin}[v])();document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));document.querySelectorAll('body>.decobar').forEach(x=>x.remove());{const db=$('#view .decobar');if(db)document.body.appendChild(db)}petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
  after(v)}
 let pendingRender=false;
 function softRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pendingRender=true;return}render();if(openId)renderSheet()}
@@ -3694,7 +3811,11 @@ function vCapsule(){const L=caps();const t=TODAY();const d=state.capDraft;const 
   :`<section class="card capc"><div class="capbox" aria-hidden="true"><img src="img/seal.webp" alt=""></div><b>Scellée le ${fmtD(c.at)}</b><span class="small">À ouvrir le ${pd(c.open).getDate()} ${MOIS[pd(c.open).getMonth()]} ${pd(c.open).getFullYear()}</span><span class="capdays">encore ${days} jour${days>1?'s':''}</span><span class="small muted">${[c.txt?'un mot':'',c.aud?'ta voix':'',c.img?'une photo':''].filter(Boolean).join(' · ')}</span></section>`}).join('')}</div>`:d?'':`<div class="empty"><p>Ta première capsule t’attend : dans un an, tu pourras te réécouter et voir le chemin parcouru.</p><button class="btn" data-act="capnew">Créer ma capsule</button></div>`}`}
 function capCheck(){const t=TODAY();const due=caps().filter(c=>c.open<=t&&!c.seen);if(!due.length)return;setTimeout(()=>toast('Une capsule temporelle est prête à être ouverte ✦'),2500);due.forEach(c=>{D[c.k].seen=1;save(c.k)})}
 function ygItems(Y){const out=[];const inY=d=>d&&String(d).slice(0,4)===String(Y);const FL=['fleur-01','fleur-02','fleur-03','fleur-04','fleur-05','fleur-06','fleur-07','fleur-08','fleur-09','fleur-10','fleur-11','fleur-12'];
- const gs=goals();gs.forEach((g,gi)=>(g.steps||[]).forEach(st=>{if(st.done&&inY(st.at))out.push({d:st.at,img:FL[gi%FL.length],t:st.t||'Une étape',w:g.t,big:0})}));
+ const gs=goals();const cy=String(Y)===String(new Date().getFullYear());gs.forEach((g,gi)=>(g.steps||[]).forEach(st=>{const sd=st.at||(cy?TODAY():null);if(st.done&&inY(sd))out.push({d:sd,img:FL[gi%FL.length],t:st.t||'Une étape',w:g.t,big:0})}));
+ try{days().map(k=>k.slice(2)).filter(d=>inY(d)).forEach(d=>{const j=D['j-'+d]||{};if(j.note||j.mood!=null||j.g1||j.qa1||(j.meals||[]).length||(j.stk||[]).length||j.ink1||j.ink2)out.push({d,img:'trefle-peint',t:'Une page de mon carnet',w:'Mon carnet',sm:1})})}catch(e){}
+ try{const fd={};focusAll().forEach(f=>{const d=String(f.d||'').slice(0,10);if(inY(d))fd[d]=(fd[d]||0)+num(f.min)});Object.entries(fd).forEach(([d,m])=>out.push({d,img:'btn-flower',t:m+' min de concentration',w:'Concentration',sm:1}))}catch(e){}
+ try{sportDays('').filter(d=>inY(d)).forEach(d=>out.push({d,img:'fleurs-jaunes',t:'Une séance de sport',w:'Sport',big:0}))}catch(e){}
+ try{[...goals(),...wishes()].forEach(g=>(g.dep||[]).forEach(x=>{if(inY(x.d))out.push({d:x.d,img:'hibiscus',t:eur2(num(x.a))+' mis de côté',w:'Épargne · '+(g.t||''),sm:1})}))}catch(e){}
  Object.keys(D).filter(k=>k.startsWith('a-')&&D[k]&&inY(D[k].d)).forEach(k=>out.push({d:D[k].d,img:'lotus',t:D[k].t||'Une victoire',w:'Ce que j’ai fait',big:1}));
  try{sketches().filter(x=>inY(x.d)).forEach(x=>out.push({d:x.d,img:'trefle-pois',t:x.t||'Un croquis',w:'Croquis',big:0}))}catch(e){}
  try{books().filter(b=>b.st==='lu'&&inY(b.fin)).forEach(b=>out.push({d:b.fin,img:'boule-fleurs',t:b.t||'Un livre',w:'Lu',big:0}))}catch(e){}
@@ -3705,32 +3826,70 @@ function ygItems(Y){const out=[];const inY=d=>d&&String(d).slice(0,4)===String(Y
 function vJardin(){const Y=state.ygY||(ygItems(YEAR()).length?YEAR():new Date().getFullYear());const L=ygItems(Y);const hs=t=>{let h=9;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};const doy=d=>{const x=pd(d),s=new Date(x.getFullYear(),0,1);return Math.round((x-s)/864e5)};const sel=state.ygSel;
  const ys=[...new Set([YEAR(),new Date().getFullYear()])].sort();
  return`<div class="row between page-title"><h2>Le jardin de mon année</h2><div class="row" style="gap:6px">${ys.length>1?ys.map(y=>`<button class="chip ${y==Y?'on':''}" data-act="ygy" data-v="${y}">${y}</button>`).join(''):''}<button class="chip" data-act="ygbg">Changer le fond</button>${ST().ygBg?`<button class="chip" data-act="ygbgx">Fond dessiné</button>`:''}<a class="chip" href="#objectifs">Mes objectifs</a></div></div>
- <p class="small muted" style="margin-top:-6px">Chaque étape d’objectif, chaque victoire, chaque croquis, livre lu ou défi réussi fait pousser quelque chose. À la fin de l’année, c’est tout un jardin.</p>
+ <p class="small muted" style="margin-top:-6px">Chaque étape d’objectif, victoire, page de carnet, séance de sport, moment de concentration, euro mis de côté, croquis, livre lu ou défi réussi fait pousser quelque chose. À la fin de l’année, c’est tout un jardin.</p>
  <section class="ygw ${ST().ygBg?'hasbg':''}" ${ST().ygBg?`style="background-image:url('${safeImg(ST().ygBg)}')"`:''}><div class="ygsky">${L.filter(x=>x.sky).map((x,i)=>{const h=hs(x.d+x.t);return`<button class="ygst" data-act="ygsel" data-i="${L.indexOf(x)}" style="left:${(doy(x.d)/366*92+4).toFixed(1)}%;top:${14+h%50}%;--i:${i}"><img src="img/${x.img}.webp" alt=""></button>`}).join('')}</div>
- <div class="yggr">${L.map((x,i)=>{if(x.sky)return'';const h=hs(x.d+x.t+i);const y=12+(h%70);const sz=(42+y*.55)*(x.big===2?1.7:x.big?1.25:1);return`<button class="ygp ${sel===i?'on':''}" data-act="ygsel" data-i="${i}" style="left:${(doy(x.d)/366*92+4).toFixed(1)}%;top:${y}%;--sz:${sz.toFixed(0)}px;z-index:${y};--i:${Math.min(i,60)}"><img src="img/${x.img}.webp" alt="${esc(x.t)}"></button>`}).join('')}</div>
- <div class="ygm">${MOIS.map(m=>`<span>${m.slice(0,3)}</span>`).join('')}</div></section>
+ <div class="yggr">${L.map((x,i)=>{if(x.sky)return'';const h=hs(x.d+x.t+i);const y=12+(h%70);const sz=(42+y*.55)*(x.big===2?1.7:x.big?1.25:x.sm?.72:1);return`<button class="ygp ${sel===i?'on':''}" data-act="ygsel" data-i="${i}" style="left:${(doy(x.d)/366*92+4).toFixed(1)}%;top:${y}%;--sz:${sz.toFixed(0)}px;z-index:${y};--i:${Math.min(i,60)}"><img src="img/${x.img}.webp" alt="${esc(x.t)}"></button>`}).join('')}</div>
+ <div class="ygm">${MOIS.map(m=>`<span>${m.length<=4?m:m.slice(0,m.startsWith('juil')?4:3)}</span>`).join('')}</div></section>
  <div class="ygcap">${sel!=null&&L[sel]?`<b>${esc(L[sel].t)}</b><span class="small">${esc(L[sel].w)} · ${pd(L[sel].d).getDate()} ${MOIS[pd(L[sel].d).getMonth()]}</span>`:`<b>${L.length} ${L.length>1?'choses ont poussé':'chose a poussé'} en ${Y}</b><span class="small">${L.length?'Touche une fleur pour te souvenir.':'Coche une étape d’objectif ou note ce que tu as fait : ta première fleur apparaîtra.'}</span>`}</div>`}
-function vJournal(){const d=state.jDay,k='j-'+d,j=D[k]||{};const pg=state.jPage||1;const meals=j.meals||[];const moods=['Fanée','Bof','Ça va','Bien','Épanouie'];
- const sl=j.sleep||{};const dur=sleepDur(sl);const wk=Array.from({length:7},(_,i)=>addDays(d,i-6));
- return`<div class="row between page-title"><h2>Mon journal</h2><a class="chip" href="#lettre">💌 Lettre à moi</a><div class="row"><button class="btn sm ghost" data-act="jmove" data-n="-1" aria-label="Jour précédent">‹</button><b>${JOURS[pd(d).getDay()]} ${fdate(d)}</b><button class="btn sm ghost" data-act="jmove" data-n="1" aria-label="Jour suivant">›</button></div></div>
- <div class="book"><div class="bk-nav row">${[1,2].map(n=>`<button class="chip ${pg===n?'on':''}" data-act="jpage" data-v="${n}">${n===1?'Page 1 · Ma journée':'Page 2 · Page libre'}</button>`).join('')}</div>
- <div class="pages ${state.turn?'turn t'+pg:''}"><section class="paper pg pg1 ${pg===1?'cur':''} ${state.deco?'deco':''}" id="paper" data-pg="1"><span class="tape"></span>${inkImg(j,1)}${paperStk(j,1)}
- <h3>Mon humeur</h3><div class="moods" style="margin-top:8px">${moods.map((m,i)=>`<button class="${j.mood===i?'on':''}" data-act="mood" data-v="${i}">${moodSVG(i)}${m}</button>`).join('')}</div>
- <label for="jn">Ma journée en quelques mots</label><textarea id="jn" data-j="note" placeholder="Ce qui m'a fait du bien, ce qui était dur…">${esc(j.note||'')}</textarea>
- <label>Mon énergie</label><div class="row">${['petite','moyenne','grande'].map(e=>`<button class="chip ${j.energy===e?'on':''}" data-act="energy" data-v="${e}">${e}</button>`).join('')}</div>
- <div class="ritual"><h3 style="margin:0">Mon rituel du soir 🌙</h3><p class="small muted" style="margin:4px 0 6px">Trois petites choses, même minuscules.</p><input data-j="g1" value="${esc(j.g1||'')}" placeholder="Un moment qui m’a fait sourire"><input data-j="g2" value="${esc(j.g2||'')}" placeholder="Une chose dont je suis fière"><input data-j="g3" value="${esc(j.g3||'')}" placeholder="Un merci, à quelqu’un ou à moi"></div>${jQHTML(d,j)}<div class="ritual"><label>Demain, une seule chose :</label><input data-j="demain" value="${esc(j.demain||'')}" placeholder="Elle s’affichera demain sur ton accueil"><button class="chip" data-act="breath" style="margin-top:8px">🫧 Respirer un moment</button></div>
- <h3 style="margin-top:18px">Mes repas</h3>${meals.map(m=>`<div class="li it" style="grid-template-columns:auto minmax(0,1fr) auto auto"><b class="small">${esc(m.m)}</b><input data-meal="${m.id}" value="${esc(m.txt)}" aria-label="Repas"><button class="x" data-act="mlove" data-id="${m.id}" aria-label="J'ai aimé" style="color:${m.love?'var(--a1)':'var(--soft)'}"><svg width="22" height="22" fill="currentColor"><use href="#heart"/></svg></button><button class="x" data-act="mdel" data-id="${m.id}" aria-label="Supprimer">×</button></div>`).join('')}
- <div class="row" style="margin-top:6px">${['Petit-déj','Déjeuner','Goûter','Dîner','Snack'].map(m=>`<button class="chip" data-act="madd" data-v="${m}">+ ${m}</button>`).join('')}</div>
- ${meals.length?`<div style="margin-top:12px"><button class="btn sm soft" data-act="kcal">Estimer ma journée</button><div id="kcalOut" style="margin-top:8px">${j.kcal?`<b>Environ ${esc(j.kcal.min)} à ${esc(j.kcal.max)} kcal</b><div class="hand" style="color:var(--a1)">${esc(j.kcal.mot||'')}</div>`:''}</div></div>`:''}
- <h3 style="margin-top:18px">Mon sommeil</h3><div class="grid2"><div><label for="sb">Couchée à</label><input id="sb" type="time" data-sleep="bed" value="${esc(sl.bed||'')}"></div><div><label for="sw">Réveillée à</label><input id="sw" type="time" data-sleep="wake" value="${esc(sl.wake||'')}"></div></div>${dur?`<p style="font-weight:800;margin:8px 0 0">${Math.floor(dur/60)} h ${pad(dur%60)} de sommeil</p>`:''}
- <div class="pgfoot"><button class="chip" data-act="ink" data-v="1">✏️ Dessiner sur cette page</button><span style="flex:1"></span><button class="chip pgturn" data-act="jpage" data-v="2">Page suivante ›</button><span class="pgn">1</span></div></section>
- <section class="paper pg pg2 ${pg===2?'cur':''} ${state.deco?'deco':''}" id="paper2" data-pg="2"><span class="tape"></span>${inkImg(j,2)}${paperStk(j,2)}<div class="hand pg2t">Page libre · ${JOURS[pd(d).getDay()]} ${fdate(d)}</div>
- <div class="photos">${(j.ph||[]).map((p,i)=>`${framed(safeImg(p),'Photo du jour',`<button class="x" data-act="jphdel" data-i="${i}" style="position:absolute;top:-8px;right:-8px;background:var(--card)" aria-label="Retirer">×</button>`)}`).join('')}</div>
- ${!j.ink2&&!(j.stk||[]).some(x=>x.p===2)&&!(j.ph||[]).length?`<p class="small muted pgempty">Une page blanche rien que pour toi : dessine, colle des stickers ou une photo.</p>`:''}
- <div class="pgfoot"><button class="chip pgturn" data-act="jpage" data-v="1">‹ Page précédente</button><button class="chip" data-act="ink" data-v="2">✏️ Dessiner sur cette page</button><span style="flex:1"></span><span class="pgn">2</span></div></section></div></div>
- <section class="card decocard"><h3>Décorer mon carnet</h3>${stkTray(j)}<div class="row" style="margin-top:8px"><button class="btn sm" data-act="ink" data-v="${pg}">✏️ Dessiner sur la page</button><button class="btn sm ghost" data-act="draw">Dessin à part</button><button class="btn sm ghost" data-act="jphoto">+ Photo</button>${(j.stk||[]).length?`<button class="btn sm ghost" data-act="stkclear">Retirer les stickers</button>`:''}</div></section>
- <div class="home"> <section class="card"><h3>Ma semaine</h3><div style="margin-top:10px">${wk.map(x=>{const jj=D['j-'+x]||{};const du=sleepDur(jj.sleep||{});return`<div class="row" style="flex-wrap:nowrap;padding:6px 0;border-bottom:1.5px dashed var(--line)"><span style="width:3.4em;font-weight:800" class="small">${JOURS[pd(x).getDay()]} ${pd(x).getDate()}</span><span style="width:34px;height:34px;flex:none">${jj.mood!=null?moodSVG(jj.mood):''}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,du/600*100)}%"></i></div><span class="small nw" style="width:4.2em;text-align:right">${du?Math.floor(du/60)+' h '+pad(du%60):'—'}</span></div>`}).join('')}</div><p class="small muted">Humeur et heures de sommeil des 7 derniers jours.</p>
- </section><section class="card">${galleryHTML()}</section></div>`}
+const JPG=[[1,'Mon humeur'],[3,'Mon rituel'],[4,'Mes questions'],[5,'Mes repas'],[6,'Mon sommeil'],[2,'Page libre']];
+const JRIB=['#e98a9c','#9cc08a','#f0c066','#8db4da','#c7a1dc','#f2a37b'];
+const JCOV=[['pois','Pois et dentelle'],['lin','Lin étoilé'],['volutes','Volutes vertes'],['ciel','Ciel tourbillon'],['galaxie','Galaxie'],['fleuri','Jardin fleuri'],['meduse','Méduses']];
+const JPAP=[['creme','Crème lignée'],['grille','Quadrillé étoiles'],['ciel','Ciel tourbillon'],['rose','Rose fleuri'],['blanc','Blanc uni']];
+function jWide(){return matchMedia('(min-width:900px)').matches}
+function jIdx(p){return Math.max(0,JPG.findIndex(x=>x[0]===p))}
+function jImgs(kind){return Object.keys(D).filter(k=>/^img-/.test(k)&&D[k]&&D[k].kind===kind)}
+function jCov(c){if(c&&D[c]&&imgSrc(D[c]))return{cls:'cv-img',st:`background-image:url('${imgSrc(D[c])}')`};return{cls:'cv-'+(JCOV.some(x=>x[0]===c)?c:'pois'),st:''}}
+function jPap(p){if(p&&D[p]&&imgSrc(D[p]))return{cls:'pp-img',st:`background-image:url('${imgSrc(D[p])}')`};return{cls:'pp-'+(JPAP.some(x=>x[0]===p)?p:'creme'),st:''}}
+function jCovDeco(cls){const fl=(n,x,y,s,r)=>`<img class="jdeco" src="img/${n}.webp" alt="" style="left:${x}%;top:${y}%;width:${s}%;transform:rotate(${r}deg)">`;
+ if(cls==='cv-pois')return`<i class="jlace"></i>${fl('papillon-rose',66,10,22,12)}${fl('noeud-rouge',10,74,16,-10)}`;
+ if(cls==='cv-fleuri')return[['fleur-03',6,6,26,-8],['fleur-07',68,4,24,10],['fleur-10',72,66,26,-6],['fleur-01',4,72,22,8],['papillon-pastel',40,82,18,-12],['fleur-05',80,40,16,0]].map(a=>fl(...a)).join('');
+ if(cls==='cv-galaxie')return`${fl('etoile-gemme-01',68,8,18,10)}${fl('etoile-gemme-02',10,76,14,-14)}`;
+ if(cls==='cv-meduse')return[[14,10,.9],[64,20,.7],[30,62,.6],[74,70,.85]].map(([x,y,s],i)=>`<svg class="jmed" style="left:${x}%;top:${y}%;--s:${s};--i:${i}" viewBox="0 0 60 90"><path d="M4 30Q4 4 30 4T56 30Q48 34 40 30 34 35 30 31 24 35 20 31 12 35 4 30Z" fill="rgba(255,196,224,.82)"/><path d="M14 33q-4 12 2 24t0 26M26 34q4 14-2 26t2 22M36 34q-4 12 2 24t-2 24M46 33q4 12-2 22" stroke="rgba(255,214,236,.7)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`).join('');
+ if(cls==='cv-ciel')return'<i class="jmoon"></i>';
+ return''}
+function jCoverHTML(cv,d){const t=ST().jTitle||'Mon carnet';return`<div class="jface jfront ${cv.cls}" style="${cv.st}">${jCovDeco(cv.cls)}<i class="jspine"></i><div class="jlabel"><small>${esc(t)}</small><b>${pd(d).getFullYear()}</b><span>${JOURS[pd(d).getDay()]} ${fdate(d)}</span></div><i class="jband"></i></div><div class="jface jback"><div class="jex"><span>Mes jours, mes pensées,</span><b class="hand">mes petits bonheurs</b></div></div>`}
+function jBody(n,d,j){const moods=['Fanée','Bof','Ça va','Bien','Épanouie'];const meals=j.meals||[];const sl=j.sleep||{};const dur=sleepDur(sl);
+ if(n===1)return`<div class="moods">${moods.map((m,i)=>`<button class="${j.mood===i?'on':''}" data-act="mood" data-v="${i}">${moodSVG(i)}${m}</button>`).join('')}</div>
+ <label for="jn">Ma journée en quelques mots</label><textarea id="jn" data-j="note" rows="6" placeholder="Ce qui m'a fait du bien, ce qui était dur…">${esc(j.note||'')}</textarea>
+ <label>Mon énergie</label><div class="row">${['petite','moyenne','grande'].map(e=>`<button class="chip ${j.energy===e?'on':''}" data-act="energy" data-v="${e}">${e}</button>`).join('')}</div>`;
+ if(n===3)return`<p class="small muted jsub">Trois petites choses, même minuscules.</p><label>Un moment qui m’a fait sourire</label><input data-j="g1" value="${esc(j.g1||'')}" placeholder="…"><label>Une chose dont je suis fière</label><input data-j="g2" value="${esc(j.g2||'')}" placeholder="…"><label>Un merci, à quelqu’un ou à moi</label><input data-j="g3" value="${esc(j.g3||'')}" placeholder="…">
+ <label style="margin-top:16px">Demain, une seule chose</label><input data-j="demain" value="${esc(j.demain||'')}" placeholder="Elle s’affichera demain sur ton accueil"><button class="chip" data-act="breath" style="margin-top:12px">Respirer un moment</button>`;
+ if(n===4)return jQHTML(d,j);
+ if(n===5)return`${meals.map(m=>`<div class="li it" style="grid-template-columns:auto minmax(0,1fr) auto auto"><b class="small">${esc(m.m)}</b><input data-meal="${m.id}" value="${esc(m.txt)}" aria-label="Repas"><button class="x" data-act="mlove" data-id="${m.id}" aria-label="J'ai aimé" style="color:${m.love?'var(--a1)':'var(--soft)'}"><svg width="22" height="22" fill="currentColor"><use href="#heart"/></svg></button><button class="x" data-act="mdel" data-id="${m.id}" aria-label="Supprimer">×</button></div>`).join('')}
+ ${meals.length?'':'<p class="small muted jsub">Ce que j’ai mangé et aimé aujourd’hui.</p>'}<div class="row" style="margin-top:6px">${['Petit-déj','Déjeuner','Goûter','Dîner','Snack'].map(m=>`<button class="chip" data-act="madd" data-v="${m}">+ ${m}</button>`).join('')}</div>
+ ${meals.length?`<div style="margin-top:12px"><button class="btn sm soft" data-act="kcal">Estimer ma journée</button><div id="kcalOut" style="margin-top:8px">${j.kcal?`<b>Environ ${esc(j.kcal.min)} à ${esc(j.kcal.max)} kcal</b><div class="hand" style="color:var(--a1)">${esc(j.kcal.mot||'')}</div>`:''}</div></div>`:''}`;
+ if(n===6){const wk=Array.from({length:7},(_,i)=>addDays(d,i-6));return`<div class="grid2"><div><label for="sb">Couchée à</label><input id="sb" type="time" data-sleep="bed" value="${esc(sl.bed||'')}"></div><div><label for="sw">Réveillée à</label><input id="sw" type="time" data-sleep="wake" value="${esc(sl.wake||'')}"></div></div>${dur?`<p class="jdur">${Math.floor(dur/60)} h ${pad(dur%60)} de sommeil</p>`:''}
+ <label style="margin-top:16px">Ma semaine</label><div class="jwk">${wk.map(x=>{const jj=D['j-'+x]||{};const du=sleepDur(jj.sleep||{});return`<div class="jwkd ${x===d?'on':''}"><i style="height:${Math.min(100,du/600*100)}%"></i><span class="jwm">${jj.mood!=null?moodSVG(jj.mood):''}</span><small>${JOURS[pd(x).getDay()].slice(0,2)}</small></div>`}).join('')}</div>`}
+ if(n===2)return`<div class="photos">${(j.ph||[]).map((p,i)=>`${framed(safeImg(p),'Photo du jour',`<button class="x" data-act="jphdel" data-i="${i}" style="position:absolute;top:-8px;right:-8px;background:var(--card)" aria-label="Retirer">×</button>`)}`).join('')}</div>
+ ${!j.ink2&&!(j.stk||[]).some(x=>x.p===2)&&!(j.ph||[]).length?`<p class="small muted pgempty">Une page blanche rien que pour toi : dessine, colle des autocollants ou une photo.</p>`:''}<button class="chip" data-act="jphoto" style="position:relative;z-index:3">+ Photo</button>`;
+ return''}
+function jSheet(n,side,d,j,pap,wide){const i=jIdx(n),t=JPG[i][1];const prev=(side!=='r')&&i>0,next=(side!=='l')&&i<JPG.length-1;
+ return`<div class="jsheet ${side}" data-pg="${n}"><div class="jscroll"><section class="paper jpg ${pap.cls} ${state.deco?'deco':''}" id="jp-${n}" data-pg="${n}" style="${pap.st}"><span class="tape"></span>${inkImg(j,n)}${paperStk(j,n)}<div class="jph"><span class="hand">${t}</span><small>${JOURS[pd(d).getDay()]} ${fdate(d)}</small></div>${jBody(n,d,j)}</section></div>
+ <div class="jfoot ${next?'cr':''} ${prev&&wide?'cl':''}">${prev?`<button class="chip jnav" data-act="jturn" data-n="-1" aria-label="Page précédente">‹</button>`:''}<button class="chip" data-act="ink" data-v="${n}">Dessiner ici</button><span style="flex:1"></span><span class="pgn">${i+1} / ${JPG.length}</span>${next?`<button class="chip jnav" data-act="jturn" data-n="1" aria-label="Page suivante">›</button>`:''}</div>
+ ${next?'<i class="jcorner r" data-act="jturn" data-n="1" title="Tourner la page"></i>':''}${prev&&wide?'<i class="jcorner l" data-act="jturn" data-n="-1" title="Page précédente"></i>':''}</div>`}
+function jSetHTML(){const s=ST(),cv=s.jCover||'pois',pp=s.jPaper||'creme';
+ return`<section class="card jsetc"><div class="row between"><h3 style="margin:0">Mon carnet, à mon goût</h3><button class="x" data-act="jset" aria-label="Fermer">×</button></div>
+ <label>Nom sur la couverture</label><input data-jt value="${esc(s.jTitle||'')}" placeholder="Mon carnet" maxlength="28">
+ <label>Couverture</label><div class="jsws">${JCOV.map(([k,n])=>`<button class="jsw ${cv===k?'on':''}" data-act="jcov" data-v="${k}"><i class="jmini cv-${k}"></i><span>${n}</span></button>`).join('')}${jImgs('jcover').map(k=>`<span class="jsw ${cv===k?'on':''}"><button class="jmini cv-img" data-act="jcov" data-v="${k}" style="background-image:url('${imgSrc(D[k])}')" aria-label="Ma couverture"></button><span>Ma couverture</span><button class="x jswx" data-act="jimgdel" data-k="${k}" aria-label="Supprimer">×</button></span>`).join('')}<button class="jsw add" data-act="jcovadd"><i class="jmini">+</i><span>Importer</span></button></div>
+ <label>Papier des pages</label><div class="jsws">${JPAP.map(([k,n])=>`<button class="jsw ${pp===k?'on':''}" data-act="jpap" data-v="${k}"><i class="jmini pg pp-${k}"></i><span>${n}</span></button>`).join('')}${jImgs('jpaper').map(k=>`<span class="jsw ${pp===k?'on':''}"><button class="jmini pg pp-img" data-act="jpap" data-v="${k}" style="background-image:url('${imgSrc(D[k])}')" aria-label="Mon papier"></button><span>Mon papier</span><button class="x jswx" data-act="jimgdel" data-k="${k}" aria-label="Supprimer">×</button></span>`).join('')}<button class="jsw add" data-act="jpapadd"><i class="jmini pg">+</i><span>Importer</span></button></div>
+ <p class="small muted" style="margin:8px 0 0">Tes images importées restent dans ton compte, rien que pour toi.</p></section>`}
+function vJournal(){const d=state.jDay,k='j-'+d,j=D[k]||{};const s=ST();const cv=jCov(s.jCover),pap=jPap(s.jPaper);const wide=jWide();const open=!!state.jOpen;
+ const head=`<div class="row between page-title"><h2>Mon journal</h2><div class="row" style="gap:6px"><button class="btn sm ghost" data-act="jmove" data-n="-1" aria-label="Jour précédent">‹</button><b>${JOURS[pd(d).getDay()]} ${fdate(d)}</b><button class="btn sm ghost" data-act="jmove" data-n="1" aria-label="Jour suivant">›</button></div><div class="row" style="gap:6px"><a class="chip" href="#lettre">Lettre à moi</a><button class="chip ${state.jSet?'on':''}" data-act="jset">Couverture et papier</button>${open?'<button class="chip" data-act="jclose">Fermer le carnet</button>':''}</div></div>${state.jSet?jSetHTML():''}`;
+ if(!open)return head+`<div class="jbk closed ${wide?'wide':''} ${state.jAnim==='close'?'closing':''}" id="jbk"><div class="jholder"><div class="jpaperunder paper ${pap.cls}" style="${pap.st}"></div><div class="jcov" data-act="jopen" role="button" tabindex="0" aria-label="Ouvrir mon carnet">${jCoverHTML(cv,d)}</div></div><p class="jhint small muted">Touche la couverture pour ouvrir ton carnet</p></div>`;
+ const i=jIdx(state.jPage||1);const vis=wide?[JPG[Math.floor(i/2)*2][0],(JPG[Math.floor(i/2)*2+1]||[])[0]].filter(Boolean):[JPG[i][0]];
+ return head+`<div class="jbk open ${wide?'wide':''} ${state.jAnim==='open'?'justopen':''}" id="jbk">
+ <div class="jtabs">${JPG.map(([n,t],x)=>`<button class="jtab ${vis.includes(n)?'on':''}" data-act="jpage" data-v="${n}" style="--rb:${JRIB[x]}">${t}</button>`).join('')}</div>
+ <div class="jspread">${vis.map((n,x)=>jSheet(n,wide?(x?'r':'l'):'s',d,j,pap,wide)).join('')}</div><i class="jribbon"></i></div>
+ <section class="card decocard"><div class="row between"><h3 style="margin:0">Décorer mon carnet</h3><div class="row" style="gap:6px"><button class="btn sm ${state.deco?'':'soft'}" data-act="deco">${state.deco?'J’ai fini':'Autocollants'}</button><button class="btn sm ghost" data-act="ink" data-v="${state.jLast&&vis.includes(state.jLast)?state.jLast:vis[0]}">Dessiner sur la page</button><button class="btn sm ghost" data-act="draw">Dessin à part</button>${(j.stk||[]).length?`<button class="btn sm ghost" data-act="stkclear">Retirer les autocollants</button>`:''}</div></div>${state.deco?stkTray(j):''}</section>
+ <div class="home"><section class="card">${galleryHTML()}</section></div>`}
+function jTurn(n){const wide=jWide(),i=jIdx(state.jPage||1),st=wide?2:1;const base=wide?Math.floor(i/2)*2:i;const t=base+n*st;if(t<0||t>=JPG.length)return;jGo(JPG[t][0])}
+function jGo(n){const cur=state.jPage||1;if(n===cur&&!jWide())return;const wide=jWide(),fw=jIdx(n)>jIdx(cur);
+ if(wide&&Math.floor(jIdx(n)/2)===Math.floor(jIdx(cur)/2)){state.jPage=n;state.jLast=n;render();return}
+ const src=$(fw?'.jsheet.r':'.jsheet.l')||$('.jsheet');let cl=null,rc=null;if(src&&!matchMedia('(prefers-reduced-motion:reduce)').matches){rc=src.getBoundingClientRect();cl=src.cloneNode(true)}
+ state.jPage=n;state.jLast=n;state.selStk=-1;render();
+ const host=$('#jbk');if(!cl||!host)return;const hr=host.getBoundingClientRect();cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.classList.add('jflip',fw?'fw':'bw');cl.setAttribute('aria-hidden','true');
+ cl.style.cssText=`position:absolute;left:${rc.left-hr.left}px;top:${rc.top-hr.top}px;width:${rc.width}px;height:${rc.height}px`;host.appendChild(cl);const rm=()=>cl.remove();cl.addEventListener('animationend',e=>{if(e.target===cl)rm()});setTimeout(rm,1400)}
+
 function sleepDur(s){if(!s.bed||!s.wake)return 0;const[a,b]=s.bed.split(':').map(Number),[c,e]=s.wake.split(':').map(Number);let m=(c*60+e)-(a*60+b);if(m<=0)m+=1440;return m}
 let FT={run:false,end:0,left:0,total:0};
 const GFLOWERS=['fleur-01','fleur-02','fleur-03','fleur-04','fleur-05','fleur-06','fleur-07','fleur-08','fleur-09','fleur-10','fleur-11','fleur-12','orchidee','hibiscus','lys-bijou','fleurs-jaunes','trefle-pois','trefle-peint','btn-flower','boule-fleurs'];
@@ -3882,7 +4041,7 @@ function addDep(g,a){a=num(a);if(!a)return;upd('g-'+g.id,x=>{x.dep=x.dep||[];x.d
 function setS(fn){if(!D.settings)D.settings=defaults();D.settings=Object.assign(defaults(),D.settings);fn(D.settings);save('settings')}
 async function shrink(file,max=1000,q=.72){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 let pickMode='';
-function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='lumipack'||mode==='icpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['lchphoto','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg','ygbg'].includes(mode);f.value='';f.click()}
+function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='lumipack'||mode==='icpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['lchphoto','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg','ygbg','jcovimg','jpapimg'].includes(mode);f.value='';f.click()}
 let pickNote='';
 $('#dirPick').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;const TXT=/\.(txt|md|markdown|csv|tsv|json|html?|css|js|ts|py|java|c|cpp|h|xml|yml|yaml|ini|log|tex|srt|rtf)$/i;
  const path=f=>f.webkitRelativePath||f.name;const name=(path(fs[0]).split('/')[0])||'mes fichiers';const visible=fs.filter(f=>!path(f).split('/').some(p=>p.startsWith('.')));
@@ -3902,6 +4061,7 @@ $('#filePick').addEventListener('change',async e=>{pickNote='';if(pickMode==='tv
  else if(pickMode==='papimg'){const data=storePhoto(await shrink(f,1400,.8));const id=state.papId;updc(PA,x=>{const y=(x.l||[]).find(z=>z.id===id);if(y)y.img=data})}
  else if(pickMode==='sketch'){const data=storePhoto(await shrink(f,1100,.78));const k='sk-'+uid();D[k]={img:data,d:TODAY(),t:state.skT||'',at:Date.now()};save(k)}
  else if(pickMode==='vyimg'){const data=storePhoto(await shrink(f,1100,.75));if(state.vy)updc(state.vy,x=>x.img=data)}
+ else if(pickMode==='jcovimg'||pickMode==='jpapimg'){const cov=pickMode==='jcovimg';let data;try{data=await shrinkFit(f,cov?1100:1400)}catch(e){toast('Je n’arrive pas à lire cette image (essaie en JPG ou PNG)');return}const k='img-'+uid();D[k]={kind:cov?'jcover':'jpaper',data,at:Date.now()};save(k);setS(x=>{if(cov)x.jCover=k;else x.jPaper=k});toast(cov?'Nouvelle couverture':'Nouveau papier')}
  else if(pickMode==='ygbg'){const data=storePhoto(await shrink(f,1800,.82));setS(x=>x.ygBg=data);toast('Ton jardin a un nouveau fond ✦')}
  else if(pickMode==='capimg'){const data=storePhoto(await shrink(f,1000,.75));state.capDraft=Object.assign(state.capDraft||{},{img:data})}
  else if(pickMode==='dscimg'){const data=storePhoto(await shrink(f,600,.8));const x=((D.dsc||{}).it||[]).find(y=>y.id===state.dscImg);if(x){x.img=data;save('dsc')}}
@@ -4173,8 +4333,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'stkdup':upd('j-'+state.jDay,j=>{const x=j.stk[state.selStk];if(x){j.stk.push({...x,x:Math.min(90,x.x+6),y:Math.min(92,x.y+4),lk:undefined});state.selStk=j.stk.length-1}});render();break;
  case'decomin':state.decoMin=!state.decoMin;render();break;
  case'decotop':state.decoTop=!state.decoTop;render();break;
- case'jpage':state.jPage=+b.dataset.v;state.jLast=state.jPage;state.turn=true;render();state.turn=false;break;
- case'ink':{const p=+b.dataset.v;state.deco=false;state.selStk=-1;state.jPage=p;render();setTimeout(()=>openDraw(p),30);break}
+ case'jpage':jGo(+b.dataset.v);break;
+ case'jturn':jTurn(+b.dataset.n);break;
+ case'jopen':{const bk=$('#jbk');if(!bk||bk.classList.contains('opening'))break;if(matchMedia('(prefers-reduced-motion:reduce)').matches){state.jOpen=true;render();break}bk.classList.add('opening');setTimeout(()=>{state.jOpen=true;state.jAnim='open';render();state.jAnim=null},760);break}
+ case'jclose':state.jOpen=false;state.deco=false;state.selStk=-1;state.jAnim='close';render();state.jAnim=null;break;
+ case'jset':state.jSet=!state.jSet;render();break;
+ case'jcov':setS(x=>x.jCover=b.dataset.v);render();break;
+ case'jpap':setS(x=>x.jPaper=b.dataset.v);render();break;
+ case'jcovadd':pick('jcovimg');break;
+ case'jpapadd':pick('jpapimg');break;
+ case'jimgdel':{const k=b.dataset.k;const was=D[k];if(!was)break;const s0=ST();const c0=s0.jCover,p0=s0.jPaper;D[k]=null;save(k);setS(x=>{if(x.jCover===k)x.jCover='';if(x.jPaper===k)x.jPaper=''});render();toast('Image retirée',()=>{D[k]=was;save(k);setS(x=>{x.jCover=c0;x.jPaper=p0});render()});break}
+ case'ink':{const p=+b.dataset.v;state.deco=false;state.selStk=-1;state.jOpen=true;if(!$('#jp-'+p)){state.jPage=p}state.jLast=p;render();setTimeout(()=>openDraw(p),30);break}
  case'hfont':setS(s=>s.hand=b.dataset.v);render();break;
  case'seed':state.seedFl=b.dataset.v==='?'?GFLOWERS[Math.floor(Math.random()*GFLOWERS.length)]:b.dataset.v;render();break;
  case'gsel':state.placeSel=+b.dataset.v;render();break;
@@ -4504,6 +4673,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;if(
  if(d.cp){upd(state.cp,c=>c[d.cp]=v);return}
  if(d.cpstep){upd(state.cp,c=>{const x=c.steps.find(y=>y.id===d.cpstep);if(x)x.t=v});return}
  if(d.capd){state.capDraft=state.capDraft||{};state.capDraft[d.capd]=v;const sb=document.querySelector('[data-act=capseal]');if(sb)sb.disabled=!((state.capDraft.txt||'').trim()||state.capDraft.aud||state.capDraft.img);return}
+ if(d.jt!=null){D.settings=Object.assign(defaults(),D.settings);D.settings.jTitle=v.slice(0,28);save('settings');const l=$('.jlabel small');if(l)l.textContent=v||'Mon carnet';return}
  if(d.dsc){D.dsc=D.dsc||{};D.dsc[d.dsc]=/^https?:\/\//.test(v)||!v?v:'https://'+v;save('dsc');return}
  if(d.dsci){const x=((D.dsc||{}).it||[]).find(y=>y.id===d.dsci);if(x){x[d.f]=v;save('dsc')}return}
  if(d.cpl){upd(state.cp,c=>{const x=(c[d.cpl]||[]).find(y=>y.id===d.id);if(x)x[d.f]=v});return}
