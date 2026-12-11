@@ -928,6 +928,7 @@ button.tlt{background:none;border:0;cursor:pointer;color:inherit;font-family:inh
 .plweek .day.dropon{outline:3px dashed var(--a1);outline-offset:2px;transform:scale(1.06)}
 .evtime{margin:6px 0 4px;padding:10px 12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);animation:cbin .3s both}.evtg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.evtg label{font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:4px}
 @media(max-width:520px){.evtg{grid-template-columns:1fr 1fr}}
+.ygw.hasbg{background-size:cover;background-position:center 60%}.ygw.hasbg::before,.ygw.hasbg::after{display:none}.ygw.hasbg .yggr{inset:56% 0 32px 0}.ygw.hasbg .ygsky{inset:0 0 70% 0}.ygw.hasbg .ygm{background:rgba(255,255,255,.7)}
 .cbsec{margin:0 0 22px}.cbsh{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 10px;padding:6px 16px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,transparent)}.cbsh h3{margin:0;font-family:var(--disp);font-size:22px}.cbsh .small{opacity:.85}
 .cbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .cbtile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px;border-radius:24px 24px 24px 8px;background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 75%,var(--card)),var(--card));border:1.5px solid color-mix(in srgb,var(--cc) 80%,var(--line));box-shadow:0 6px 18px -10px rgba(80,30,40,.35);position:relative;overflow:hidden;animation:cbin .5s calc(var(--i,0)*60ms) both cubic-bezier(.2,.9,.3,1.2);transition:transform .25s,box-shadow .25s;color:var(--ink)}
@@ -3686,9 +3687,9 @@ function ygItems(Y){const out=[];const inY=d=>d&&String(d).slice(0,4)===String(Y
  return out.sort((a,b)=>a.d.localeCompare(b.d))}
 function vJardin(){const Y=state.ygY||(ygItems(YEAR()).length?YEAR():new Date().getFullYear());const L=ygItems(Y);const hs=t=>{let h=9;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};const doy=d=>{const x=pd(d),s=new Date(x.getFullYear(),0,1);return Math.round((x-s)/864e5)};const sel=state.ygSel;
  const ys=[...new Set([YEAR(),new Date().getFullYear()])].sort();
- return`<div class="row between page-title"><h2>Le jardin de mon année</h2><div class="row" style="gap:6px">${ys.length>1?ys.map(y=>`<button class="chip ${y==Y?'on':''}" data-act="ygy" data-v="${y}">${y}</button>`).join(''):''}<a class="chip" href="#objectifs">Mes objectifs</a></div></div>
+ return`<div class="row between page-title"><h2>Le jardin de mon année</h2><div class="row" style="gap:6px">${ys.length>1?ys.map(y=>`<button class="chip ${y==Y?'on':''}" data-act="ygy" data-v="${y}">${y}</button>`).join(''):''}<button class="chip" data-act="ygbg">Changer le fond</button>${ST().ygBg?`<button class="chip" data-act="ygbgx">Fond dessiné</button>`:''}<a class="chip" href="#objectifs">Mes objectifs</a></div></div>
  <p class="small muted" style="margin-top:-6px">Chaque étape d’objectif, chaque victoire, chaque croquis, livre lu ou défi réussi fait pousser quelque chose. À la fin de l’année, c’est tout un jardin.</p>
- <section class="ygw"><div class="ygsky">${L.filter(x=>x.sky).map((x,i)=>{const h=hs(x.d+x.t);return`<button class="ygst" data-act="ygsel" data-i="${L.indexOf(x)}" style="left:${(doy(x.d)/366*92+4).toFixed(1)}%;top:${14+h%50}%;--i:${i}"><img src="img/${x.img}.webp" alt=""></button>`}).join('')}</div>
+ <section class="ygw ${ST().ygBg?'hasbg':''}" ${ST().ygBg?`style="background-image:url('${safeImg(ST().ygBg)}')"`:''}><div class="ygsky">${L.filter(x=>x.sky).map((x,i)=>{const h=hs(x.d+x.t);return`<button class="ygst" data-act="ygsel" data-i="${L.indexOf(x)}" style="left:${(doy(x.d)/366*92+4).toFixed(1)}%;top:${14+h%50}%;--i:${i}"><img src="img/${x.img}.webp" alt=""></button>`}).join('')}</div>
  <div class="yggr">${L.map((x,i)=>{if(x.sky)return'';const h=hs(x.d+x.t+i);const y=12+(h%70);const sz=(42+y*.55)*(x.big===2?1.7:x.big?1.25:1);return`<button class="ygp ${sel===i?'on':''}" data-act="ygsel" data-i="${i}" style="left:${(doy(x.d)/366*92+4).toFixed(1)}%;top:${y}%;--sz:${sz.toFixed(0)}px;z-index:${y};--i:${Math.min(i,60)}"><img src="img/${x.img}.webp" alt="${esc(x.t)}"></button>`}).join('')}</div>
  <div class="ygm">${MOIS.map(m=>`<span>${m.slice(0,3)}</span>`).join('')}</div></section>
  <div class="ygcap">${sel!=null&&L[sel]?`<b>${esc(L[sel].t)}</b><span class="small">${esc(L[sel].w)} · ${pd(L[sel].d).getDate()} ${MOIS[pd(L[sel].d).getMonth()]}</span>`:`<b>${L.length} ${L.length>1?'choses ont poussé':'chose a poussé'} en ${Y}</b><span class="small">${L.length?'Touche une fleur pour te souvenir.':'Coche une étape d’objectif ou note ce que tu as fait : ta première fleur apparaîtra.'}</span>`}</div>`}
@@ -3864,7 +3865,7 @@ function addDep(g,a){a=num(a);if(!a)return;upd('g-'+g.id,x=>{x.dep=x.dep||[];x.d
 function setS(fn){if(!D.settings)D.settings=defaults();D.settings=Object.assign(defaults(),D.settings);fn(D.settings);save('settings')}
 async function shrink(file,max=1000,q=.72){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 let pickMode='';
-function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='lumipack'||mode==='icpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['lchphoto','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg'].includes(mode);f.value='';f.click()}
+function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='lumipack'||mode==='icpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['lchphoto','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg','ygbg'].includes(mode);f.value='';f.click()}
 let pickNote='';
 $('#dirPick').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;const TXT=/\.(txt|md|markdown|csv|tsv|json|html?|css|js|ts|py|java|c|cpp|h|xml|yml|yaml|ini|log|tex|srt|rtf)$/i;
  const path=f=>f.webkitRelativePath||f.name;const name=(path(fs[0]).split('/')[0])||'mes fichiers';const visible=fs.filter(f=>!path(f).split('/').some(p=>p.startsWith('.')));
@@ -3884,6 +3885,7 @@ $('#filePick').addEventListener('change',async e=>{pickNote='';if(pickMode==='tv
  else if(pickMode==='papimg'){const data=storePhoto(await shrink(f,1400,.8));const id=state.papId;updc(PA,x=>{const y=(x.l||[]).find(z=>z.id===id);if(y)y.img=data})}
  else if(pickMode==='sketch'){const data=storePhoto(await shrink(f,1100,.78));const k='sk-'+uid();D[k]={img:data,d:TODAY(),t:state.skT||'',at:Date.now()};save(k)}
  else if(pickMode==='vyimg'){const data=storePhoto(await shrink(f,1100,.75));if(state.vy)updc(state.vy,x=>x.img=data)}
+ else if(pickMode==='ygbg'){const data=storePhoto(await shrink(f,1800,.82));setS(x=>x.ygBg=data);toast('Ton jardin a un nouveau fond ✦')}
  else if(pickMode==='capimg'){const data=storePhoto(await shrink(f,1000,.75));state.capDraft=Object.assign(state.capDraft||{},{img:data})}
  else if(pickMode==='dscimg'){const data=storePhoto(await shrink(f,600,.8));const x=((D.dsc||{}).it||[]).find(y=>y.id===state.dscImg);if(x){x.img=data;save('dsc')}}
  else if(pickMode==='cpimg1'){const data=storePhoto(await shrink(f,900,.72));const t=state.cpImgFor||{};upd(state.cp,c=>{const x=(c[t.l]||[]).find(y=>y.id===t.id);if(x)x.img=data})}
@@ -4244,6 +4246,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'cpstepadd':upd(state.cp,c=>{c.steps=c.steps||[];c.steps.push({id:uid(),t:'',done:false})});render();setTimeout(()=>{const l=[...document.querySelectorAll('[data-cpstep]')].pop();l&&l.focus()},60);break;
  case'cpstepsugg':upd(state.cp,c=>{c.steps=['Rassembler mes références','Prendre mes mesures','Lister et acheter le matériel','Faire le patron','Couper le tissu','Coudre les pièces principales','Perruque et coiffure','Accessoires et props','Essayage et retouches','Make-up test','Le grand jour ✨'].map(t=>({id:uid(),t,done:false}))});render();break;
  case'cpstepdel':upd(state.cp,c=>c.steps=c.steps.filter(x=>x.id!==b.dataset.id));render();break;
+ case'ygbg':pick('ygbg');break;
+ case'ygbgx':setS(x=>x.ygBg='');render();break;
  case'ygsel':state.ygSel=+b.dataset.i;render();break;
  case'ygy':state.ygY=+b.dataset.v;state.ygSel=null;render();break;
  case'sdpick':{const S=sdNow(),id=b.dataset.v;D[S.key]=D[S.key]||{pick:{},done:{}};const x=D[S.key];x.pick=x.pick||{};if(x.pick[id]!=null){if(!num(x.pick[id]))delete x.pick[id]}else x.pick[id]=0;state.sdAll=Object.keys(x.pick).length>0;save(S.key);render();break}
