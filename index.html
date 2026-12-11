@@ -1307,6 +1307,7 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 .bkimgcase .bkcv{height:var(--hp,80%);align-self:flex-end}.bkimgcase .bkcv img{height:100%;width:auto;max-width:none;margin:0 3px;aspect-ratio:2/3;object-fit:cover}
 .bkimgcase .bkcv .bkspine{height:100%;width:calc(var(--w,40px)*.85)}.bkimgcase .bkcv .bkspine.jk{width:auto!important;height:100%!important;aspect-ratio:.18}
 .bkpackhint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-8px 0 12px}
+.cv-uni{background:linear-gradient(160deg,#f6c9d3,#eaa9b8)}.jfront.cv-uni{--bd:#b4586a}
 /* papiers */
 .jpg{--ink:#4b2f33;--soft:#8a6a6a;--card:#fffaf3;--line:#e6d3c8;color:#4b2f33}
 .pp-creme{background:#fffaf1 repeating-linear-gradient(transparent 0 31px,rgba(214,150,150,.32) 31px 32px)}
@@ -3940,12 +3941,12 @@ function vJardin(){const Y=state.ygY||(ygItems(YEAR()).length?YEAR():new Date().
  <div class="ygcap">${sel!=null&&L[sel]?`<b>${esc(L[sel].t)}</b><span class="small">${esc(L[sel].w)} · ${pd(L[sel].d).getDate()} ${MOIS[pd(L[sel].d).getMonth()]}</span>`:`<b>${L.length} ${L.length>1?'choses ont poussé':'chose a poussé'} en ${Y}</b><span class="small">${L.length?'Touche une fleur pour te souvenir.':'Coche une étape d’objectif ou note ce que tu as fait : ta première fleur apparaîtra.'}</span>`}</div>`}
 const JPG=[[1,'Mon humeur'],[3,'Mon rituel'],[4,'Mes questions'],[5,'Mes repas'],[6,'Mon sommeil'],[2,'Page libre']];
 const JRIB=['#e98a9c','#9cc08a','#f0c066','#8db4da','#c7a1dc','#f2a37b'];
-const JCOV=[['pois','Pois et dentelle'],['volutes','Volutes étoilées'],['lin','Lin étoilé']];
+const JCOV=[];
 const JPAP=[['creme','Crème lignée'],['grille','Quadrillé étoiles'],['ciel','Ciel tourbillon'],['rose','Rose ligné'],['blanc','Blanc uni']];
 function jWide(){return matchMedia('(min-width:900px)').matches}
 function jIdx(p){return Math.max(0,JPG.findIndex(x=>x[0]===p))}
 function jImgs(kind){return Object.keys(D).filter(k=>/^img-/.test(k)&&D[k]&&D[k].kind===kind)}
-function jCov(c){if(c&&D[c]&&imgSrc(D[c]))return{cls:'cv-img',st:`background-image:url('${imgSrc(D[c])}')${/^#[0-9a-f]{6}$/i.test(D[c].bd||'')?';--bd:'+D[c].bd:''}`};return{cls:'cv-'+(JCOV.some(x=>x[0]===c)?c:'pois'),st:''}}
+function jCov(c){if(c&&D[c]&&imgSrc(D[c]))return{cls:'cv-img',st:`background-image:url('${imgSrc(D[c])}')${/^#[0-9a-f]{6}$/i.test(D[c].bd||'')?';--bd:'+D[c].bd:''}`};const f=jImgs('jcover').sort((a,b)=>(D[a].at||0)-(D[b].at||0))[0];if(f&&imgSrc(D[f]))return jCov(f);return{cls:'cv-uni',st:''}}
 function jPap(p){if(p&&D[p]&&imgSrc(D[p]))return{cls:'pp-img',st:`background-image:url('${imgSrc(D[p])}')`};return{cls:'pp-'+(JPAP.some(x=>x[0]===p)?p:'creme'),st:''}}
 function jCovDeco(cls){const fl=(n,x,y,w,r)=>`<img class="jdeco" src="img/${n}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${r}deg)">`;
  const blos=(x,y,r,c)=>`<g transform="translate(${x} ${y}) scale(${r})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-7" rx="5.2" ry="7" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#f7d36b"/></g>`;
