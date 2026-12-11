@@ -27,8 +27,8 @@ async function pinterest(docs) {
     const ref = docs.doc('pinb-' + b.id);
     const cur = await ref.get();
     const cv = cur.exists && cur.data().v;
-    if (cv && cv.u === b.u && now - (cv.at || 0) < 30 * 60 * 1000) continue;
-    let pins = [], err = '';
+    if (cv && cv.u === b.u && cv.total !== undefined && now - (cv.at || 0) < 30 * 60 * 1000) continue;
+    let pins = [], err = '', total = 0;
     try {
       let url = b.u;
       if (/pin\.it\//i.test(url)) { const r = await fetch(url, { redirect: 'follow', headers: UA }); url = r.url; }
@@ -45,9 +45,26 @@ async function pinterest(docs) {
         if (img) img = img.replace(/\/(236x|170x|474x|originals)\//, '/564x/');
         if (img && /^https:\/\/i\.pinimg\.com\/[\w\/.-]+$/.test(img)) pins.push({ img, link, t: title });
       }
+      try {
+        const wr = await fetch(`https://widgets.pinterest.com/v3/pidgets/boards/${seg[0]}/${seg[1]}/pins/`, { headers: UA });
+        if (wr.ok) {
+          const wj = await wr.json();
+          total = (wj.data && wj.data.board && wj.data.board.pin_count) || 0;
+          const have = new Set(pins.map(p => p.img));
+          for (const pn of ((wj.data && wj.data.pins) || [])) {
+            const im = pn.images && (pn.images['564x'] || pn.images['474x'] || pn.images['237x'] || Object.values(pn.images)[0]);
+            let img = (im && im.url) || '';
+            img = img.replace(/\/(236x|237x|170x|474x|originals)\//, '/564x/');
+            if (!img || have.has(img) || !/^https:\/\/i\.pinimg\.com\/[\w\/.-]+$/.test(img)) continue;
+            have.add(img);
+            pins.push({ img, link: pn.id ? `https://www.pinterest.com/pin/${pn.id}/` : '', t: String(pn.description || '').trim().slice(0, 120) });
+          }
+        }
+        console.log('Pinterest widget', b.id, wr.status, 'total tableau', total);
+      } catch (e) { console.log('Pinterest widget erreur', e.message); }
       if (!pins.length) err = 'Aucune épingle trouvée (le tableau est peut-être privé).';
     } catch (e) { err = String(e.message || e).slice(0, 160); }
-    await ref.set({ v: { pins, at: now, u: b.u, err }, u: now, s: admin.firestore.FieldValue.serverTimestamp() });
+    await ref.set({ v: { pins, at: now, u: b.u, err, total }, u: now, s: admin.firestore.FieldValue.serverTimestamp() });
     console.log('Pinterest', b.id, pins.length, err);
   }
 }
