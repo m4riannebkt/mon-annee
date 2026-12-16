@@ -1994,15 +1994,14 @@ body.ui2 #modes{display:none!important}
  #b2me{display:none}
 @media (max-width:1100px){body.ui2 #b2me{display:grid;place-items:center;order:1;width:46px;height:46px;flex:none}body.ui2 #b2me img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(40,15,35,.35))}}
 /* Lumi assistante */
-.asorb{position:relative;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff 0,#ffd6e6 18%,#f39bbf 45%,#b56ad1 75%,#5b4790 100%);box-shadow:0 0 0 2px rgba(255,255,255,.5),0 10px 30px -6px rgba(181,106,209,.8),0 0 40px rgba(243,155,191,.55);isolation:isolate}
-.asorb i{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(255,214,230,.7);animation:asring 3.2s linear infinite;pointer-events:none}
-.asorb i:nth-child(2){inset:-12px;border-color:rgba(255,226,160,.5);border-style:dashed;animation-duration:7s;animation-direction:reverse}
-.asorb i:nth-child(3){inset:-2px;border:0;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.55),transparent 30%);animation-duration:2.4s;mix-blend-mode:screen}
-.asorb b{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);animation:asbreath 3s ease-in-out infinite;pointer-events:none}
-.asorb svg{position:relative;z-index:2;width:46%;height:46%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(60,20,60,.5))}
-.asorb svg rect{fill:rgba(255,255,255,.25)}
+.asorb{position:relative;border:0;padding:0;border-radius:50%;cursor:pointer;background:none;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.asorb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;filter:drop-shadow(0 8px 16px rgba(90,40,90,.45)) drop-shadow(0 0 18px rgba(255,214,230,.55));animation:asspin 18s linear infinite,asfloat 4s ease-in-out infinite;pointer-events:none}
+.asorb i{position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(255,236,245,.55);pointer-events:none;opacity:0;transition:opacity .3s}
+.asorb i:nth-child(2){inset:-14px;border-style:dashed;border-color:rgba(255,226,160,.6)}
+@keyframes asspin{to{transform:rotate(360deg)}}
+@keyframes asfloat{50%{translate:0 -3px}}
 @keyframes asring{to{transform:rotate(360deg)}}
-@keyframes asbreath{50%{transform:scale(1.25);opacity:.6}}
+.asballs{display:flex;gap:8px;justify-content:center;margin:12px 0 2px}.asballs button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;background:none;padding:2px;cursor:pointer}.asballs button.on{border-color:#3b2328}.asballs img{width:100%;height:100%;object-fit:contain}
 #asOrb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));width:58px;height:58px;z-index:45;display:grid;place-items:center}
 @media (min-width:1101px){#asOrb{bottom:28px;right:28px;width:64px;height:64px}}
 #asOrb[hidden]{display:none}
@@ -2011,13 +2010,12 @@ body:not(.ui2) #asOrb{bottom:calc(96px + env(safe-area-inset-bottom))}
 .asp{position:fixed;z-index:91;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 40px);overflow:auto;background:rgba(253,248,245,.94);border:1px solid rgba(255,255,255,.8);border-radius:32px;padding:30px 20px 16px;text-align:center;color:#3b2328;box-shadow:0 30px 60px -20px rgba(40,10,40,.6);animation:asup .35s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes asup{from{transform:translate(-50%,40px);opacity:0}}@keyframes asfade{from{opacity:0}}
 .asx{position:absolute;right:14px;top:12px;border:0;background:rgba(59,35,40,.07);width:34px;height:34px;border-radius:50%;font-size:20px;color:#3b2328;cursor:pointer}
-.asorb.big{width:118px;height:118px;margin:8px auto 18px;display:block}
-body.aslisten .asorb.big{animation:aslisten 1s ease-in-out infinite}
-body.aslisten .asorb.big i:first-child{border-color:#fff;border-width:2.5px}
-body.asspeak .asorb.big b{animation:asspeak .45s ease-in-out infinite alternate}
-body.asspeak #asOrb,body.aslisten #asOrb{animation:aslisten 1s ease-in-out infinite}
-@keyframes aslisten{50%{transform:scale(1.08);box-shadow:0 0 0 2px #fff,0 0 60px rgba(243,155,191,.9)}}
-@keyframes asspeak{from{transform:scale(.8)}to{transform:scale(1.35)}}
+.asorb.big{width:130px;height:130px;margin:10px auto 18px;display:block}
+body.aslisten .asorb i,body.asspeak .asorb i{opacity:1;animation:asring 3s linear infinite}body.aslisten .asorb i:nth-child(2){animation-duration:6s;animation-direction:reverse}
+body.aslisten .asorb img{animation:asspin 3s linear infinite,aslisten 1s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,190,220,.95)) drop-shadow(0 0 40px rgba(200,140,255,.6))}
+body.asspeak .asorb img{animation:asspin 18s linear infinite,asspeak .4s ease-in-out infinite alternate}
+@keyframes aslisten{50%{scale:1.1}}
+@keyframes asspeak{from{scale:.94}to{scale:1.08}}
 .astx{font:500 15px/1.4 Poppins,sans-serif;color:#8d6f75;margin:0 0 10px;min-height:21px}
 body.aslisten .astx{color:#d85a8c}
 .asplay{display:block;margin-top:8px;border:0;background:#f4e7e3;color:#3b2328;border-radius:14px;padding:5px 12px;font:600 12px Poppins,sans-serif;cursor:pointer}
@@ -2027,7 +2025,7 @@ body.aslisten .astx{color:#d85a8c}
 .asf{display:flex;gap:8px;margin-top:6px}.asf input{flex:1;min-width:0;border-radius:18px;border:1px solid rgba(59,35,40,.14);background:#fff;padding:10px 14px}
 .asopts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .asmute{border:0;background:none;color:#8d6f75;font:500 12px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.asorb i,.asorb b{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.asorb i,.asorb img{animation:none!important}}
 
 /* 75-78 */
 .aswk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}.aswk div{background:#fff;border-radius:16px;padding:10px 4px}.aswk b{display:block;font:500 22px Fraunces,var(--disp),serif;color:#d85a8c}.aswk span{font:500 10.5px Poppins,sans-serif;color:#8d6f75}
@@ -4394,15 +4392,18 @@ function asClose(){AS.on=false;try{AS.rec&&AS.rec.abort()}catch(e){}try{speechSy
 const AS_CHIPS=[['Ma journée','Ma journée',1],['Demain ?','Qu’est-ce que j’ai demain ?',1],['Focus 25 min','Lance un focus de 25 minutes',1],['Journal à l’oral','Journal à l’oral',1],['Ma semaine','Résumé de ma semaine',1],['Tableau de bord','Tableau de bord',1],['Ce que tu retiens','Qu’est-ce que tu retiens ?',1],['Retiens que…','Retiens que '],['Ajouter au planning','Ajoute '],['Une dépense','J’ai dépensé '],['Mettre de côté','Mets de côté '],['Mon humeur','Je me sens ']];
 function asHTML(){const mute=ST().asMute;return`<div class="asveil" data-act="asclose"></div><div class="asp" role="dialog" aria-label="Parler à ${esc(ST().petName||'Lumi')}">
  <button class="asx" data-act="asclose" aria-label="Fermer">×</button>
- <div class="asorb big" data-act="aslisten" role="button" aria-label="Parler"><i></i><i></i><i></i><b></b></div>
+ <div class="asorb big" data-act="aslisten" role="button" aria-label="Parler">${asBallHTML()}</div>
  <p class="astx" id="asTx">${esc(AS.listen?(AS.txt||'Je t’écoute…'):(AS.txt||AS.last||'Touche l’orbe et parle-moi ✦'))}</p>
  ${AS.ans?`<div class="asans">${esc(AS.ans)}${ST().asMute?'':`<button class="asplay" data-act="assay">Écouter</button>`}</div>`:''}
  ${AS.card==='week'?asWeekCard():''}${AS.jr?`<p class="asjr">Journal à l’oral · question ${AS.jr.i+1}/${asJrQs().length} <button class="asmute" data-act="asjrstop">arrêter</button></p>`:''}${AS.miss?`<button class="btn sm" data-act="asai">Demander à l’IA (${esc(ST().petName||'Lumi')})</button>`:''}
  <div class="aschips">${AS_CHIPS.map(([l,q,go])=>`<button class="chip" data-act="aschip" data-q="${esc(q)}" data-go2="${go?1:''}">${esc(l)}</button>`).join('')}</div>
  <form class="asf" id="asF"><input id="asIn" placeholder="Ou écris-moi ici…" autocomplete="off" enterkeyhint="send"><button class="btn sm">Envoyer</button></form>
- <div class="asopts"><button class="asmute" data-act="asmute">${mute?'Voix coupée · la remettre':'Voix activée · la couper'}</button><button class="asmute" data-act="asbrief">${ST().asBrief===false?'Briefing du matin : non':'Briefing du matin : oui'}</button></div></div>`}
+ <div class="asballs" aria-label="Ma bille">${AS_BALLS.map(k=>`<button class="${asBall()===k?'on':''}" data-act="asball" data-v="${k}" aria-label="Bille"><img src="img/${k}.webp" alt=""></button>`).join('')}</div><div class="asopts"><button class="asmute" data-act="asmute">${mute?'Voix coupée · la remettre':'Voix activée · la couper'}</button><button class="asmute" data-act="asbrief">${ST().asBrief===false?'Briefing du matin : non':'Briefing du matin : oui'}</button></div></div>`}
 function asUp(){let w=document.getElementById('asW');if(!AS.on){if(w)w.remove();return}if(!w){w=document.createElement('div');w.id='asW';document.body.append(w)}const v=(document.getElementById('asIn')||{}).value||'';w.innerHTML=asHTML();const i=document.getElementById('asIn');if(i&&v)i.value=v}
-function asOrbBtn(){let o=document.getElementById('asOrb');if(!o){o=document.createElement('button');o.id='asOrb';o.className='asorb';o.dataset.act='asopen';o.setAttribute('aria-label','Parler à Lumi');o.innerHTML='<i></i><i></i><i></i><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';document.body.append(o)}o.hidden=route()==='jour'}
+const AS_BALLS=['boule-fleurs','bulle-notif','bulle','etoile-irisee-01','etoile-irisee-06','etoile-irisee-05'];
+const asBall=()=>{const b=ST().asBall;return AS_BALLS.includes(b)?b:'boule-fleurs'};
+const asBallHTML=()=>`<i></i><i></i><img src="img/${asBall()}.webp" alt="">`;
+function asOrbBtn(){let o=document.getElementById('asOrb');if(!o){o=document.createElement('button');o.id='asOrb';o.className='asorb';o.dataset.act='asopen';o.setAttribute('aria-label','Parler à Lumi');document.body.append(o)}if(o.dataset.b!==asBall()){o.dataset.b=asBall();o.innerHTML=asBallHTML()}o.hidden=route()==='jour'}
 function asMaybeBrief(){try{if(ST().asBrief===false)return;const t=TODAY(),h=new Date().getHours();if(h<5||localStorage.getItem('vb-brief')===t)return;localStorage.setItem('vb-brief',t);setTimeout(()=>asOpen(true),1200)}catch(e){}}
 /* 78 : Lumi se souvient */
 function asMemAdd(raw){const n=asNorm(raw);const m=n.match(/^(?:lumi[ ,]+)?(?:retiens|souviens[- ]toi|n'oublie pas|rappelle[- ]toi|garde en tete|memorise)(?: bien)?(?: que| de| qu')?\s*(.+)$/);if(!m)return null;
@@ -4620,7 +4621,7 @@ function vHomeBento(){const st=ST(),t=TODAY(),gs=goals(),stars=gs.filter(g=>g.st
   const ctl=state.b2edit?`<div class="b2ctl"><b>${B2NM[k]}</b><button data-act="b2mv" data-k="${k}" data-v="-1" aria-label="Avant">‹</button><button data-act="b2mv" data-k="${k}" data-v="1" aria-label="Après">›</button><button data-act="b2sz" data-k="${k}" data-v="w-1" aria-label="Moins large">− large</button><button data-act="b2sz" data-k="${k}" data-v="w1" aria-label="Plus large">+ large</button><button data-act="b2sz" data-k="${k}" data-v="h-1" aria-label="Moins haut">− haut</button><button data-act="b2sz" data-k="${k}" data-v="h1" aria-label="Plus haut">+ haut</button><button data-act="b2hide" data-k="${k}">Masquer</button></div>`:'';
   return html.replace(/^<(section|a) class="t /,`<$1 style="--w:${w};--h:${h};--wt:${wt};--ht:${ht}" class="t `).replace(/<\/(section|a)>$/,st2+ctl+'</$1>')};
  const hid=(C.hid||[]);
- const anim=state.b2seen!==1;state.b2seen=1;return`${state.b2edit?b2panelHTML():`<div class="b2tools"><a class="b2edbtn" href="#tdb" data-go="1">Mode bureau</a><button class="b2edbtn" data-act="b2edit"><img src="img/palette.webp" alt="">Personnaliser</button></div>`}<div class="b2g ${anim&&!state.b2edit?'b2anim':''}" data-cc="${esc(C.cc||'creme')}" style="--gap:${+C.gap||16}px">${ord.filter(k=>!hid.includes(k)&&T[k]).map(tile).map((h,i)=>h.replace('style="--w:','style="--i:'+i+';--w:')).join('')}</div>`}
+ const anim=state.b2seen!==1;state.b2seen=1;return`${state.b2edit?b2panelHTML():`<div class="b2tools"><a class="b2edbtn" href="#tdb" data-go="1" style="text-decoration:none">Mode bureau</a><button class="b2edbtn" data-act="b2edit"><img src="img/palette.webp" alt="">Personnaliser</button></div>`}<div class="b2g ${anim&&!state.b2edit?'b2anim':''}" data-cc="${esc(C.cc||'creme')}" style="--gap:${+C.gap||16}px">${ord.filter(k=>!hid.includes(k)&&T[k]).map(tile).map((h,i)=>h.replace('style="--w:','style="--i:'+i+';--w:')).join('')}</div>`}
 
 function vHome(){if(UI2())return vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
 function vHomeScreen(){const st=ST(),gs=goals(),stars=gs.filter(g=>g.star);const totS=gs.reduce((a,g)=>a+saved(g),0),totT=gs.reduce((a,g)=>a+target(g),0);
@@ -5279,6 +5280,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'aschip':{const q=b.dataset.q;if(b.dataset.go2){AS.txt=q;asRun(q);break}const i=$('#asIn');if(i){i.value=q;i.focus();try{i.setSelectionRange(q.length,q.length)}catch(e){}}break}
  case'assay':{const t=AS.ans;AS.ans='';asSay(t);break}
  case'asai':{const q=AS.miss||AS.last;AS.on=false;asUp();state.lumiTab='chat';location.hash='#etoile';setTimeout(()=>lchAsk(q),450);break}
+ case'asball':setS(x=>x.asBall=b.dataset.v);asOrbBtn();asUp();break;
  case'asmute':setS(x=>x.asMute=!x.asMute);if(ST().asMute)try{speechSynthesis.cancel()}catch(e){}asUp();break;
  case'asbrief':setS(x=>x.asBrief=x.asBrief===false?true:false);asUp();break;
  case'b2mood':{const k='j-'+TODAY();D[k]=D[k]||{};const v=+b.dataset.v;upd(k,j=>j.mood=v);toast(B2MN[v]+', c’est noté ✿');render();break}
