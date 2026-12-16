@@ -1,0 +1,33 @@
+name: Fond d'écran Lumiii
+on:
+  schedule:
+    - cron: '20 21 * * *'
+    - cron: '20 22 * * *'
+    - cron: '50 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fond
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fond
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: fond/package-lock.json
+      - run: npm ci --omit=dev
+        working-directory: fond
+      - run: npx playwright install --with-deps chromium
+        working-directory: fond
+      - run: node render.mjs
+        working-directory: fond
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

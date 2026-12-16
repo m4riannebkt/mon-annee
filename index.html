@@ -2123,6 +2123,7 @@ body.ovon{overflow:hidden}
 .wpstpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;max-height:220px;overflow:auto;margin-top:8px;padding:6px;border-radius:16px;background:rgba(255,255,255,.5)}.wpstpick button{border:0;background:none;padding:4px;cursor:pointer;border-radius:12px}.wpstpick button:active{transform:scale(.9)}.wpstpick img{width:100%;aspect-ratio:1;object-fit:contain}
 .wpguide{grid-column:1/-1}.wpguide p{margin:8px 0}.wplinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .wpzone{position:absolute;left:0;right:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center}.wpzone span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.75;text-shadow:0 1px 3px rgba(0,0,0,.5)}.wpzone.z1{top:23%;height:8%}.wpzone.z2{top:67%;bottom:0}
+.wpauto{margin:10px 0;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.55)}.wpauto>b{display:block;margin-bottom:6px}.wpauto p{margin:8px 0}
 </style>
 </head>
 <body>
@@ -2625,7 +2626,7 @@ function mergeP(L,R,pref){if(!L||!Array.isArray(L.ev))return R;if(!R||!Array.isA
  const r=Object.assign({},B,A,{ev:out});if(Object.keys(del).length)r.del=del;else delete r.del;return r}
 const sameJ=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 /* synchro fine pour tous les autres docs : champ par champ, et élément par élément dans les listes (id) ; métadonnées hors de la valeur (champ m) */
-const GEN=k=>!LOCAL(k)&&k!=='settings'&&!isPK(k)&&!/^(img-|dc-|ac-|av-|pk-|pushq|psub-|pushkey|dev-|notion-|pinb-)/.test(k);
+const GEN=k=>!LOCAL(k)&&k!=='settings'&&!isPK(k)&&!/^(img-|dc-|ac-|av-|pk-|pushq|psub-|pushkey|wallkey|dev-|notion-|pinb-)/.test(k);
 const isPO=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const isIdA=a=>Array.isArray(a)&&a.length>0&&a.every(x=>isPO(x)&&(typeof x.id==='string'||typeof x.id==='number'));
 const GSH={};const META=()=>{if(!isPO(D['loc-meta']))D['loc-meta']={};return D['loc-meta']};
@@ -3056,7 +3057,7 @@ function wpLines(o){const st=ST();
 function ldImg(src){return new Promise(res=>{if(!src)return res(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
 function wrapTxt(c,t,maxW){const w=String(t).split(' '),out=[];let l='';w.forEach(x=>{const tt=l?l+' '+x:x;if(c.measureText(tt).width>maxW&&l){out.push(l);l=x}else l=tt});if(l)out.push(l);return out}
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function wpOpts(){const s=ST();return Object.assign({bg:s.wallTel&&s.wallTel!=='uni'?s.wallTel:'tel-pois',style:'nuit',fade:'#1e163c',deco:true,mode:'jour',pos:'bas',card:'verre',word:'Fleurir',col:'auto',font:'',size:'m',rot:false,stk:[]},s.wp||{},state.wp||{})}
+function wpOpts(){const s=ST();return Object.assign({bg:s.wallTel&&s.wallTel!=='uni'?s.wallTel:'tel-pois',style:'nuit',fade:'#1e163c',deco:true,mode:'jour',pos:'bas',card:'verre',word:'Fleurir',col:'auto',font:'',size:'m',rot:true,stk:[]},s.wp||{},state.wp||{})}
 function wpSet(p){state.wp=null;setS(x=>{x.wp=Object.assign({},x.wp||{},p)})}
 const wpMine=()=>Object.keys(D).filter(k=>/^(loc-)?img-/.test(k)&&D[k]&&D[k].kind==='tel').sort((a,b)=>(D[a].at||0)-(D[b].at||0));
 function wpBgOf(o){const m=wpMine();if(o.rot&&m.length)return m[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%m.length];return o.bg}
@@ -3143,9 +3144,14 @@ function vFond(){const o=wpOpts();const mine=wpMine();const bgs=[['theme','Coule
  <p class="small muted" style="margin-top:14px">Sur iPhone : touche « Enregistrer l’image » puis « Enregistrer l’image » dans le menu. Ensuite, ton raccourci « Fond Lumiii » la pose sur l’écran verrouillé (ou Réglages › Fond d’écran).</p></section>
  <section class="card wpguide"><h3>Lumiii sur mon écran verrouillé</h3>
  <p class="small"><b>1. Ma journée chaque matin.</b> Active les notifications (Perso › Notifications) : chaque matin, tes moments du jour et ton petit pas arrivent sur l’écran verrouillé.</p>
- <p class="small"><b>2. Le raccourci « Fond Lumiii ».</b> Dans l’app Raccourcis : nouveau raccourci › ajoute « Rechercher des photos » (trier par date d’ajout, la plus récente, limite 1) › puis « Définir le fond d’écran » sur l’écran verrouillé. Après chaque « Enregistrer l’image », lance-le et c’est posé.</p>
+ <div class="wpauto"><b>2. Mon fond qui change tout seul chaque matin</b>
+ <button class="chip ${o.auto?'on':''}" data-act="wpset" data-f="auto" data-v="${o.auto?'':'1'}">${o.auto?'Fond automatique activé ✓':'Activer le fond automatique'}</button>
+ ${o.auto?(()=>{const t=((D.wallkey||{}).t)||'';const u=t?'https://firestore.googleapis.com/v1/projects/mon-annee/databases/(default)/documents/wall/'+t:'';return t?`<p class="small">Chaque nuit vers 23h30, puis encore vers 5h pour ajouter tes derniers changements, Lumiii prépare ton fond du jour (une de tes images à tour de rôle, avec ta journée). Il est à jour depuis : ${(D.wallkey||{}).at?esc(new Date(D.wallkey.at).toLocaleString('fr-FR',{weekday:'long',hour:'2-digit',minute:'2-digit'})):'bientôt'}.</p>
+ <p class="small">Dans Raccourcis › Automatisation › Nouvelle › Heure de la journée › 6:30, chaque jour, « Exécuter immédiatement », puis ajoute :<br>1. « Obtenir le contenu de l’URL » avec ton lien (bouton juste en dessous)<br>2. « Obtenir la valeur du dictionnaire » : clé <b>fields</b><br>3. « Obtenir la valeur du dictionnaire » : clé <b>img</b><br>4. « Obtenir la valeur du dictionnaire » : clé <b>stringValue</b><br>5. « Encoder / décoder en base64 » : <b>Décoder</b><br>6. « Définir la photo du fond d’écran » : écran verrouillé, sans aperçu.</p>
+ <button class="chip" data-act="wpcopy" data-v="${esc(u)}">Copier mon lien secret</button>`:`<p class="small">C’est activé ✦ Ton lien secret apparaîtra ici dans quelques minutes (la première fois peut prendre jusqu’à ce soir).</p>`})():`<p class="small">Une fois activé, Lumiii prépare chaque nuit ton fond du jour, et un raccourci le pose tout seul à 6h30.</p>`}</div>
  <p class="small"><b>3. Mes boutons.</b> Pour chaque bouton : nouveau raccourci › « Ouvrir les URL » avec un des liens ci-dessous › ajoute le widget Raccourcis sur ton écran d’accueil ou ton écran verrouillé. Ils s’ouvrent dans Safari : connecte-toi une fois à Lumiii dedans, tout se synchronise.</p>
  <div class="wplinks">${DOLINKS.map(([k,n])=>`<button class="chip" data-act="wpcopy" data-v="${esc(location.origin+location.pathname+'?do='+k)}">${esc(n)} · copier le lien</button>`).join('')}</div></section></div>`}
+if(/[?&]wprender=1/.test(location.search))window.__wpRender=async docs=>{D={};for(const k in docs)D[k]=fsUnpack(docs[k]);const cv=document.createElement('canvas');await wpDraw(cv);let q=.84,u=cv.toDataURL('image/jpeg',q);while(u.length>880000&&q>.4){q-=.08;u=cv.toDataURL('image/jpeg',q)}return u};
 function wpDragInit(){const L=document.getElementById('wpstl');if(!L||L.dataset.on)return;L.dataset.on=1;let dr=null;
  L.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-wpst]');if(!t)return;e.preventDefault();const r=L.getBoundingClientRect();dr={id:t.dataset.wpst,el:t,r,moved:false,sx:e.clientX,sy:e.clientY};t.setPointerCapture(e.pointerId)});
  L.addEventListener('pointermove',e=>{if(!dr)return;if(Math.abs(e.clientX-dr.sx)+Math.abs(e.clientY-dr.sy)>4)dr.moved=true;const x=Math.max(0,Math.min(100,(e.clientX-dr.r.left)/dr.r.width*100)),y=Math.max(0,Math.min(100,(e.clientY-dr.r.top)/dr.r.height*100));dr.el.style.left=x+'%';dr.el.style.top=y+'%';dr.x=x;dr.y=y});
@@ -5856,7 +5862,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'ofdel':{const k=b.dataset.k,old=D[k];delete D[k];save(k);render();toast('Outfit supprimé',()=>{D[k]=old;save(k);render()});break}
  case'ofslotdel':upd(b.dataset.k,o=>{if(o.p)delete o.p[b.dataset.s]});render();break;
  case'oftag':state.ofTag=b.dataset.v;render();break;
- case'wpset':{const f=b.dataset.f;wpSet({[f]:f==='rot'||f==='deco'?!!b.dataset.v:b.dataset.v,...(f==='bg'?{rot:false}:{})});render();break}
+ case'wpset':{const f=b.dataset.f;wpSet({[f]:f==='rot'||f==='deco'||f==='auto'?!!b.dataset.v:b.dataset.v,...(f==='bg'?{rot:false}:{})});render();break}
  case'wpimp':pick('wptel');break;
  case'wpcopy':{const u=b.dataset.v;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Lien copié ✦ colle-le dans Raccourcis'),()=>toast(u));break}
  case'wpdelimg':{const k=wpOpts().bg;if(/^(loc-)?img-/.test(k)&&D[k]){delete D[k];save(k);wpSet({bg:'tel-pois'});toast('Image retirée')}render();break}
@@ -6279,7 +6285,7 @@ async function boot(){try{await IDB.open();const v=await IDB.get('D');if(v&&v.se
  try{pSnapAll();gSnapAll()}catch(e){}
  if(!D.settings){D=seeds();SEEDED=true}
  try{SHADOW=snapS(D.settings)}catch(e){}
- render();initFirebase();spBack().then(()=>spPoll());try{stepsFromUrl()}catch(e){}try{notesFromUrl()}catch(e){}try{doFromUrl()}catch(e){}
+ render();if(!/[?&]wprender=1/.test(location.search))initFirebase();spBack().then(()=>spPoll());try{stepsFromUrl()}catch(e){}try{notesFromUrl()}catch(e){}try{doFromUrl()}catch(e){}
  try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 boot();
 }
