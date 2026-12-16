@@ -5341,7 +5341,7 @@ function stripIcEmo(root){if(!root)return;root.querySelectorAll('button,.chip,.b
 function persoWrap(html){const tpl=document.createElement('template');tpl.innerHTML=html;stripEmo(tpl.content);const stack=tpl.content.querySelector('.stack');const tab=PSECS.some(x=>x[0]===state.pTab)?state.pTab:'';
  const groups={};if(stack)[...stack.children].forEach(sec=>{const h=sec.querySelector('h3');const t=h?h.textContent:'';if(t.startsWith('Ma petite étoile'))return;const g=persoGroup(t);(groups[g]=groups[g]||[]).push(sec.outerHTML)});
  const sum=persoSum();
- const tiles=PSECS.map(([k,ic,n,d],i)=>`<button class="ptile pt-${k} ${tab===k?'on':''}" data-act="ptab" data-v="${k}" style="--i:${i}"><span class="pic"><img src="${iconSrc(icon(ic))}" alt=""></span><b>${n}</b><i>${esc(sum[k]||d)}</i></button>`).join('');
+ const tiles=PSECS.map(([k,ic,n,d],i)=>`<button class="ptile pt-${k} ${tab===k?'on':''}" data-act="ptab" data-v="${k}" style="--i:${i}"><span class="pic"><img src="${iconSrc(icon(ic))}" alt=""></span><b>${n}</b><i>${esc(sum[k]||d)}</i></button>`).join('')+`<a class="ptile pt-fond" href="#fond" style="--i:${PSECS.length};text-decoration:none"><span class="pic"><img src="img/etoile-irisee-02.webp" alt=""></span><b>Fond d’écran iPhone</b><i>Ton fond du jour, qui change tout seul chaque matin</i></a>`;
  const head=`<div class="row between page-title"><h2>${tab?`<button class="pback" data-act="ptab" data-v="" aria-label="Retour à tous les réglages">‹</button>`:''}Personnaliser</h2>${!tab||tab==='look'?'<a class="chip" href="#fond">Mon fond d’écran</a>':''}</div>`;
  if(!tab)return head+`<p class="small muted" style="margin:-6px 0 12px">Qu’est-ce qu’on change aujourd’hui ? ✿</p><div class="phub">${tiles}</div>`;
  const P=PSECS.find(x=>x[0]===tab);
