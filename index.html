@@ -1911,6 +1911,83 @@ body.ui2 main.b2bounce{animation:b2bnc .35s cubic-bezier(.3,1.6,.5,1)}
 .vkc-box canvas{max-width:100%;border-radius:12px;touch-action:none;cursor:crosshair;display:block;margin:0 auto}
 .vk.develop .vk-pi img{animation:develop 4s ease-out}
 
+/* v155 : toute l'app au nouveau style */
+body.ui2 #view .page-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 20px}
+body.ui2 #view .page-title h2{background:none;box-shadow:none;padding:0;margin:0 8px 0 0;color:#fff;font:500 clamp(30px,3.4vw,44px)/1.08 Fraunces,var(--disp),serif;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(40,15,35,.4)}
+body.ui2 #view .page-title h2 .pback{color:#fff;background:rgba(255,255,255,.2);border:0}
+body.ui2 #view .page-title .small,body.ui2 #view .page-title .muted{color:rgba(255,255,255,.9)}
+body.ui2 .chip{background:rgba(255,255,255,.6);color:#3b2328;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.ui2 #view .page-title .chip,body.ui2 #view .page-title .btn.ghost,body.ui2 #view .page-title .btn.soft{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+body.ui2 .chip.on,body.ui2 #view .page-title .chip.on{background:#3b2328;color:#fff;border-color:#3b2328}
+body.ui2 .btn{background:#3b2328;color:#fff;font-weight:600;box-shadow:0 10px 20px -12px rgba(40,15,30,.75)}
+body.ui2 .btn.ghost{background:rgba(255,255,255,.55);color:#3b2328;border:1px solid rgba(59,35,40,.14);box-shadow:none}
+body.ui2 .btn.soft{background:rgba(243,182,203,.5);color:#3b2328;box-shadow:none}
+body.ui2 .btn.danger,body.ui2 .btn.ghost.danger{color:#b0304f}
+body.ui2 #view .card{background:rgba(253,248,245,.84);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);border:1px solid rgba(255,255,255,.7);border-radius:28px;padding:20px 22px;box-shadow:0 26px 46px -30px rgba(50,15,40,.6)}
+body.ui2 #view .card .card{background:rgba(255,255,255,.58);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.8);border-radius:20px;box-shadow:none;padding:14px 16px}
+body.ui2 #view .card>h3:first-child,body.ui2 #view .card>.row:first-child>h3{font:600 11px/1.35 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d6f75;margin-top:0}
+body.ui2 #view input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body.ui2 #view select,body.ui2 #view textarea{background:rgba(255,255,255,.75);border:1px solid rgba(59,35,40,.12);border-radius:14px}
+body.ui2 .cbsh{background:none;padding:0 2px;margin-bottom:12px}
+body.ui2 .cbsh h3{color:#fff;font:500 26px/1.1 Fraunces,var(--disp),serif;text-shadow:0 2px 12px rgba(40,15,35,.4)}
+body.ui2 .cbsh .small{color:rgba(255,255,255,.88);opacity:1}
+body.ui2 .cbtile{background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 50%,rgba(255,255,255,.7)),rgba(253,248,245,.82));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:0 20px 36px -26px rgba(50,15,40,.6)}
+body.ui2 .backbtn{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.ui2.b2hassub #view>.backbtn{display:none}
+body.ui2 #modes{display:none!important}
+.b2sub{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:2px}
+.b2sub::-webkit-scrollbar{display:none}
+.b2sub a{flex:none;display:inline-flex;align-items:center;gap:8px;padding:5px 15px 5px 6px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.38);color:#fff;font:500 13px Poppins,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .2s,transform .15s}
+.b2sub a img{width:28px;height:28px;object-fit:contain}
+.b2sub a:hover{background:rgba(255,255,255,.32)}
+.b2sub a:active{transform:scale(.95)}
+.b2sub a.on{background:#fff;color:#3b2328;border-color:#fff;box-shadow:0 8px 18px -10px rgba(40,15,30,.6)}
+
+@media (max-width:1100px){
+ body.ui2 header.top{background:none!important;box-shadow:none!important;border:0!important;align-items:flex-start;gap:8px;padding-top:max(12px,env(safe-area-inset-top))}
+ body.ui2 header.top{flex-wrap:wrap;align-items:center;row-gap:8px}
+ body.ui2 header.top .lgcol{display:contents}
+ body.ui2 header.top .logo{order:0;flex:1 1 auto!important;flex-basis:auto!important}
+ body.ui2 header.top .syncb,body.ui2 header.top .bellw{order:1}
+ body.ui2 header.top::after{content:"";order:2;flex-basis:100%;height:0}
+ body.ui2 header.top .lgclk,body.ui2 header.top .lgpet{order:3}
+ body.ui2 header.top .metw{order:4}
+ body.ui2 header.top #logoTxt{display:inline!important;background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font:inherit!important}
+ body.ui2 header.top .logo{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#fff!important;font:500 28px/1.1 Fraunces,var(--disp),serif!important;text-shadow:0 2px 14px rgba(40,15,35,.4);gap:8px}
+ body.ui2 header.top .logo::before,body.ui2 header.top .logo::after{display:none!important}
+ body.ui2 header.top .logo img{width:36px;height:36px}
+ body.ui2 header.top .lgclk,body.ui2 header.top .lgpet{display:inline-flex;align-items:center;gap:4px;margin:0;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.38);color:#fff;box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12px;padding:3px 11px;border-radius:99px;min-height:28px}
+ body.ui2 header.top .lgclk b,body.ui2 header.top .lgpet b{color:#fff}
+ body.ui2 header.top .lgpet{padding-left:4px}
+ body.ui2 header.top .lgpet img{width:22px;height:22px}
+ body.ui2 header.top .syncb,body.ui2 header.top .bell{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.38);box-shadow:none!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ body.ui2 header.top .bellw{margin-left:0}
+}
+/* v156 : pages en bento */
+@media (max-width:899px){body.ui2 .monsum .cash img{height:70px!important}body.ui2 .monsum{align-items:center!important}}
+.b2sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 16px}
+@media (max-width:760px){.b2sts{grid-template-columns:1fr 1fr;gap:10px}}
+.b2st{position:relative;overflow:hidden;padding:16px 18px;border-radius:26px;background:rgba(253,248,245,.84);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 22px 40px -28px rgba(50,15,40,.6);color:#3b2328;display:flex;flex-direction:column;gap:2px;min-height:118px}
+.b2st .lab{font:600 10.5px/1.3 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d6f75}
+.b2st b{font:500 clamp(30px,3vw,42px)/1.1 Fraunces,var(--disp),serif;color:#d85a8c;margin-top:6px}
+.b2st .small{color:#8d6f75}
+.b2st img{position:absolute;right:10px;bottom:8px;width:54px;height:54px;object-fit:contain;transform:rotate(8deg);opacity:.95}
+.b2stb{display:block;height:6px;border-radius:6px;background:rgba(59,35,40,.08);margin-top:auto;overflow:hidden}.b2stb>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f3b6cb,#d85a8c)}
+@media (min-width:900px){
+ body.ui2 #view[data-pg=epargne],body.ui2 #view[data-pg=petales]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start;grid-auto-flow:row dense}
+ body.ui2 #view[data-pg=epargne]>*,body.ui2 #view[data-pg=petales]>*{grid-column:1/-1;margin:0;min-width:0}
+ body.ui2 #view[data-pg=epargne] .home,body.ui2 #view[data-pg=epargne] .home>.stack,body.ui2 #view[data-pg=petales] .home{display:contents}
+ body.ui2 #view[data-pg=epargne]>.monsum{grid-column:span 4;align-self:stretch;align-items:center!important;grid-template-columns:1fr!important}
+ body.ui2 #view[data-pg=epargne]>.monsum .cash{order:-1}
+ body.ui2 #view[data-pg=epargne]>.monsum .big{font-family:Fraunces,var(--disp),serif;font-size:56px;color:#d85a8c}
+ body.ui2 #view[data-pg=epargne]>.bdg{grid-column:span 8}
+ body.ui2 #view[data-pg=epargne]>section.card:nth-of-type(3){grid-column:span 7}
+ body.ui2 #view[data-pg=epargne]>section.card:nth-of-type(4){grid-column:span 5}
+ body.ui2 #view[data-pg=epargne] .home .card{grid-column:span 5}
+ body.ui2 #view[data-pg=petales] .home>section.card:first-child{grid-column:span 7}
+ body.ui2 #view[data-pg=petales] .home>section.card:not(:first-child):not(.sdc){grid-column:span 5}
+ body.ui2 #view[data-pg=petales] .home>.sdc{grid-column:span 5}
+ body.ui2 #view[data-pg=epargne] .card,body.ui2 #view[data-pg=petales] .card{margin:0}
+}
 /* tableau libre */
 .vkboard{position:relative;container-type:inline-size;max-width:1150px;margin:0 auto;min-height:300px}
 .vkboard>.vk{position:absolute;margin:0;width:31%;transition:left .25s,top .25s}
@@ -2663,7 +2740,7 @@ function bmoreHTML(){const pins=bnavPins();return`<div class="bmsheet" id="bmS">
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'home',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
 function render(){try{if(D.settings){migrateRw();migrateChat()}}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=bnavHTML();b2syncUI();if(UI2())requestAnimationFrame(()=>requestAnimationFrame(vkLayout));{const bm=$('#bmS');if(bm)bm.remove()}{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde"><img src="${iconSrc(icon('md-'+m))}" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></span></button>`).join('');
- const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour,discord:vDiscord,capsule:vCapsule,jardin:vJardin,sorties:vSorties,mosaique:vMosaique}[v])();document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));document.querySelectorAll('body>.decobar').forEach(x=>x.remove());{const db=$('#view .decobar');if(db)document.body.appendChild(db)}petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
+ const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour,discord:vDiscord,capsule:vCapsule,jardin:vJardin,sorties:vSorties,mosaique:vMosaique}[v])();document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));$('#view').dataset.pg=v;b2subNav(v);document.querySelectorAll('body>.decobar').forEach(x=>x.remove());{const db=$('#view .decobar');if(db)document.body.appendChild(db)}petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
  after(v)}
 let pendingRender=false;
 function softRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pendingRender=true;return}render();if(openId)renderSheet()}
@@ -4143,7 +4220,7 @@ function heroStats(){const gs=goals(),stars=gs.filter(g=>g.star);const glob=star
 function top3(gs){const pin=ST().homeGoals||[];const a=gs.filter(g=>pin.includes(g.id));const rest=gs.filter(g=>!pin.includes(g.id)&&prog(g)<1).sort((x,y)=>(y.imp||0)-(x.imp||0)||prog(y)-prog(x));return[...a,...rest].slice(0,3)}
 /* ---------- Interface 2 (Bento) ---------- */
 (function(){try{const q=new URLSearchParams(location.search).get('ui2');if(q!=null){localStorage.setItem('vb-ui2',q==='1'?'1':'0');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
-const UI2=()=>{try{return localStorage.getItem('vb-ui2')==='1'}catch(e){return false}};
+const UI2=()=>{try{return localStorage.getItem('vb-ui2')!=='0'}catch(e){return true}};
 const B2MOOD=['#9b86d0','#9cc7ee','#fbe08f','#f5ad62','#e36690'],B2MN=['Fanée','Bof','Ça va','Bien','Épanouie'];
 const B2SP=[['accueil','Aujourd’hui',[]],['objectifs','Objectifs',['board','epargne','focus','petales','jardin','cosplay','revisions','permis','voyage']],['carnet','Carnets',['journal','planning','mosaique','sorties','capsule','contenu','discord','lettre','proches','outfits','carte','vie','bilan','jour']],['etoile','',[]]];
 function b2on(k,r){const s=B2SP.find(x=>x[0]===k);return r===k||(s&&s[2].includes(r))}
@@ -4152,6 +4229,14 @@ function railHTML(){const it=b2items();return it.slice(0,2).join('')+`<button cl
 function bnav2HTML(){const it=b2items();return it.slice(0,2).join('')+`<button class="r2plus" data-act="plus2" aria-label="Ajouter">+</button>`+it.slice(2).join('')}
 function plus2HTML(){const L=[['carnet:fait','Une étoile à ma Voie lactée','etoile-gemme-01'],['planning','Un moment au planning','planning'],['journal','Écrire mon journal','journal'],['focus','Lancer un focus','focus'],['epargne','Mettre de côté','epargne'],['objectifs','Une nouvelle fiche','objectifs']];
  return`<div class="plus2" id="plus2" role="menu">${L.map(([v,t,ic])=>`<a href="#" data-act="plus2go" data-go data-v="${v}" role="menuitem"><img src="img/${ic}.webp" alt="">${t}</a>`).join('')}</div>`}
+function b2subNav(v){document.body.classList.remove('b2hassub');if(!UI2()||v==='carnet')return;const sp=B2SP.find(x=>x[0]===v||x[2].includes(v));if(!sp||sp[0]==='accueil'||sp[0]==='etoile')return;
+ const cs=(()=>{try{return carnetSecs().flatMap(x=>x[3])}catch(e){return[]}})(),fromC=k=>cs.find(x=>x.href==='#'+k);
+ const ic=k=>{const c=fromC(k);if(c)return'img/'+c.img+'.webp';try{return iconSrc(icon(k))}catch(e){return''}};
+ const nm=k=>({objectifs:'Mes fiches',carnet:'Sommaire',board:'Vision board',epargne:'Épargne',focus:'Focus',petales:'Pétales',journal:'Journal',planning:'Planning',revisions:'Révisions',permis:'Permis',bilan:'Mes bilans',jour:'Ma journée',proches:'Mes proches',outfits:'Outfits',lettre:'Lettre à moi',carte:'Carte des rêves',vie:'Vie pratique'})[k]||(fromC(k)||{}).t||k;
+ const base={objectifs:['objectifs','board','epargne','focus','petales','jardin'],carnet:['carnet','journal','planning','mosaique','sorties']}[sp[0]]||[sp[0]];
+ const L=base.includes(v)?base:[...base,v];
+ const h=`<nav class="b2sub" aria-label="${esc(sp[1])}">${L.map(k=>{const im=ic(k);return`<a href="#${k}" class="${k===v?'on':''}">${im?`<img src="${esc(im)}" alt="">`:''}${esc(nm(k))}</a>`}).join('')}</nav>`;
+ const vw=$('#view');if(!vw)return;vw.insertAdjacentHTML('afterbegin',h);document.body.classList.add('b2hassub');const on=vw.querySelector('.b2sub a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}
 function b2syncUI(){const on=UI2();document.body.classList.toggle('ui2',on);document.body.classList.toggle('b2bgfond',on&&b2cfg().bg==='fond');document.body.classList.toggle('b2edit',on&&!!state.b2edit&&route()==='accueil');let w=document.querySelector('.b2wall');if(on){if(!w){w=document.createElement('div');w.className='b2wall';w.setAttribute('aria-hidden','true');document.body.prepend(w)}const b=ST().banner||'gif:cerisier';const src=b.startsWith('gif:')?`bg/banniere-${b.slice(4).replace(/[^a-z-]/g,'')}-mini.jpg`:(D[b]?imgSrc(D[b]):'');if(w.dataset.s!==src){w.dataset.s=src;w.innerHTML=src?`<img src="${esc(src)}" alt="">`:''}
   if(!document.getElementById('b2font')){const l=document.createElement('link');l.id='b2font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500;1,9..144,600&family=Caveat:wght@600&display=swap';document.head.append(l)}
   $('#nav').innerHTML=railHTML();$('#bnav').innerHTML=bnav2HTML()}
@@ -4344,9 +4429,12 @@ function vHomeTab(one){const st=ST(),stars=goals().filter(g=>g.star);
  <div class="stack"><section class="card music">${musicHTML()}</section><section class="card">${petalMini()}</section><section class="card">${universHTML()}<p class="small syncTxt">${esc(syncTxt())}</p></section></div></div>`}
 
 function remToday(r){const d=new Date();if(r.freq==='quotidien')return true;if(r.freq==='hebdo')return d.getDay()===+r.day;if(r.freq==='mensuel')return d.getDate()===+r.day;return false}
+function goalStats(){const all=goals();const st=all.flatMap(g=>g.steps||[]);const sd=st.filter(x=>x.done).length;const avg=all.length?Math.round(all.reduce((a,g)=>a+prog(g),0)/all.length*100):0;const sv=all.reduce((a,g)=>a+saved(g),0),tg=all.reduce((a,g)=>a+target(g),0);const done=all.filter(g=>prog(g)>=1).length;
+ const T=(lab,big,sub,img,pc)=>`<div class="b2st"><span class="lab">${lab}</span><b>${big}</b><span class="small">${sub}</span>${pc!=null?`<i class="b2stb"><i style="width:${Math.min(100,pc)}%"></i></i>`:''}${img?`<img src="${img}" alt="">`:''}</div>`;
+ return`<div class="b2sts">${T('Mes fiches',all.length,done?done+' réussie'+(done>1?'s':'')+' ✦':'une à la fois',iconSrc(icon('objectifs')))}${T('Étapes cochées',sd,'sur '+st.length,'',st.length?sd/st.length*100:0)}${T('Progression',avg+' %','en moyenne','',avg)}${T('Mis de côté',eur(sv),'sur '+eur(tg),iconSrc(icon('liasse')),tg?sv/tg*100:0)}</div>`}
 function vGoals(){const f=state.fil;let gs=goals().filter(g=>(!f.type||g.type===f.type)&&(!f.cat||g.cat===f.cat)&&(!f.q||g.t.toLowerCase().includes(f.q.toLowerCase())));
  const sorts={o:(a,b)=>(b.star-a.star)||(a.o||99)-(b.o||99),imp:(a,b)=>b.imp-a.imp,prog:(a,b)=>prog(b)-prog(a),due:(a,b)=>(a.due||'9').localeCompare(b.due||'9'),budget:(a,b)=>budget(b)-budget(a)};gs.sort(sorts[f.sort]||sorts.o);
- return`<div class="row between page-title"><h2>Toutes mes fiches</h2><div class="row"><a class="chip" href="#jardin">Le jardin de mon année</a><a class="chip" href="#cosplay">🧵 Mes cosplans</a><a class="chip" href="#revisions">📚 Révisions</a><button class="btn" data-act="newgoal">+ Nouvelle fiche</button></div></div>
+ return`<div class="row between page-title"><h2>Toutes mes fiches</h2><div class="row"><a class="chip" href="#jardin">Le jardin de mon année</a><a class="chip" href="#cosplay">🧵 Mes cosplans</a><a class="chip" href="#revisions">📚 Révisions</a><button class="btn" data-act="newgoal">+ Nouvelle fiche</button></div></div>${UI2()?goalStats():''}
  <div class="card" style="margin-bottom:16px"><div class="row"><button class="chip ${!f.type?'on':''}" data-act="ftype" data-v="">Tout</button>${Object.entries(TYPES).map(([k,v])=>`<button class="chip ${f.type===k?'on':''}" data-act="ftype" data-v="${k}">${v}</button>`).join('')}</div>
  <div class="grid2" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><input id="fq" data-fil="q" value="${esc(f.q)}" placeholder="Rechercher…" aria-label="Rechercher"><select data-fil="cat" aria-label="Catégorie"><option value="">Toutes les catégories</option>${Object.entries(CATS).map(([k,[n]])=>`<option value="${k}" ${f.cat===k?'selected':''}>${n}</option>`).join('')}</select><select data-fil="sort" aria-label="Trier">${[['o','Mes 10 objectifs d’abord'],['imp','Importance'],['prog','Progression'],['due','Échéance'],['budget','Budget']].map(([k,v])=>`<option value="${k}" ${f.sort===k?'selected':''}>Trier : ${v}</option>`).join('')}</select></div></div>
  ${gs.length?`<div class="goals">${gs.map(goalCard).join('')}</div>`:`<div class="empty">Aucune fiche ici pour l'instant.</div>`}`}
@@ -4760,7 +4848,7 @@ function vPerso(){const st=ST();const mine=w=>Object.keys(D).filter(k=>/^(loc-)?
  <section class="card"><h3>Ambiance de saison</h3><p class="small muted">Une petite déco qui change avec les saisons sur toute l’app : neige en décembre, cœurs en février, pétales au printemps, feuilles en automne.</p><div class="row">${[['auto','Selon la saison'+(ambSeason()?' · '+AMBN[ambSeason()]:'')],['off','Sans déco']].map(([k,n])=>`<button class="chip ${(st.ambiance||'auto')===k?'on':''}" data-act="amb" data-v="${k}">${n}</button>`).join('')}</div></section><section class="card"><h3>Mon logo</h3><p class="small muted">Le style des cadres du haut : Lumiii, les onglets et le bouton clair/sombre.</p><div class="row" style="margin-top:8px;flex-wrap:wrap">${[['patch','Patch brodé'],['ticket','Étiquette dorée'],['nuage','Nuage'],['libre','Sans cadre']].map(([k,n])=>`<button class="chip ${(st.logoStyle||'patch')===k?'on':''}" data-act="logost" data-v="${k}">${n}</button>`).join('')}</div><label style="margin-top:12px;display:block">Date et heure</label><div class="row" style="margin-top:6px;flex-wrap:wrap">${CLK.map(([k,n])=>`<button class="chip ${(st.clock||'court')===k?'on':''}" data-act="clockf" data-v="${k}">${k==='aucun'||k==='heure'||k==='date'?n:clockTxt(k,new Date()).replace(/<\/?b>/g,'')}</button>`).join('')}</div></section><section class="card"><h3>Icône de l’app</h3><p class="small muted">Sur iPhone et iPad : choisis ton icône, puis ajoute Lumiii à l’écran d’accueil (Safari › Partager › Sur l’écran d’accueil). Pour changer plus tard, supprime l’icône et ajoute-la à nouveau : tes données restent.</p><div class="row" style="margin-top:8px;flex-wrap:wrap;gap:10px">${[1,2,3,4,5].map(i=>`<button class="appic ${appIcon()===i?'on':''}" data-act="appicon" data-v="${i}" aria-label="Icône ${i}"><img src="icons/app-${i}-180.png" alt=""></button>`).join('')}</div></section><section class="card"><h3>Clair ou sombre</h3><div class="row" style="margin-top:8px">${[['clair','Clair'],['auto','Comme mon appareil'],['sombre','Sombre']].map(([k,n])=>`<button class="chip ${(st.mode||'auto')===k?'on':''}" data-act="mode" data-v="${k}">${n}</button>`).join('')}</div>
  <h3 style="margin-top:18px">Ambiance des couleurs</h3><div class="theme-cards" style="margin-top:8px">${Object.keys(THEMES).map(tcard).join('')}</div>
  <label>Police des titres</label><div class="fonts">${Object.entries(TFONTS).filter(([k])=>!HID().includes('font:'+k)||(st.font||'fraunces')===k).map(([k,[f,n]])=>`<button class="fontb ${(st.font||'fraunces')===k?'on':''}" data-act="font" data-v="${k}"><b style="font-family:${f}">Mon année 2027</b><span>${n}</span></button>`).join('')}</div><div class="row" style="margin:10px 0"><button class="chip" data-act="fontadd">+ Importer ma police (.ttf, .otf)</button></div><label>Lettres roses pour les titres</label><div class="row">${[['','Aucune'],['titres','1re lettre des titres'],['gros','Gros titre en lettres'],['tout','Les deux']].map(([k,n])=>`<button class="chip ${(st.lettrine||'')===k?'on':''}" data-act="lettrine" data-v="${k}">${n}</button>`).join('')}</div><label>Police du texte (partout dans l'app)</label><div class="bfonts">${Object.entries(BFONTS).filter(([k])=>!HID().includes('bfont:'+k)||(st.body||'poppins')===k).map(([k,[f,n]])=>`<button class="bfb ${(st.body||'poppins')===k?'on':''}" style="font-family:${f}" data-act="bfont" data-v="${k}"><b>${n}</b><span>Faire un croquis de 10 min, puis réviser le code.</span></button>`).join('')}</div><label>Police manuscrite (petits mots doux)</label><div class="bfonts">${Object.entries(HFONTS).filter(([k])=>!HID().includes('hfont:'+k)||(st.hand||'dancing')===k).map(([k,[f,n]])=>`<button class="bfb ${(st.hand||'dancing')===k?'on':''}" data-act="hfont" data-v="${k}"><span style="font-family:${f};font-size:22px;color:var(--a1)">Une fleur à la fois</span><b style="font-size:11px">${n}</b></button>`).join('')}</div></section>
- <section class="card"><h3>Disposition de l'accueil</h3><div class="lays">${lay.map(([k,n,d])=>`<button class="lay ${(st.layout||'ecran')===k?'on':''}" data-act="layout" data-v="${k}"><i class="lay-${k}"></i><b>${n}</b><span class="small muted">${d}</span></button>`).join('')}</div></section><section class="card"><h3>Nouvelle interface (test)</h3><p class="small muted">Le nouvel accueil en tableau, la barre marron et le bouton +. Ce réglage ne change que cet appareil : tu peux revenir en arrière quand tu veux.</p><button class="btn sm ${UI2()?'':'soft'}" data-act="ui2">${UI2()?'Activée · revenir à l’ancienne':'L’essayer'}</button></section><section class="card"><h3>Ma journée sur un seul écran</h3><p class="small muted">Un écran calme avec juste l’essentiel du jour : tes 3 prochaines choses, tes perles, ton humeur et ta citation. Il ne s’affiche que si tu l’actives : l’app s’ouvre alors dessus, et un bouton « Tout voir » te ramène à l’app complète.</p><button class="btn sm ${st.dayMode?'':'soft'}" data-act="daymode">${st.dayMode?'Activé · le désactiver':'L’activer'}</button></section>
+ <section class="card"><h3>Disposition de l'accueil</h3><div class="lays">${lay.map(([k,n,d])=>`<button class="lay ${(st.layout||'ecran')===k?'on':''}" data-act="layout" data-v="${k}"><i class="lay-${k}"></i><b>${n}</b><span class="small muted">${d}</span></button>`).join('')}</div></section><section class="card"><h3>Interface</h3><p class="small muted">La nouvelle interface est là par défaut. Tu peux revenir à l’ancienne sur cet appareil si tu préfères, et revenir quand tu veux.</p><button class="btn sm ${UI2()?'':'soft'}" data-act="ui2">${UI2()?'Revenir à l’ancienne':'Remettre la nouvelle'}</button></section><section class="card"><h3>Ma journée sur un seul écran</h3><p class="small muted">Un écran calme avec juste l’essentiel du jour : tes 3 prochaines choses, tes perles, ton humeur et ta citation. Il ne s’affiche que si tu l’actives : l’app s’ouvre alors dessus, et un bouton « Tout voir » te ramène à l’app complète.</p><button class="btn sm ${st.dayMode?'':'soft'}" data-act="daymode">${st.dayMode?'Activé · le désactiver':'L’activer'}</button></section>
  ${styleSec}${tabNamesSec()}${iconsSec}${triSec()}<section class="card"><h3>Fond d'écran sur téléphone</h3>${wallThumbs('tel')}
  <h3 style="margin-top:18px">Fond d'écran sur ordi et tablette</h3><p class="small muted">Les motifs se répètent pour rester nets sur grand écran.</p>${wallThumbs('ordi')}
  <div class="row" style="margin-top:14px"><button class="chip ${st.wallRandom?'on':''}" data-act="wallrand">Un fond au hasard à chaque ouverture</button></div>
