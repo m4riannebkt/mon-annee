@@ -1654,7 +1654,8 @@ body.stkdrag .decobar{opacity:.12;pointer-events:none;transform:translateX(-50%)
 /* ---------- Interface 2 (Bento) : activée par ?ui2=1, réglage local à l'appareil ---------- */
 body.ui2 #wall{display:none}
 .b2wall{display:none}
-body.ui2 .b2wall{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#3a3f6a}
+html:has(body.ui2){background-color:#5b4762}
+body.ui2 .b2wall{display:block;position:fixed;top:0;left:0;right:0;bottom:auto;height:max(100lvh,var(--appH,100vh));min-height:100vh;z-index:-1;overflow:hidden;pointer-events:none;background:#3a3f6a}
 body.ui2 .b2wall img{position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(60px) saturate(1.2);transform:scale(1.15)}
 body.ui2 .b2wall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,48,90,.08),rgba(60,40,70,.35))}
 .b2g{--cr:rgba(253,248,244,.8);--ink2:#3a2a2e;--mu:#8a7377;--rs:#e46f99;--dp:#3b2328}
@@ -1868,7 +1869,7 @@ body.ui2 main.b2bounce{animation:b2bnc .35s cubic-bezier(.3,1.6,.5,1)}
 .vk-lbl{position:absolute;transform:rotate(var(--r));background:var(--lc);color:#fff;font:600 20px Caveat,var(--hand),cursive;padding:2px 12px;border-radius:4px;box-shadow:0 4px 8px -3px rgba(0,0,0,.35);white-space:nowrap;z-index:3;touch-action:none;user-select:none}
 .vk.ed [data-vkd]{cursor:grab;outline:2px dashed rgba(228,111,153,.0)}
 .vk.ed [data-vkd].sel{outline:2px dashed #e46f99;outline-offset:3px}
-.vk-bar{display:flex;gap:6px;justify-content:center;margin-top:10px;opacity:.85}
+.vk-bar{display:flex;gap:5px;justify-content:center;margin-top:8px;opacity:.85;flex-wrap:wrap}@container (max-width:640px){.vk-bar .vk-b{padding:5px 9px;font-size:11px}.vk.sz-s .vk-bar [data-act=vkstory]{display:none}}
 .vk-b{border:0;border-radius:14px;padding:7px 13px;background:rgba(255,255,255,.85);color:#3b2328;font:500 12.5px Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
 .vk-b.on{background:#3b2328;color:#fff}
 .vk-b:active{transform:scale(.95)}
@@ -1887,6 +1888,29 @@ body.ui2 main.b2bounce{animation:b2bnc .35s cubic-bezier(.3,1.6,.5,1)}
 .vkc-box p{margin:0 0 10px;font:600 22px Caveat,var(--hand),cursive;color:#e46f99}
 .vkc-box canvas{max-width:100%;border-radius:12px;touch-action:none;cursor:crosshair;display:block;margin:0 auto}
 .vk.develop .vk-ph img{animation:develop 4s ease-out}
+
+/* tableau libre */
+.vkboard{position:relative;container-type:inline-size;max-width:1150px;margin:0 auto;min-height:300px}
+.vkboard>.vk{position:absolute;margin:0;width:31%;transition:left .25s,top .25s}
+.vkboard>.vk.sz-s{width:23%}.vkboard>.vk.sz-l{width:47%}
+@container (max-width:640px){.vkboard>.vk{width:47%}.vkboard>.vk.sz-s{width:31%}.vkboard>.vk.sz-l{width:96%}}
+.vkboard>.vk .vk-in{transform:rotate(var(--rot,0deg))}
+.vkboard>.vk .vk-in.tilt{transform:none}
+.vkboard>.vk.ed{z-index:50!important}
+.vkboard.arr>.vk{cursor:grab;touch-action:none}
+.vkboard.arr>.vk .vk-in{outline:2px dashed rgba(228,111,153,.8);outline-offset:4px}
+.vkboard>.vk.drag{transition:none;cursor:grabbing}.vkboard>.vk.drag .vk-in{box-shadow:0 30px 50px -18px rgba(40,20,40,.6)}
+.vk.sz-s .vk-t{font-size:20px}.vk.sz-s .vk-in{padding:10px 10px 14px}.vk.sz-s .vk-n,.vk.sz-s .vk-strip{display:none}
+.vk-arr{display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px;background:rgba(59,35,40,.88);border-radius:14px;padding:5px 8px}
+.vk-arr span{color:#f3d9e1;font:600 10.5px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 2px 0 6px}
+.vk-arr button{border:0;border-radius:9px;min-width:28px;height:28px;background:rgba(255,255,255,.15);color:#fff;font:600 12px Poppins,sans-serif;cursor:pointer}
+.vk-arr button.on{background:#f3b6cb;color:#3b2328}
+.vk-fr{position:relative}.vk-fr figure{margin:0;transform:none}.vk-fr img{max-width:100%}
+.vk-frs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;max-height:220px;overflow:auto}
+.vk-frs button{border:2px solid transparent;background:#f6ece8;border-radius:12px;padding:5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10.5px Poppins,sans-serif;color:#3a2a2e}
+.vk-frs button.on{border-color:#3b2328}
+.vk-frs img,.vk-fr0{width:100%;aspect-ratio:1;object-fit:contain;display:block}.vk-fr0{background:#fff;border-radius:6px;box-shadow:inset 0 0 0 6px #f6ece8}
+.vk-frs span{line-height:1.1;text-align:center}
 
 </style>
 </head>
@@ -2616,7 +2640,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='bmS')e.target.
 function bmoreHTML(){const pins=bnavPins();return`<div class="bmsheet" id="bmS"><div class="bmin"><div class="row between"><b>Tous mes onglets</b><button class="chip" data-act="bmclose">Fermer</button></div><div class="bmgrid">${VIEWS.map(([k,t])=>`<div class="bmit"><a href="#${k}" data-act="bmclose"><img src="${iconSrc(icon(k))}" alt=""><small>${esc(t)}</small></a>${k==='accueil'?'':`<button class="bmpin ${pins.includes(k)?'on':''}" data-act="bmpin" data-v="${k}" title="Épingler dans la barre">📌</button>`}</div>`).join('')}</div><p class="small muted">📌 = dans ta barre du bas (4 max, en plus d’Accueil).</p></div></div>`}
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'home',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
-function render(){try{if(D.settings){migrateRw();migrateChat()}}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=bnavHTML();b2syncUI();{const bm=$('#bmS');if(bm)bm.remove()}{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde"><img src="${iconSrc(icon('md-'+m))}" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></span></button>`).join('');
+function render(){try{if(D.settings){migrateRw();migrateChat()}}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=bnavHTML();b2syncUI();if(UI2())requestAnimationFrame(()=>requestAnimationFrame(vkLayout));{const bm=$('#bmS');if(bm)bm.remove()}{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde"><img src="${iconSrc(icon('md-'+m))}" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></span></button>`).join('');
  const v=route();$('#view').innerHTML=({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour,discord:vDiscord,capsule:vCapsule,jardin:vJardin,sorties:vSorties,mosaique:vMosaique}[v])();document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));document.querySelectorAll('body>.decobar').forEach(x=>x.remove());{const db=$('#view .decobar');if(db)document.body.appendChild(db)}petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
  after(v)}
 let pendingRender=false;
@@ -4138,25 +4162,26 @@ function vkPx(kind,col){if(!kind)return'';const W=40,H=50;let r='';const c2=kind
  return`<svg class="vk-px" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 function vkDood(col){return`<svg class="vk-dood" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 20 2, 34 22, 50 8 S 80 4, 96 16" fill="none" stroke="${col}" stroke-width=".9" stroke-dasharray="2 2.2" stroke-linecap="round"/><path d="M8 92 q 10 -12 22 -2 t 24 0" fill="none" stroke="${col}" stroke-width=".9" stroke-dasharray="1.6 2" stroke-linecap="round"/><path d="M86 86 l3 -6 l3 6 l-6 -4 h6 z" fill="none" stroke="${col}" stroke-width=".7" stroke-dasharray="1 1.2"/></svg>`}
 function vkCard(f){const S=vkSt(f),ed=state.vkEd===f.k,dark=['#3b2328','#1f2a4a'].includes(S.pc);const imgs=(f.imgs||[]).filter(x=>safeImg(x));
- return`<article class="vk pat-${esc(S.pat)} ${dark?'dk':''} ${ed?'ed':''} ${state.newFait===f.k?'develop':''}" style="--pc:${esc(S.pc)};--tc:${esc(S.tc)}" data-fk="${f.k}" data-ctx="fait:${f.k}">
+ const P=f.pos;return`<article class="vk pat-${esc(S.pat)} sz-${esc(f.sz||'m')} ${dark?'dk':''} ${ed?'ed':''} ${P?'placed':''} ${state.newFait===f.k?'develop':''}" style="--pc:${esc(S.pc)};--tc:${esc(S.tc)};--rot:${+f.rot||0}deg;${P?`left:${+P.x}%;top:calc(${+P.y} * 1cqw);z-index:${+P.z||1};`:''}" data-fk="${f.k}" data-ctx="fait:${f.k}">
  <div class="vk-in">${S.dood?vkDood(S.tc):''}
-  ${safeImg(f.img)?`<div class="vk-ph"><img src="${safeImg(f.img)}" alt="${esc(f.t)}" loading="lazy">${vkPx(S.px,S.tc==='#ffffff'?'#e46f99':S.tc)}</div>`:''}
+  ${safeImg(f.img)?(S.fr&&FRAMES[S.fr]?`<div class="vk-fr">${framed(safeImg(f.img),f.t,'',S.fr)}</div>`:`<div class="vk-ph"><img src="${safeImg(f.img)}" alt="${esc(f.t)}" loading="lazy">${vkPx(S.px,S.tc==='#ffffff'?'#e46f99':S.tc)}</div>`):''}
   ${imgs.length?`<div class="vk-strip">${imgs.map(x=>`<img src="${safeImg(x)}" alt="" loading="lazy">`).join('')}</div>`:''}
   <h3 class="vk-t">${esc(f.t||'Une victoire')}</h3><time class="vk-d">${esc(fdate(f.d))}${f.g&&gById(f.g)?' · '+esc(gById(f.g).t):''}</time>
   ${f.txt?`<p class="vk-n">${esc(f.txt)}</p>`:''}
   ${(S.stk||[]).map((s,i)=>vkSrc(s.s)?`<img class="vk-stk" data-vkd="stk" data-i="${i}" src="${vkSrc(s.s)}" alt="" style="left:${+s.x||70}%;top:${+s.y||8}%;width:${+s.w||22}%;--r:${+s.r||0}deg">`:'').join('')}
   ${(S.lbl||[]).map((l,i)=>`<span class="vk-lbl" data-vkd="lbl" data-i="${i}" style="left:${+l.x||8}%;top:${+l.y||60}%;--r:${+l.r||-4}deg;--lc:${esc(l.c||'#e46f99')}">${esc(l.t)}</span>`).join('')}
  </div>
- <div class="vk-bar"><button class="vk-b" data-act="vked" data-k="${f.k}">${ed?'Fermer':'Modifier'}</button><button class="vk-b" data-act="vkstory" data-k="${f.k}">Story</button><button class="vk-b" data-act="faitdel" data-k="${f.k}" aria-label="Supprimer">Supprimer</button></div>
+ ${state.vkArr?`<div class="vk-arr"><span>Taille</span>${[['s','S'],['m','M'],['l','L']].map(([k,n])=>`<button class="${(f.sz||'m')===k?'on':''}" data-act="vksz2" data-k="${f.k}" data-v="${k}">${n}</button>`).join('')}<span>Pencher</span><button data-act="vkrot2" data-k="${f.k}" data-v="-4">‹</button><button data-act="vkrot2" data-k="${f.k}" data-v="4">›</button></div>`:''}<div class="vk-bar"><button class="vk-b" data-act="vked" data-k="${f.k}">${ed?'Fermer':'Modifier'}</button><button class="vk-b" data-act="vkstory" data-k="${f.k}">Story</button></div>
  ${ed?vkEditor(f,S):''}</article>`}
 function vkEditor(f,S){const t=state.vkTab||'style';const tab=(k,n)=>`<button class="${t===k?'on':''}" data-act="vktab" data-v="${k}">${n}</button>`;
  let body='';
  if(t==='note')body=`<label>Titre</label><input data-vkf="t" value="${esc(f.t||'')}"><label>Ce que j’en pense</label><textarea data-vkf="txt" rows="3">${esc(f.txt||'')}</textarea>`;
- if(t==='reg')body=`<label>Date</label><input type="date" data-vkf="d" value="${esc(f.d||TODAY())}"><label>Pour</label><select data-vkf="g"><option value="">Juste pour moi</option>${goals().map(g=>`<option value="${g.id}" ${f.g===g.id?'selected':''}>${esc(g.t)}</option>`).join('')}</select><div class="vk-row"><button class="vk-b" data-act="faitedit" data-k="${f.k}">Changer les photos</button></div>`;
+ if(t==='reg')body=`<label>Date</label><input type="date" data-vkf="d" value="${esc(f.d||TODAY())}"><label>Pour</label><select data-vkf="g"><option value="">Juste pour moi</option>${goals().map(g=>`<option value="${g.id}" ${f.g===g.id?'selected':''}>${esc(g.t)}</option>`).join('')}</select><div class="vk-row"><button class="vk-b" data-act="faitedit" data-k="${f.k}">Changer les photos</button><button class="vk-b" data-act="faitdel" data-k="${f.k}">Supprimer cette étoile</button></div>`;
  if(t==='style')body=`<label>Papier</label><div class="vk-sw">${VKPAP.map(([c,n])=>`<button class="${S.pc===c?'on':''}" style="background:${c}" data-act="vkst" data-p="pc" data-v="${c}" title="${n}" aria-label="${n}"></button>`).join('')}</div>
   <label>Motif</label><div class="vk-op">${VKPAT.map(([k,n])=>`<button class="${S.pat===k?'on':''}" data-act="vkst" data-p="pat" data-v="${k}">${n}</button>`).join('')}</div>
   <label>Couleur du texte</label><div class="vk-sw">${VKTC.map(c=>`<button class="${S.tc===c?'on':''}" style="background:${c}" data-act="vkst" data-p="tc" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>
-  <label>Cadre pixel sur la photo</label><div class="vk-op">${VKPX.map(([k,n])=>`<button class="${S.px===k?'on':''}" data-act="vkst" data-p="px" data-v="${k}">${n}</button>`).join('')}</div>
+  <label>Cadre de la photo</label><div class="vk-frs"><button class="${!S.fr?'on':''}" data-act="vkst" data-p="fr" data-v=""><i class="vk-fr0"></i><span>Papier blanc</span></button>${Object.entries(FRNAMES).filter(([k])=>FRAMES[k]&&!HID().includes('frame:'+k)).map(([k,n])=>`<button class="${S.fr===k?'on':''}" data-act="vkst" data-p="fr" data-v="${k}"><img src="img/${k==='fiche'?'note':'cadre-'+k}.webp" alt="" loading="lazy"><span>${esc(n)}</span></button>`).join('')}</div>
+  <label>Cadre pixel (avec papier blanc)</label><div class="vk-op">${VKPX.map(([k,n])=>`<button class="${S.px===k?'on':''}" data-act="vkst" data-p="px" data-v="${k}">${n}</button>`).join('')}</div>
   <label>Gribouillis en pointillés</label><div class="vk-op"><button class="${S.dood?'on':''}" data-act="vkst" data-p="dood" data-v="1">Oui</button><button class="${!S.dood?'on':''}" data-act="vkst" data-p="dood" data-v="0">Non</button></div>`;
  if(t==='stk')body=`<p class="vk-tip">Glisse les stickers et les étiquettes sur la carte pour les placer. Touche-en un puis « Retirer » pour l’enlever.</p>
   <div class="vk-row"><button class="vk-b on" data-act="vkcut" data-k="${f.k}">Découper un sticker dans une photo</button></div>
@@ -4165,9 +4190,22 @@ function vkEditor(f,S){const t=state.vkTab||'style';const tab=(k,n)=>`<button cl
   ${state.vkSel?`<div class="vk-row"><button class="vk-b" data-act="vkrot" data-v="-12">Tourner ‹</button><button class="vk-b" data-act="vkrot" data-v="12">Tourner ›</button>${state.vkSel[0]==='stk'?`<button class="vk-b" data-act="vksz" data-v="-4">Plus petit</button><button class="vk-b" data-act="vksz" data-v="4">Plus grand</button>`:''}<button class="vk-b" data-act="vkrm">Retirer</button></div>`:''}`;
  return`<div class="vk-ed"><div class="vk-tabs">${tab('note','Note')}${tab('reg','Réglages')}${tab('style','Style')}${tab('stk','Stickers')}</div><div class="vk-body">${body}</div></div>`}
 function vkWallHTML(head,faits){const n=faits.length;
- return head+`<div class="vkhead"><div><span class="vks">${n} étoile${n>1?'s':''} · chaque victoire en est une</span></div><button class="btn" data-act="vknew">${state.vkNew||state.editFait?'Fermer':'+ Ajouter une étoile'}</button></div>
+ return head+`<div class="vkhead"><div style="margin-right:auto"><span class="vks">${n} étoile${n>1?'s':''} · chaque victoire en est une</span></div>${n?`<button class="btn ${state.vkArr?'':'ghost'}" data-act="vkarr">${state.vkArr?'Terminé':'Ranger mes étoiles'}</button>`:''}${state.vkArr?'<span class="vks" style="font-size:18px">Glisse tes cartes où tu veux</span>':''}<button class="btn" data-act="vknew">${state.vkNew||state.editFait?'Fermer':'+ Ajouter une étoile'}</button></div>
  ${state.vkNew||state.editFait?`<div class="vkform">${faitFormHTML()}</div>`:''}
- ${n?`<div class="vkwall">${faits.map(vkCard).join('')}</div>`:`<div class="empty">Poste ici ce que tu as fait : un dessin, un cosplay, un plat, une vidéo… Chaque victoire devient une jolie carte.</div>`}${frPicker()}`}
+ ${n?`<div class="vkboard ${state.vkArr?'arr':''}" id="vkboard">${faits.map(vkCard).join('')}</div>`:`<div class="empty">Poste ici ce que tu as fait : un dessin, un cosplay, un plat, une vidéo… Chaque victoire devient une jolie carte.</div>`}${frPicker()}`}
+
+/* tableau libre de la Voie lactée */
+function vkLayout(){const B=document.getElementById('vkboard');if(!B)return;const W=B.clientWidth||1;const cards=[...B.querySelectorAll(':scope>.vk')];const cols=W>=640?3:2;const colH=Array(cols).fill(0);const gap=W*.025;
+ let maxB=0;cards.forEach(c=>{if(c.classList.contains('placed')){maxB=Math.max(maxB,c.offsetTop+c.offsetHeight)}});
+ cards.forEach(c=>{if(c.classList.contains('placed'))return;const span=c.classList.contains('sz-l')?Math.min(2,cols):1;let best=0,bh=1e9;for(let i=0;i<=cols-span;i++){const h=Math.max(...colH.slice(i,i+span));if(h<bh){bh=h;best=i}}
+  const top=Math.max(bh,0)+(bh?gap:0);c.style.left=(best*100/cols+1)+'%';c.style.top=(top+(maxB&&!bh?0:0))+'px';const bot=top+c.offsetHeight;for(let i=best;i<best+span;i++)colH[i]=bot;maxB=Math.max(maxB,bot)});
+ B.style.height=(maxB+60)+'px'}
+addEventListener('resize',()=>{if(UI2())vkLayout()});
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#vkboard'))requestAnimationFrame(vkLayout)},true);
+{let mv=null;document.addEventListener('pointerdown',e=>{const c=e.target.closest('#vkboard.arr>.vk');if(!c||e.target.closest('button,input,select,textarea,.vk-ed'))return;e.preventDefault();const B=c.parentElement;mv={c,B,sx:e.clientX,sy:e.clientY,l:c.offsetLeft,t:c.offsetTop,moved:false};c.classList.add('drag');c.style.zIndex=999;c.setPointerCapture&&c.setPointerCapture(e.pointerId)});
+ document.addEventListener('pointermove',e=>{if(!mv)return;const dx=e.clientX-mv.sx,dy=e.clientY-mv.sy;if(Math.abs(dx)+Math.abs(dy)>3)mv.moved=true;const W=mv.B.clientWidth;const l=Math.max(-W*.05,Math.min(W-mv.c.offsetWidth*.5,mv.l+dx)),t=Math.max(0,mv.t+dy);mv.c.style.left=l+'px';mv.c.style.top=t+'px';const need=t+mv.c.offsetHeight+60;if(need>mv.B.clientHeight)mv.B.style.height=need+'px'});
+ document.addEventListener('pointerup',()=>{if(!mv)return;const m=mv;mv=null;m.c.classList.remove('drag');if(!m.moved){m.c.style.zIndex='';return}const W=m.B.clientWidth||1;const z=Math.round(Date.now()/1000)%1e8;
+  [...m.B.querySelectorAll(':scope>.vk')].forEach(c=>{const k=c.dataset.fk;if(!k||!D[k])return;const P={x:+(c.offsetLeft/W*100).toFixed(2),y:+(c.offsetTop/W*100).toFixed(2),z:c===m.c?z:((D[k].pos&&D[k].pos.z)||1)};const o=D[k].pos||{};if(c!==m.c&&o.x===P.x&&o.y===P.y)return;upd(k,f=>f.pos=P)});render()})}
 function vkSave(k,fn){upd(k,f=>{const S=vkSt(f);fn(S);S.stk=(S.stk||[]).slice(0,12);S.lbl=(S.lbl||[]).slice(0,8);f.st=S})}
 /* tilt 3D */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.vk:not(.ed) .vk-in');if(!c||!UI2())return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*12).toFixed(2)}deg)`;c.style.setProperty('--gx',((x+.5)*100).toFixed(0)+'%');c.style.setProperty('--gy',((y+.5)*100).toFixed(0)+'%');c.classList.add('tilt')},{passive:true});
@@ -4907,6 +4945,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'vknew':if(state.vkNew||state.editFait){state.vkNew=false;state.editFait=null;state.faitImg='';state.faitImgs=[]}else state.vkNew=true;render();break;
  case'vked':{const k=b.dataset.k;state.vkEd=state.vkEd===k?null:k;state.vkSel=null;render();break}
  case'vktab':state.vkTab=b.dataset.v;render();break;
+ case'vkarr':state.vkArr=!state.vkArr;state.vkEd=null;render();break;
+ case'vksz2':{const k=b.dataset.k;upd(k,f=>f.sz=b.dataset.v);render();break}
+ case'vkrot2':{const k=b.dataset.k;upd(k,f=>f.rot=Math.max(-20,Math.min(20,(+f.rot||0)+(+b.dataset.v))));render();break}
  case'vkst':{const p=b.dataset.p;let v=b.dataset.v;if(p==='dood')v=v==='1';vkSave(state.vkEd,S=>S[p]=v);render();break}
  case'vkadd':vkSave(state.vkEd,S=>S.stk.push({id:uid(),s:b.dataset.v,x:60+Math.random()*20,y:4+Math.random()*20,w:20,r:Math.round(Math.random()*30-15)}));render();break;
  case'vklbl':{const t=($('#vklbl').value||'').trim().slice(0,40);if(!t)break;const cs=['#e46f99','#8fb37a','#7ea6d8','#c9a0e0','#f0a35e'];vkSave(state.vkEd,S=>S.lbl.push({id:uid(),t,x:8,y:58,r:-4,c:cs[S.lbl.length%cs.length]}));render();break}
