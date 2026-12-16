@@ -2815,7 +2815,7 @@ function defaults(){return{gardenBg:'w:jardin-pre',mode:'auto',layout:'ecran',wa
  saveRem:{on:false,day:5,h:'19:00'}}}
 
 /* ---------- état + stockage (appareil + Firebase) ---------- */
-let D={},SEEDED=false;
+let D={},SEEDED=false;const DIAG0=/[?&]diag=1/.test(location.search);
 const ST=()=>Object.assign(defaults(),D.settings);
 const goals=()=>Object.keys(D).filter(k=>k.startsWith('g-')&&D[k]&&!D[k].arch).map(k=>D[k]).sort((a,b)=>(a.o||99)-(b.o||99));
 const gById=id=>D['g-'+id];
@@ -4704,7 +4704,7 @@ function asMood(n){const neg=/\bpas (tres |trop )?(bien|top|ouf)\b/.test(n);let 
  if(v==null)return null;const k='j-'+TODAY();D[k]=D[k]||{};upd(k,j=>j.mood=v);
  return['Oh… je suis là. Prends soin de toi aujourd’hui, une seule petite chose suffit.','Journée un peu bof, c’est noté. On y va doucement.','Ça va, c’est noté ✿','Bien, j’adore ! C’est noté.','Épanouie, ça fait trop plaisir ! C’est noté ✦'][v]}
 function asGoalByName(n){const gs=goals();let best=null,sc=0;gs.forEach(g=>{const w=asNorm(g.t).split(' ').filter(x=>x.length>3);const s=w.filter(x=>n.includes(x)).length;if(s>sc){sc=s;best=g}});return best}
-function asRun(orig){const raw=String(orig||'').trim();if(!raw)return;AS.last=raw;let n=asNums(asNorm(raw)).replace(/^(lumi|maomao|dis|hey|ok)[ ,]+/,'');
+function asRun(orig){const raw=String(orig||'').trim();if(!raw)return;if(/^(mesure|diagnostic|fluidit)/i.test(raw)){setTimeout(lumDiag,300);return}AS.last=raw;let n=asNums(asNorm(raw)).replace(/^(lumi|maomao|dis|hey|ok)[ ,]+/,'');
  const say=x=>{asSay(x);return true};AS.card='';
  if(AS.jr)return asJrAnswer(raw),true;
  if(/^(?:lumi[ ,]+)?(retiens|souviens[- ]toi|n'oublie pas|rappelle[- ]toi|garde en tete|memorise)\b/.test(n)){const r=asMemAdd(raw);if(r)return say(r)}
@@ -6686,6 +6686,23 @@ function ovMenage(){const h=pgHidden(),v=pgVisits(),sug=pgSuggest();const days=v
  <p class="small muted" style="margin-top:10px">${days?`Je compte les visites sur cet appareil depuis ${days} jour${days>1?'s':''}. `:''}Dans trois semaines, je te dirai lesquelles tu n’ouvres jamais.</p><button class="btn ghost" data-act="ovclose">C’est rangé</button>`}
 /* ---------- v167 : mouvement (19 principes UX & animation) ---------- */
 const MO={pt:null,el:null,r:'',tile:null};
+const RST={n:0,ms:0,max:0,log:[]};try{const _r=render;render=function(){const t=performance.now();try{return _r.apply(this,arguments)}finally{const d=performance.now()-t;RST.n++;RST.ms+=d;RST.max=Math.max(RST.max,d);RST.log.push([Date.now(),d]);if(RST.log.length>200)RST.log.shift()}}}catch(e){}
+async function lumDiag(){const out=[];const add=(k,v)=>out.push(k+' : '+v);
+ add('Version',(typeof BOOT_V!=='undefined'&&BOOT_V||'?').replace('mon-annee-2027-',''));add('Navigateur',navigator.userAgent.replace(/\(KHTML.*?\)/,'').slice(0,140));add('Écran',innerWidth+'×'+innerHeight+' @'+devicePixelRatio+'x');add('Mode léger',LITE()?'oui':'non');
+ let lt=[];try{new PerformanceObserver(l=>l.getEntries().forEach(e=>lt.push(e.duration))).observe({entryTypes:['longtask']})}catch(e){}
+ const n0=RST.n,m0=RST.ms;const fr=[];let last=performance.now();await new Promise(r=>{const f=t=>{fr.push(t-last);last=t;if(fr.length<180)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
+ fr.shift();fr.sort((a,b)=>a-b);const med=fr[fr.length>>1];add('Images/seconde (repos)',Math.round(1000/med)+' (pire image '+Math.round(fr[fr.length-1])+' ms)');
+ add('Rendus pendant le test',(RST.n-n0)+' ('+(RST.n-n0?((RST.ms-m0)/(RST.n-n0)).toFixed(0):0)+' ms chacun)');add('Rendu le plus long',RST.max.toFixed(0)+' ms · moyenne '+(RST.n?(RST.ms/RST.n).toFixed(0):0)+' ms sur '+RST.n);
+ add('Tâches longues',lt.length+' ('+Math.round(lt.reduce((a,b)=>a+b,0))+' ms)');
+ const ks=Object.keys(D);let tot=0;const big=[];for(const k of ks){let z=0;try{z=JSON.stringify(D[k]).length}catch(e){}tot+=z;big.push([k.replace(/-[a-z0-9]{6,}$/,'-…'),z])}big.sort((a,b)=>b[1]-a[1]);
+ add('Données',ks.length+' éléments, '+(tot/1048576).toFixed(1)+' Mo');add('Plus gros',big.slice(0,6).map(([k,z])=>k+' '+(z/1024).toFixed(0)+'k').join(', '));
+ add('Page',document.getElementsByTagName('*').length+' éléments, '+document.images.length+' images, '+[...document.querySelectorAll('video')].filter(v=>!v.paused).length+' vidéo(s) en lecture');
+ add('Animations en cours',document.getAnimations().length);
+ try{add('Dernière erreur',localStorage.getItem('vb-lasterr')||'aucune')}catch(e){}
+ const txt=out.join('\n');let w=document.getElementById('diagOv');if(w)w.remove();w=document.createElement('div');w.id='diagOv';w.style.cssText='position:fixed;inset:auto 16px 16px auto;z-index:99999;max-width:min(560px,92vw);background:#fffaf5;color:#3b2328;border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4);font:13px/1.45 Poppins,system-ui;white-space:pre-wrap';
+ w.innerHTML='<b style="font-size:15px">Mesure de fluidité</b><br><br>'+esc(txt)+'<div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm" id="diagCp">Copier</button><button class="btn sm ghost" id="diagX">Fermer</button></div>';document.body.append(w);
+ w.querySelector('#diagX').onclick=()=>w.remove();w.querySelector('#diagCp').onclick=()=>{try{navigator.clipboard.writeText(txt);toast('Copié ✦')}catch(e){}};return txt}
+if(DIAG0)setTimeout(lumDiag,6000);window.lumDiag=lumDiag;
 let __errT=0;['error','unhandledrejection'].forEach(k=>addEventListener(k,ev=>{try{const m=String((ev.error&&ev.error.message)||ev.message||(ev.reason&&(ev.reason.message||ev.reason))||'').slice(0,140);if(!m||/ResizeObserver|Script error|AbortError|NotAllowedError|play\(\)/i.test(m))return;localStorage.setItem('vb-lasterr',new Date().toLocaleString('fr-FR')+' · '+m);if(Date.now()-__errT>60000){__errT=Date.now();typeof toast==='function'&&toast('Petit souci : '+m.slice(0,80))}}catch(e){}}));
 function LITE(){try{const l=(ST().lite)||'auto';return l==='on'||(l==='auto'&&matchMedia('(hover:hover) and (pointer:fine)').matches)}catch(e){return false}}
 const moRM=()=>{try{return LITE()||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
