@@ -3055,17 +3055,44 @@ function wpLines(o){const st=ST();
 function ldImg(src){return new Promise(res=>{if(!src)return res(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
 function wrapTxt(c,t,maxW){const w=String(t).split(' '),out=[];let l='';w.forEach(x=>{const tt=l?l+' '+x:x;if(c.measureText(tt).width>maxW&&l){out.push(l);l=x}else l=tt});if(l)out.push(l);return out}
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function wpOpts(){const s=ST();return Object.assign({bg:s.wallTel&&s.wallTel!=='uni'?s.wallTel:'tel-pois',mode:'jour',pos:'bas',card:'verre',word:'Fleurir',col:'auto',font:'',size:'m',rot:false,stk:[]},s.wp||{},state.wp||{})}
+function wpOpts(){const s=ST();return Object.assign({bg:s.wallTel&&s.wallTel!=='uni'?s.wallTel:'tel-pois',style:'polaroid',deco:true,mode:'jour',pos:'bas',card:'verre',word:'Fleurir',col:'auto',font:'',size:'m',rot:false,stk:[]},s.wp||{},state.wp||{})}
 function wpSet(p){state.wp=null;setS(x=>{x.wp=Object.assign({},x.wp||{},p)})}
 const wpMine=()=>Object.keys(D).filter(k=>/^(loc-)?img-/.test(k)&&D[k]&&D[k].kind==='tel').sort((a,b)=>(D[a].at||0)-(D[b].at||0));
 function wpBgOf(o){const m=wpMine();if(o.rot&&m.length)return m[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%m.length];return o.bg}
 const WPCOLS=[['auto','Auto'],['#ffffff','Blanc'],['#fff4e6','Crème'],['#f6b3cc','Rose'],['#3b2328','Marron'],['#2d3557','Nuit'],['#e8c46a','Doré']];
 const WPCARDS=[['verre','Verre flouté'],['creme','Carte crème'],['aucune','Sans carte']];
 const WP_STK=()=>STKSETS.filter(x=>Array.isArray(x[2])).map(x=>[x[0],x[1],x[2]]);
+const WPSTYLES=[['polaroid','Polaroid'],['nuit','Nuit étoilée'],['carnet','Page de carnet'],['simple','Simple']];
+const WPDECO={polaroid:[['etoile-irisee-02',78,29,19,14],['fleur-03',16,64,16,-12],['strass-03',13,30.5,7,0]],nuit:[['etoile-irisee-01',86,57.5,11,10],['etoile-or',13.7,58.7,7,-10],['strass-05',90,94.5,4.6,0],['strass-09',9,95.3,4,0],['etoile-irisee-05',51.6,54.3,6.6,0]],carnet:[['fleur-05',83,57.5,24,18],['papillon-rose',19,57.5,18,-14],['seal',81,92.5,15,0],['etoile-peinte-03',20,92.5,10,-8]]};
+function wpDay(){const d=TODAY();const ev=events(d.slice(0,7)).filter(e=>e.d===d&&e.t&&!e.done).sort((a,b)=>a.t.localeCompare(b.t)).slice(0,4).map(e=>[e.t.replace(':00','h').replace(':','h'),e.title]);let step='';for(const g of goals().filter(g=>g.star)){const x=(g.steps||[]).find(y=>!y.done);if(x){step=x.t;break}}return{ev,step,day:new Date().toLocaleDateString('fr-FR',{weekday:'long'})}}
+async function wpStyled(c,o,img,W,H,F){const X=v=>v*3;const day=wpDay();const st=ST();const hand=(HFONTS[st.hand]||HFONTS.dancing)[0];const disp=(TFONTS[o.font]||TFONTS.fraunces)[0];const body=(BFONTS[st.body]||BFONTS.poppins)[0];
+ const cover=(x,y,w,h,fy)=>{if(!img){c.fillStyle='#f6d6e0';c.fillRect(x,y,w,h);return}const k=Math.max(w/img.width,h/img.height);const sw=w/k,sh=h/k;c.drawImage(img,(img.width-sw)/2,(img.height-sh)*(fy==null?.5:fy),sw,sh,x,y,w,h)};
+ const col=o.col&&o.col!=='auto'?o.col:null;
+ const lines=day.ev.length?day.ev:[['','Journée libre, prends soin de toi ✿']];
+ if(o.style==='polaroid'){c.save();c.filter='blur(54px) brightness(.85)';cover(-80,-80,W+160,H+160);c.restore();
+  const px=X(58),py=X(250),pw=X(277),ph=X(250+14+58);c.save();c.translate(px+pw/2,py+ph/2);c.rotate(-3*Math.PI/180);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=X(40)/2;c.shadowOffsetY=X(18)/2;c.fillStyle='#fffdf8';c.fillRect(-pw/2,-ph/2,pw,ph);c.shadowColor='transparent';
+  cover(-pw/2+X(14),-ph/2+X(14),pw-X(28),X(250),.4);
+  c.fillStyle=col||'#7a3b4f';c.textAlign='center';const q=String(o.quote||(st.msgs||[])[Math.floor(Date.now()/864e5)%Math.max(1,(st.msgs||[]).length)]||'une fleur à la fois').slice(0,40);let fs=F(X(26));c.font=`600 ${fs}px ${hand}`;while(fs>X(14)&&c.measureText(q).width>pw-X(36)){fs-=4;c.font=`600 ${fs}px ${hand}`}c.fillText(q,0,ph/2-X(20));
+  c.fillStyle='rgba(246,183,205,.85)';c.rotate(7*Math.PI/180);c.fillRect(-X(55),-ph/2-X(20),X(110),X(30));c.restore();
+  c.textAlign='left';c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=18;let y=X(655);lines.forEach(([h,t])=>{c.fillStyle=col||'#fff';c.font=`600 ${F(X(17))}px ${disp}`;c.fillText(h,X(44),y);c.font=`500 ${F(X(15))}px ${body}`;c.fillText(t.slice(0,32),X(h?106:44),y);y+=X(29)});
+  if(day.step){c.font=`500 ${F(X(13))}px ${body}`;c.globalAlpha=.85;c.fillText('Petit pas : '+day.step.slice(0,40),X(44),y+X(8));c.globalAlpha=1}c.shadowBlur=0;c.shadowColor='transparent'}
+ else if(o.style==='nuit'){cover(0,0,W,H);const g=c.createLinearGradient(0,H-X(430),0,H);g.addColorStop(0,'rgba(30,22,60,0)');g.addColorStop(.35,'rgba(30,22,60,.55)');g.addColorStop(1,'rgba(22,16,48,.92)');c.fillStyle=g;c.fillRect(0,H-X(430),W,X(430));
+  const n=lines.length;let y=H-X(120)-X(n*32+120);c.textAlign='center';c.fillStyle=col||'#fff';c.font=`italic 500 ${F(X(30))}px ${disp}`;c.fillText('Ta journée',W/2,y);y+=X(22);
+  const gl=yy=>{const lg=c.createLinearGradient(W*.15,0,W*.85,0);lg.addColorStop(0,'rgba(232,196,106,0)');lg.addColorStop(.5,'#e8c46a');lg.addColorStop(1,'rgba(232,196,106,0)');c.fillStyle=lg;c.fillRect(W*.15,yy,W*.7,3)};gl(y);y+=X(36);
+  lines.forEach(([h,t])=>{c.textAlign='left';c.fillStyle='#f3d892';c.font=`600 ${F(X(15))}px ${disp}`;c.fillText(h,X(48),y);c.textAlign=h?'right':'center';c.fillStyle=col||'#fff';c.font=`400 ${F(X(15))}px ${body}`;c.fillText(t.slice(0,30),h?W-X(48):W/2,y);y+=X(32)});
+  y+=X(2);gl(y-X(14));if(day.step){c.textAlign='center';c.fillStyle='#f6b3cc';c.font=`500 ${F(X(11.5))}px ${body}`;c.fillText(('PETIT PAS · '+day.step).toUpperCase().slice(0,48),W/2,y+X(16))}}
+ else if(o.style==='carnet'){cover(0,0,W,H);const nx=X(52),ny=X(500),nw=W-X(52)-X(46);const n=lines.length+(day.step?1:0);const nh=X(34+40+n*32+26);c.save();c.translate(nx+nw/2,ny+nh/2);c.rotate(2*Math.PI/180);c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=X(15);c.shadowOffsetY=X(7);
+  c.beginPath();c.moveTo(-nw/2,-nh/2+X(8));for(let i=0;i<=10;i++)c.lineTo(-nw/2+nw*i/10,-nh/2+(i%2?X(1):X(7)));c.lineTo(nw/2,nh/2);c.lineTo(-nw/2,nh/2);c.closePath();c.fillStyle='#fffaf0';c.fill();c.shadowColor='transparent';c.save();c.clip();
+  c.fillStyle='#f1d3dc';for(let yy=-nh/2+X(31);yy<nh/2;yy+=X(32))c.fillRect(-nw/2,yy,nw,3);c.fillStyle='#f3a5bf';c.fillRect(-nw/2+X(24),-nh/2,5,nh);c.restore();
+  let y=-nh/2+X(62);c.textAlign='left';c.fillStyle=col||'#b0405f';c.font=`600 ${F(X(30))}px ${hand}`;c.fillText(day.day+' ✿',-nw/2+X(40),y);y+=X(36);c.font=`400 ${F(X(13.5))}px 'Homemade Apple',${hand}`;
+  lines.forEach(([h,t])=>{c.fillStyle='#4a2b33';c.fillText((h?h+' · ':'')+t.toLowerCase().slice(0,28),-nw/2+X(40),y);y+=X(32)});if(day.step){c.fillStyle=col||'#b0405f';c.fillText('petit pas : '+day.step.toLowerCase().slice(0,22),-nw/2+X(40),y)}
+  c.restore();c.save();c.translate(X(210),X(500));c.rotate(-6*Math.PI/180);for(let i=0;i<8;i++){c.fillStyle=i%2?'rgba(246,183,205,.8)':'rgba(255,255,255,.6)';c.beginPath();c.moveTo(-X(60)+i*X(15),-X(16));c.lineTo(-X(60)+i*X(15)+X(15),-X(16));c.lineTo(-X(60)+i*X(15),X(16));c.lineTo(-X(60)+i*X(15)-X(15),X(16));c.closePath();c.fill()}c.restore()}
+ if(o.deco!==false)for(const [s,x,y,w,r] of (WPDECO[o.style]||[])){if(!w)continue;const im=await ldImg('img/'+s+'.webp');if(!im)continue;const ww=w/100*W,hh=ww*im.height/im.width;c.save();c.translate(x/100*W,y/100*H);c.rotate(r*Math.PI/180);c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=12;c.shadowOffsetY=6;c.drawImage(im,-ww/2,-hh/2,ww,hh);c.restore()}}
 async function wpDraw(cv){const o=wpOpts();const W=1179,H=2556;cv.width=W;cv.height=H;const c=cv.getContext('2d');const cs=getComputedStyle(document.documentElement);const V=n=>cs.getPropertyValue('--'+n).trim();
  const img=await ldImg(wpBgUrl(wpBgOf(o)));const drawBg=()=>{if(img){const k=Math.max(W/img.width,H/img.height);c.drawImage(img,(W-img.width*k)/2,(H-img.height*k)/2,img.width*k,img.height*k)}else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,V('sky1')||'#f6d6e0');g.addColorStop(1,V('sky2')||'#fbeee4');c.fillStyle=g;c.fillRect(0,0,W,H)}};drawBg();
  const disp=(TFONTS[o.font]||TFONTS[ST().font]||TFONTS.fraunces)[0],hand=(HFONTS[ST().hand]||HFONTS.dancing)[0],body=(BFONTS[ST().body]||BFONTS.poppins)[0];try{await document.fonts.ready}catch(e){}
  const Z=o.size==='s'?.85:o.size==='l'?1.18:1;const F=n=>Math.round(n*Z);
+ if(o.style&&o.style!=='simple'){c.clearRect(0,0,W,H);await wpStyled(c,o,img,W,H,F);for(const s of (o.stk||[])){const im=await ldImg('img/'+s.s+'.webp');if(!im)continue;const w=s.w/100*W,hh=w*im.height/im.width;c.save();c.translate(s.x/100*W,s.y/100*H);c.rotate((s.r||0)*Math.PI/180);c.shadowColor='rgba(0,0,0,.18)';c.shadowBlur=14;c.shadowOffsetY=6;c.drawImage(im,-w/2,-hh/2,w,hh);c.restore()}return cv}
  const L=wpLines(o);const bw=W-200;const ink=V('ink')||'#3f1d22',a1=V('a1')||'#c2547e';const card=o.card===true?'creme':o.card===false||o.card===''?'aucune':o.card;
  c.font=`700 ${F(64)}px ${disp}`;let h=90;const titleL=L.title?wrapTxt(c,L.title,bw-120):[];h+=titleL.length*F(80);
  let itemsL=[];if(L.items){c.font=`500 ${F(50)}px ${body}`;itemsL=L.items.map(t=>wrapTxt(c,t,bw-200));h+=itemsL.reduce((a,x)=>a+x.length*F(64)+30,0)}
@@ -3093,10 +3120,13 @@ function vFond(){const o=wpOpts();const mine=wpMine();const bgs=[['theme','Coule
  <section class="card wpopts">
  <label>Mes images</label><div class="row"><button class="btn sm" data-act="wpimp">Importer mes images</button>${mine.length>1?`<button class="chip ${o.rot?'on':''}" data-act="wpset" data-f="rot" data-v="${o.rot?'':'1'}">Une image différente chaque jour ${o.rot?'✓':''}</button>`:''}${own?`<button class="chip" data-act="wpdelimg">Retirer cette image</button>`:''}</div>
  <div class="wpbgs">${bgs.map(([k,n])=>`<button class="wpbg ${!o.rot&&o.bg===k?'on':''}" data-act="wpset" data-f="bg" data-v="${k}" title="${esc(n)}">${k==='theme'?'<i class="wpth"></i>':`<img src="${D[k]?imgSrc(D[k]):'bg/'+k+'-mini.jpg'}" alt="" loading="lazy">`}</button>`).join('')}</div>
- <label>Ce qui s’affiche</label><div class="row">${WPMODES.map(([k,n])=>`<button class="chip ${o.mode===k?'on':''}" data-act="wpset" data-f="mode" data-v="${k}">${n}</button>`).join('')}</div>
+ <label>Style</label><div class="row">${WPSTYLES.map(([k,n])=>`<button class="chip ${o.style===k?'on':''}" data-act="wpset" data-f="style" data-v="${k}">${n}</button>`).join('')}${o.style!=='simple'?`<button class="chip ${o.deco!==false?'on':''}" data-act="wpset" data-f="deco" data-v="${o.deco!==false?'':'1'}">Décorations du style ${o.deco!==false?'✓':''}</button>`:''}</div>
+ ${o.style==='polaroid'?`<label for="wpq">Phrase du polaroid (vide = phrase douce du jour)</label><input id="wpq" data-wp="quote" value="${esc(o.quote||'')}" maxlength="30" placeholder="une fleur à la fois">`:''}
+ ${o.style==='simple'?` <label>Ce qui s’affiche</label><div class="row">${WPMODES.map(([k,n])=>`<button class="chip ${o.mode===k?'on':''}" data-act="wpset" data-f="mode" data-v="${k}">${n}</button>`).join('')}</div>
  ${o.mode==='phrase'?`<label for="wpq">Ma phrase (vide = phrase douce du jour)</label><input id="wpq" data-wp="quote" value="${esc(o.quote||'')}" placeholder="Une fleur à la fois.">`:''}${o.mode==='mot'?`<label for="wpw">Mon mot</label><input id="wpw" data-wp="word" value="${esc(o.word||'')}" maxlength="18">`:''}
  <label>Place</label><div class="row">${[['haut','En haut'],['milieu','Au milieu'],['bas','En bas']].map(([k,n])=>`<button class="chip ${o.pos===k?'on':''}" data-act="wpset" data-f="pos" data-v="${k}">${n}</button>`).join('')}</div>
  <label>Encadré</label><div class="row">${WPCARDS.map(([k,n])=>`<button class="chip ${(o.card===true?'creme':o.card===false?'aucune':o.card)===k?'on':''}" data-act="wpset" data-f="card" data-v="${k}">${n}</button>`).join('')}</div>
+`:''}
  <label>Couleur du texte</label><div class="row wpcols">${WPCOLS.map(([k,n])=>`<button class="${o.col===k?'on':''}" data-act="wpset" data-f="col" data-v="${k}" title="${n}" aria-label="${n}" style="${k==='auto'?'':'background:'+k}">${k==='auto'?'Auto':''}</button>`).join('')}<input type="color" data-wp="col" value="${/^#/.test(o.col)?o.col:'#ffffff'}" aria-label="Autre couleur"></div>
  <label>Police du titre</label><div class="row">${[['','Comme l’app']].concat(Object.entries(TFONTS).map(([k,v])=>[k,v[1]])).map(([k,n])=>`<button class="chip ${o.font===k?'on':''}" data-act="wpset" data-f="font" data-v="${k}" style="${k?'font-family:'+TFONTS[k][0]:''}">${esc(n)}</button>`).join('')}</div>
  <label>Taille du texte</label><div class="row">${[['s','Petite'],['m','Moyenne'],['l','Grande']].map(([k,n])=>`<button class="chip ${o.size===k?'on':''}" data-act="wpset" data-f="size" data-v="${k}">${n}</button>`).join('')}</div>
@@ -5818,7 +5848,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'ofdel':{const k=b.dataset.k,old=D[k];delete D[k];save(k);render();toast('Outfit supprimé',()=>{D[k]=old;save(k);render()});break}
  case'ofslotdel':upd(b.dataset.k,o=>{if(o.p)delete o.p[b.dataset.s]});render();break;
  case'oftag':state.ofTag=b.dataset.v;render();break;
- case'wpset':{const f=b.dataset.f;wpSet({[f]:f==='rot'?!!b.dataset.v:b.dataset.v,...(f==='bg'?{rot:false}:{})});render();break}
+ case'wpset':{const f=b.dataset.f;wpSet({[f]:f==='rot'||f==='deco'?!!b.dataset.v:b.dataset.v,...(f==='bg'?{rot:false}:{})});render();break}
  case'wpimp':pick('wptel');break;
  case'wpcopy':{const u=b.dataset.v;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Lien copié ✦ colle-le dans Raccourcis'),()=>toast(u));break}
  case'wpdelimg':{const k=wpOpts().bg;if(/^(loc-)?img-/.test(k)&&D[k]){delete D[k];save(k);wpSet({bg:'tel-pois'});toast('Image retirée')}render();break}
