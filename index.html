@@ -4472,7 +4472,7 @@ function voiceScore(v){const n=VNORM(v.name);let s=0;if(/audrey|amelie|marie|aur
 function lumiVoice(){const vs=frVoices();const want=ST().asVoice;return(want&&vs.find(v=>v.name===want))||vs.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||null}
 function lumiVoiceList(){return frVoices().slice().sort((a,b)=>voiceScore(b)-voiceScore(a))}
 try{speechSynthesis.onvoiceschanged=()=>{if(AS&&AS.on)asUp()}}catch(e){}
-function asSay(txt){AS.ans=txt;asUp();if(ST().asMute||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/[«»✿✦]/g,''));u.lang='fr-FR';const pref=lumiVoice();if(pref){u.voice=pref;u.lang=pref.lang}u.rate=1;u.pitch=1;u.onstart=()=>{document.body.classList.add('asspeak')};u.onend=u.onerror=()=>{document.body.classList.remove('asspeak');if(AS.jr&&AS.on)setTimeout(asStart,250)};speechSynthesis.speak(u)}catch(e){}}
+function asSay(txt){AS.ans=txt;asUp();if(ST().asMute||!asEnabled()||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/[«»✿✦]/g,''));u.lang='fr-FR';const pref=lumiVoice();if(pref){u.voice=pref;u.lang=pref.lang}u.rate=1;u.pitch=1;u.onstart=()=>{document.body.classList.add('asspeak')};u.onend=u.onerror=()=>{document.body.classList.remove('asspeak');if(AS.jr&&AS.on)setTimeout(asStart,250)};speechSynthesis.speak(u)}catch(e){}}
 function asAddEvent(orig,n){let{d,rest}=asDate(n);let tm=asTime(rest);rest=tm.rest;let du=asDur(rest);rest=du.rest;
  rest=rest.replace(/\b(rajoute|ajoute|ajouter|note|noter|mets|met|prevois|prevoir|programme|planifie|cale|bloque|rappelle[- ]moi de|rappelle[- ]moi|il faut que je|je dois)\b/g,' ').replace(/\b(au|a mon|dans mon|sur mon|dans le|sur le) (planning|agenda)\b/g,' ').replace(/\b(planning|agenda)\b/g,' ');
  let title=asClean(rest.replace(/^(un|une|de|d'|du|le|la|les|a)\s+/,'').replace(/^(un|une|de|d'|du)\s+/,''));
@@ -4549,8 +4549,9 @@ function asUp(){let w=document.getElementById('asW');if(!AS.on){if(w)w.remove();
 const AS_BALLS=['boule-fleurs','bulle-notif','bulle','etoile-irisee-01','etoile-irisee-06','etoile-irisee-05'];
 const asBall=()=>{const b=ST().asBall;return AS_BALLS.includes(b)?b:'boule-fleurs'};
 const asBallHTML=()=>`<i></i><i></i><img src="img/${asBall()}.webp" alt="">`;
-function asOrbBtn(){let o=document.getElementById('asOrb');if(!o){o=document.createElement('button');o.id='asOrb';o.className='asorb';o.dataset.act='asopen';o.setAttribute('aria-label','Parler à Lumi');document.body.append(o)}if(o.dataset.b!==asBall()){o.dataset.b=asBall();o.innerHTML=asBallHTML()}o.hidden=route()==='jour'}
-function asMaybeBrief(){try{if(ST().asBrief===false)return;const t=TODAY(),h=new Date().getHours();if(h<5||localStorage.getItem('vb-brief')===t)return;localStorage.setItem('vb-brief',t);setTimeout(()=>asOpen(true),1200)}catch(e){}}
+const asEnabled=()=>ST().asOn===true;
+function asOrbBtn(){let o=document.getElementById('asOrb');if(!o){o=document.createElement('button');o.id='asOrb';o.className='asorb';o.dataset.act='asopen';o.setAttribute('aria-label','Parler à Lumi');document.body.append(o)}if(o.dataset.b!==asBall()){o.dataset.b=asBall();o.innerHTML=asBallHTML()}o.hidden=route()==='jour'||!asEnabled()}
+function asMaybeBrief(){try{if(ST().asBrief===false||!asEnabled())return;const t=TODAY(),h=new Date().getHours();if(h<5||localStorage.getItem('vb-brief')===t)return;localStorage.setItem('vb-brief',t);setTimeout(()=>asOpen(true),1200)}catch(e){}}
 /* 78 : Lumi se souvient */
 function asMemAdd(raw){const n=asNorm(raw);const m=n.match(/^(?:lumi[ ,]+)?(?:retiens|souviens[- ]toi|n'oublie pas|rappelle[- ]toi|garde en tete|memorise)(?: bien)?(?: que| de| qu')?\s*(.+)$/);if(!m)return null;
  let t=asClean(asOrig(raw,m[1]));if(!t)return null;t=asCap(t);const{d}=asDate(asNums(asNorm(t)));
@@ -5342,7 +5343,7 @@ function persoWrap(html){const tpl=document.createElement('template');tpl.innerH
  const groups={};if(stack)[...stack.children].forEach(sec=>{const h=sec.querySelector('h3');const t=h?h.textContent:'';if(t.startsWith('Ma petite étoile'))return;const g=persoGroup(t);(groups[g]=groups[g]||[]).push(sec.outerHTML)});
  const sum=persoSum();
  const tiles=PSECS.map(([k,ic,n,d],i)=>`<button class="ptile pt-${k} ${tab===k?'on':''}" data-act="ptab" data-v="${k}" style="--i:${i}"><span class="pic"><img src="${iconSrc(icon(ic))}" alt=""></span><b>${n}</b><i>${esc(sum[k]||d)}</i></button>`).join('')+`<a class="ptile pt-fond" href="#fond" style="--i:${PSECS.length};text-decoration:none"><span class="pic"><img src="img/etoile-irisee-02.webp" alt=""></span><b>Fond d’écran iPhone</b><i>Ton fond du jour, qui change tout seul chaque matin</i></a>`;
- const head=`<div class="row between page-title"><h2>${tab?`<button class="pback" data-act="ptab" data-v="" aria-label="Retour à tous les réglages">‹</button>`:''}Personnaliser</h2>${!tab||tab==='look'?'<a class="chip" href="#fond">Mon fond d’écran</a>':''}</div>`;
+ const head=`<div class="row between page-title"><h2>${tab?`<button class="pback" data-act="ptab" data-v="" aria-label="Retour à tous les réglages">‹</button>`:''}Personnaliser</h2>${!tab||tab==='look'?'<a class="chip" href="#fond">Mon fond d’écran</a><button class="chip" data-act="ason">Lumi assistante : '+(ST().asOn===true?'branchée':'débranchée')+'</button>':''}</div>`;
  if(!tab)return head+`<p class="small muted" style="margin:-6px 0 12px">Qu’est-ce qu’on change aujourd’hui ? ✿</p><div class="phub">${tiles}</div>`;
  const P=PSECS.find(x=>x[0]===tab);
  return head+`<div class="pbar">${tiles}</div><div class="psec" key="${tab}"><div class="phead pt-${tab}"><span class="pic"><img src="${iconSrc(icon(P[1]))}" alt=""></span><div><h3>${P[2]}</h3><p class="small muted">${P[3]}</p></div></div><div class="pgrid">${(groups[tab]||[]).join('')}</div></div>`}
@@ -5549,6 +5550,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'assay':{const t=AS.ans;AS.ans='';asSay(t);break}
  case'asai':{const q=AS.miss||AS.last;AS.on=false;asUp();state.lumiTab='chat';location.hash='#etoile';setTimeout(()=>lchAsk(q),450);break}
  case'asball':setS(x=>x.asBall=b.dataset.v);asOrbBtn();asUp();break;
+ case'ason':setS(x=>{x.asOn=!(x.asOn===true)});if(!ST().asOn){AS.on=false;try{speechSynthesis.cancel()}catch(e){}asUp()}toast(ST().asOn?'Lumi assistante rebranchée ✦':'Lumi assistante débranchée. Tu peux toujours parler à Lumi dans le chat.');render();break;
  case'asvoices':state.asVoices=!state.asVoices;asUp();break;
  case'asvoice':setS(x=>{x.asVoice=b.dataset.v});asUp();asSay('Coucou, c’est moi, '+(ST().petName||'Lumi')+'. Tu aimes cette voix ?');break;
  case'asmute':setS(x=>x.asMute=!x.asMute);if(ST().asMute)try{speechSynthesis.cancel()}catch(e){}asUp();break;
