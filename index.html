@@ -1942,6 +1942,26 @@ body.ui2 #modes{display:none!important}
 .b2sub a:active{transform:scale(.95)}
 .b2sub a.on{background:#fff;color:#3b2328;border-color:#fff;box-shadow:0 8px 18px -10px rgba(40,15,30,.6)}
 
+@media (max-width:1100px){
+ body.ui2 header.top{background:none!important;box-shadow:none!important;border:0!important;align-items:flex-start;gap:8px;padding-top:max(12px,env(safe-area-inset-top))}
+ body.ui2 header.top{flex-wrap:wrap;align-items:center;row-gap:8px}
+ body.ui2 header.top .lgcol{display:contents}
+ body.ui2 header.top .logo{order:0;flex:1 1 auto!important;flex-basis:auto!important}
+ body.ui2 header.top .syncb,body.ui2 header.top .bellw{order:1}
+ body.ui2 header.top::after{content:"";order:2;flex-basis:100%;height:0}
+ body.ui2 header.top .lgclk,body.ui2 header.top .lgpet{order:3}
+ body.ui2 header.top .metw{order:4}
+ body.ui2 header.top #logoTxt{display:inline!important;background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font:inherit!important}
+ body.ui2 header.top .logo{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#fff!important;font:500 28px/1.1 Fraunces,var(--disp),serif!important;text-shadow:0 2px 14px rgba(40,15,35,.4);gap:8px}
+ body.ui2 header.top .logo::before,body.ui2 header.top .logo::after{display:none!important}
+ body.ui2 header.top .logo img{width:36px;height:36px}
+ body.ui2 header.top .lgclk,body.ui2 header.top .lgpet{display:inline-flex;align-items:center;gap:4px;margin:0;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.38);color:#fff;box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12px;padding:3px 11px;border-radius:99px;min-height:28px}
+ body.ui2 header.top .lgclk b,body.ui2 header.top .lgpet b{color:#fff}
+ body.ui2 header.top .lgpet{padding-left:4px}
+ body.ui2 header.top .lgpet img{width:22px;height:22px}
+ body.ui2 header.top .syncb,body.ui2 header.top .bell{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.38);box-shadow:none!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ body.ui2 header.top .bellw{margin-left:0}
+}
 /* tableau libre */
 .vkboard{position:relative;container-type:inline-size;max-width:1150px;margin:0 auto;min-height:300px}
 .vkboard>.vk{position:absolute;margin:0;width:31%;transition:left .25s,top .25s}
