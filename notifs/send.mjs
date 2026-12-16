@@ -19,6 +19,7 @@ webpush.setVapidDetails('https://m4riannebkt.github.io/mon-annee/', vapid.public
 
 const users = await db.collection('users').listDocuments();
 let sentN = 0;
+let needFond = false;
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; Lumiii/1.0)' };
 async function pinterest(docs) {
   const st = await docs.doc('settings').get();
@@ -122,6 +123,13 @@ for (const u of users) {
   const docs = u.collection('docs');
   try { await pinterest(docs); } catch (e) { console.log('Pinterest erreur', e.message); }
   try { await notion(docs); } catch (e) { console.log('Notion erreur', e.message); }
+  try {
+    const st = await docs.doc('settings').get(); const wp = st.exists && st.data().v && st.data().v.wp;
+    if (wp && wp.auto === true && !(await docs.doc('wallkey').get()).exists) {
+      const fref = u.collection('meta').doc('fond'); const fa = await fref.get();
+      if (!fa.exists || now - (fa.data().at || 0) > 30 * 60 * 1000) { await fref.set({ at: now }); needFond = true; }
+    }
+  } catch (e) { console.log('Fond erreur', e.message); }
   const kref = docs.doc('pushkey');
   const k = await kref.get();
   if (!k.exists || !k.data().v || k.data().v.k !== vapid.publicKey) {
@@ -155,3 +163,4 @@ for (const u of users) {
   await sref.set({ ids: [...sent].slice(-600) });
 }
 console.log('Notifications envoyées :', sentN);
+if (needFond && process.env.GITHUB_OUTPUT) { (await import('node:fs')).appendFileSync(process.env.GITHUB_OUTPUT, 'fond=1\n'); console.log('Premier fond demandé'); }
