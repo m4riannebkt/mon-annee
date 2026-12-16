@@ -194,7 +194,7 @@ main{padding:0 max(4vw,16px) 120px;max-width:1240px;margin:0 auto}
 .pic figcaption{font-family:var(--hand,'Dancing Script'),cursive;font-size:21px;margin-top:6px}
 /* toast */
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:18px;z-index:80;transition:.3s;max-width:min(92vw,460px);font-weight:700;display:flex;gap:12px;align-items:center}
-#toast.show{opacity:1;transform:translateX(-50%)}
+#toast{pointer-events:none}#toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}#toast:empty{display:none}
 #toast button{background:var(--gold);border:0;border-radius:99px;padding:6px 12px;font-weight:800;cursor:pointer;color:#2b1a0c}
 .petal{position:fixed;top:-20px;width:14px;height:14px;border-radius:70% 0 70% 0;z-index:90;pointer-events:none;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg);opacity:.2}}
@@ -1730,8 +1730,8 @@ body.ui2 .b2wall::after{content:"";position:absolute;inset:0;background:linear-g
 .b2play .b2pl .plswap,.b2play .b2pl .cds{display:none}
 .b2play a.b2open{margin-top:auto;font-size:12.5px;color:var(--rs);text-decoration:none;font-weight:600;padding-top:8px}
 .b2vic{}
-.b2mos{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:10px}
-.b2mos i{aspect-ratio:1;border-radius:3px;background:#efe3de}
+.b2mos{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-decoration:none}
+.b2mos i{aspect-ratio:1;border-radius:9px;background:#efe3de;display:grid;place-items:center;font-style:normal}.b2mos i b{font:600 9.5px Poppins,sans-serif;color:rgba(59,35,40,.55)}.b2mos i.on{outline:2px solid #3b2328;outline-offset:1px}
 .b2pp{position:relative;height:132px;margin-top:16px;display:block}
 .b2pp .po{position:absolute;background:#fff;padding:5px 5px 18px;box-shadow:0 8px 18px -6px rgba(40,20,40,.45);width:62%;aspect-ratio:.86}
 .b2pp .po img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1788,7 +1788,7 @@ body.ui2 .b2wall::after{content:"";position:absolute;inset:0;background:linear-g
  .b2g>.t{grid-column:span var(--wt,6);grid-row:span var(--ht,1)}
  .b2zh .ch{min-width:84px;height:84px;font-size:48px}.b2zh .ch.l{font-size:34px}
 .b2ring,.b2ring .r{width:86px}.b2ring .r{height:86px}
- .b2vic .b2mos{grid-template-columns:repeat(18,1fr)}
+ .b2vic .b2mos{grid-template-columns:repeat(7,1fr)}
 }
 @media (max-width:640px){
  .b2g{grid-template-columns:1fr;gap:12px}
@@ -1988,6 +1988,8 @@ body.ui2 #modes{display:none!important}
  body.ui2 #view[data-pg=petales] .home>.sdc{grid-column:span 5}
  body.ui2 #view[data-pg=epargne] .card,body.ui2 #view[data-pg=petales] .card{margin:0}
 }
+ #b2me{display:none}
+@media (max-width:1100px){body.ui2 #b2me{display:grid;place-items:center;order:1;width:46px;height:46px;flex:none}body.ui2 #b2me img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(40,15,35,.35))}}
 /* tableau libre */
 .vkboard{position:relative;container-type:inline-size;max-width:1150px;margin:0 auto;min-height:300px}
 .vkboard>.vk{position:absolute;margin:0;width:31%;transition:left .25s,top .25s}
@@ -4239,7 +4241,7 @@ function b2subNav(v){document.body.classList.remove('b2hassub');if(!UI2()||v==='
  const vw=$('#view');if(!vw)return;vw.insertAdjacentHTML('afterbegin',h);document.body.classList.add('b2hassub');const on=vw.querySelector('.b2sub a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}
 function b2syncUI(){const on=UI2();document.body.classList.toggle('ui2',on);document.body.classList.toggle('b2bgfond',on&&b2cfg().bg==='fond');document.body.classList.toggle('b2edit',on&&!!state.b2edit&&route()==='accueil');let w=document.querySelector('.b2wall');if(on){if(!w){w=document.createElement('div');w.className='b2wall';w.setAttribute('aria-hidden','true');document.body.prepend(w)}const b=ST().banner||'gif:cerisier';const src=b.startsWith('gif:')?`bg/banniere-${b.slice(4).replace(/[^a-z-]/g,'')}-mini.jpg`:(D[b]?imgSrc(D[b]):'');if(w.dataset.s!==src){w.dataset.s=src;w.innerHTML=src?`<img src="${esc(src)}" alt="">`:''}
   if(!document.getElementById('b2font')){const l=document.createElement('link');l.id='b2font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500;1,9..144,600&family=Caveat:wght@600&display=swap';document.head.append(l)}
-  $('#nav').innerHTML=railHTML();$('#bnav').innerHTML=bnav2HTML()}
+  $('#nav').innerHTML=railHTML();$('#bnav').innerHTML=bnav2HTML();{let me=document.getElementById('b2me');if(!me){me=document.createElement('a');me.id='b2me';me.href='#perso';me.setAttribute('aria-label','Moi et mes réglages');me.innerHTML='<img src="img/profil-chat.webp" alt="">';const bw=document.getElementById('bellw');bw.after(me)}me.classList.toggle('on',['perso','fond'].includes(route()))}}else{const me=document.getElementById('b2me');if(me)me.remove()}
  const old=document.getElementById('plus2');if(old)old.remove();const od=document.getElementById('b2dim');if(od)od.remove();if(on&&state.plus2)document.body.insertAdjacentHTML('beforeend','<div class="b2dim" id="b2dim"></div>'+plus2HTML())}
 const b2dur=m=>{m=+m||0;const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+String(r).padStart(2,'0'):''):r+' min'};
 function b2week(){const t=TODAY(),d=pd(t),dw=(d.getDay()+6)%7;const out=[];for(let i=0;i<7;i++){const x=addDays(t,i-dw);out.push(x)}return out}
@@ -4379,7 +4381,7 @@ function vHomeBento(){const st=ST(),t=TODAY(),gs=goals(),stars=gs.filter(g=>g.st
  const wk=b2week();const evs=b2evs(t);
  const pl=st.playlists||[];const cur=pl.find(x=>x.id===state.cd)||pl[0]||{t:'',s:0};
  const fa=Object.keys(D).filter(k=>k.startsWith('a-')&&D[k]&&safeImg(D[k].img)).map(k=>D[k]).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,3);
- let mos='';for(let i=125;i>=0;i--){const d=addDays(t,-i);const m=(D['j-'+d]||{}).mood;mos+=`<i${m!=null&&B2MOOD[m]?` style="background:${B2MOOD[m]}"`:''} title="${esc(fdate(d))}"></i>`}
+ let mos='';for(let i=6;i>=0;i--){const d=addDays(t,-i);const m=(D['j-'+d]||{}).mood;mos+=`<i class="${d===t?'on':''}"${m!=null&&B2MOOD[m]?` style="background:${B2MOOD[m]}"`:''} title="${esc(fdate(d))}"><b>${'LMMJVSD'[(pd(d).getDay()+6)%7]}</b></i>`}
  const pts=points();
  const T={
   ban:()=>`<section class="t b2ban"><div class="bbg">${bannerInner()}</div>
@@ -4395,7 +4397,7 @@ function vHomeBento(){const st=ST(),t=TODAY(),gs=goals(),stars=gs.filter(g=>g.st
   next:()=>`<section class="t gl b2next"><span class="lab">Ma semaine</span><div class="b2wk">${wk.map(d=>{const x=pd(d);return`<span class="${d===t?'on':''}">${'LMMJVSD'[(x.getDay()+6)%7]}<b>${x.getDate()}</b>${b2evs(d).length?'<i></i>':''}</span>`}).join('')}</div>
   ${evs.length?evs.slice(0,4).map(e=>`<a class="b2ev ${e.done?'dn':''}" href="#planning"><span class="h">${esc(e.t||'')}</span><div><b>${esc(e.title||'')}</b>${e.dur?`<small>${b2dur(e.dur)}</small>`:''}</div></a>`).join(''):`<p class="b2empty">Rien de prévu aujourd’hui. <a href="#planning">Ajouter un moment ›</a></p>`}</section>`,
   play:()=>`<section class="t gl b2play"><div class="row between" style="gap:6px"><span class="lab">En ce moment</span><span class="lab">${SP.now?'Spotify':'Ma musique'}</span></div><div class="b2pl">${playerHTML(cur)}</div><a class="b2open" href="#perso">Mes playlists ›</a></section>`,
-  vic:()=>`<section class="t gl b2vic"><span class="lab">Mon année</span><div class="b2mos">${mos}</div>${fa.length?`<a class="b2pp" href="#" data-act="sogo" data-v="carnet:fait">${fa.map(f=>`<span class="po"><img src="${safeImg(f.img)}" alt=""><span>${esc(f.t)}</span></span>`).join('')}</a>`:''}<a class="b2more" href="#" data-act="sogo" data-v="carnet:fait">ma voie lactée ›</a></section>`};
+  vic:()=>`<section class="t gl b2vic"><span class="lab">Mon année</span><a class="b2mos" href="#mosaique" aria-label="Mes mosaïques">${mos}</a>${fa.length?`<a class="b2pp" href="#" data-act="sogo" data-v="carnet:fait">${fa.map(f=>`<span class="po"><img src="${safeImg(f.img)}" alt=""><span>${esc(f.t)}</span></span>`).join('')}</a>`:''}<a class="b2more" href="#" data-act="sogo" data-v="carnet:fait">ma voie lactée ›</a></section>`};
  const C=b2cfg(),ord=b2order(),stk=C.stk!==false;const SZ=C.sz||{};
  const tile=k=>{const[w,h]=SZ[k]||B2DEF[k];const TD={ban:[6,2],cd:[2,2],zh:[4,1],mood:[4,1],rings:[3,2],next:[3,3],play:[3,3],vic:[3,3]}[k]||[3,2];const wt=SZ[k]?Math.min(6,Math.max(2,Math.round(w/2))):TD[0],ht=SZ[k]?h:TD[1];let html=T[k]();const st2=stk&&B2STK[k]&&k!=='ban'?`<img class="b2stk s${B2STK[k][1]}" src="img/${B2STK[k][0]}.webp" alt="">`:'';
   const ctl=state.b2edit?`<div class="b2ctl"><b>${B2NM[k]}</b><button data-act="b2mv" data-k="${k}" data-v="-1" aria-label="Avant">‹</button><button data-act="b2mv" data-k="${k}" data-v="1" aria-label="Après">›</button><button data-act="b2sz" data-k="${k}" data-v="w-1" aria-label="Moins large">− large</button><button data-act="b2sz" data-k="${k}" data-v="w1" aria-label="Plus large">+ large</button><button data-act="b2sz" data-k="${k}" data-v="h-1" aria-label="Moins haut">− haut</button><button data-act="b2sz" data-k="${k}" data-v="h1" aria-label="Plus haut">+ haut</button><button data-act="b2hide" data-k="${k}">Masquer</button></div>`:'';
