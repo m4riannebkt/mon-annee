@@ -1744,7 +1744,7 @@ body.ui2 .b2wall::after{content:"";position:absolute;inset:0;background:linear-g
 .r2{display:none}
 @media (min-width:1101px){
  body.ui2 header.top{position:fixed;left:0;top:0;bottom:0;height:100vh;height:100dvh;width:104px;z-index:35;flex-direction:column;align-items:center;gap:6px;padding:max(22px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));border-radius:0 30px 30px 0;overflow-y:auto;scrollbar-width:none;background:rgba(43,26,32,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
- body.ui2 header.top .lgcol .lgclk,body.ui2 header.top .lgpet,body.ui2 header.top #logoTxt,body.ui2 #modes{display:none!important}
+ body.ui2 header.top #logoTxt,body.ui2 #modes{display:none!important}
  body.ui2 header.top .logo img{width:44px;height:44px}
  body.ui2 header.top nav.main{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 0;background:none;box-shadow:none;padding:0;flex:1;width:100%}
  body.ui2 header.top nav.main a{flex-direction:column;gap:3px;color:#d9c6c9;font-size:10.5px;font-weight:500;padding:9px 4px;border-radius:18px;width:78px;text-align:center;background:none}
@@ -1760,6 +1760,13 @@ body.ui2 .b2wall::after{content:"";position:absolute;inset:0;background:linear-g
  body.ui2 header.top nav.main .r2me img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
  body.ui2 header.top .syncb,body.ui2 header.top .bellw{order:5}
  body.ui2 #petL{left:118px}
+ body.ui2 header.top .lgcol{gap:6px;width:100%}
+ body.ui2 header.top .lgcol .lgclk{display:block!important;width:90px;white-space:normal;text-align:center;font-size:11px;line-height:1.35;padding:5px 4px;border-radius:14px;background:rgba(255,255,255,.1);color:#f3e6e8;box-shadow:none;cursor:pointer}
+ body.ui2 header.top .lgcol .lgclk b{color:#f3b6cb}
+ body.ui2 header.top .lgcol .lgclk span{display:block}
+ body.ui2 header.top .lgpet b,body.ui2 header.top .lgpet span{color:#fff!important}
+ body.ui2 header.top .lgcol .lgclk .lgmet{margin-top:3px;font-size:12px}
+ body.ui2 header.top .lgpet{display:inline-flex!important;margin:0;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:11.5px;box-shadow:none}
  body.ui2 header.top .bellw{margin:0 auto}
  body.ui2 main{margin-left:128px;max-width:none;padding:20px 20px 40px 0}
  body.ui2 .plus2{left:126px;top:auto;bottom:40%}
@@ -3549,7 +3556,7 @@ function stepsFromUrl(){const q=new URLSearchParams(location.search);const n=q.g
 const CLK=[['court','jeu 10 déc · 08:45'],['long','jeudi 10 décembre · 8h45'],['chiffres','10/12/2026 · 08:45'],['douce','🌅 jeudi · 8h45'],['heure','08:45 seulement'],['date','jeudi 10 décembre seulement'],['aucun','Rien']];
 function clockTxt(f,d){const L='fr-FR',wd=o=>d.toLocaleDateString(L,o).replace(/\./g,''),hm=d.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'}),hh=d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0');const em=d.getHours()<6?'🌙':d.getHours()<12?'🌅':d.getHours()<18?'☀️':'🌙';
  switch(f){case'long':return`${wd({weekday:'long',day:'numeric',month:'long'})} · <b>${hh}</b>`;case'chiffres':return`${d.toLocaleDateString(L)} · <b>${hm}</b>`;case'douce':return`${em} ${wd({weekday:'long'})} · <b>${hh}</b>`;case'heure':return`<b>${hm}</b>`;case'date':return wd({weekday:'long',day:'numeric',month:'long'});case'aucun':return'';default:return`${wd({weekday:'short',day:'numeric',month:'short'})} · <b>${hm}</b>`}}
-function tickClock(){const el=document.getElementById('lgClock');if(!el)return;const f=(D.settings&&ST().clock)||'court';el.innerHTML=clockTxt(f,new Date());el.style.display=f==='aucun'?'none':'';const mw=document.getElementById('lgMet');if(mw)mw.innerHTML=metMini(f==='aucun')}
+function tickClock(){const el=document.getElementById('lgClock');if(!el)return;const f=(D.settings&&ST().clock)||'court';const rail=UI2()&&matchMedia('(min-width:1101px)').matches;let h=clockTxt(f,new Date());if(rail)h=h.replace(/ · /g,'<br>');el.innerHTML=h;el.style.display=f==='aucun'?'none':'';const mw=document.getElementById('lgMet');if(mw)mw.innerHTML=metMini(f==='aucun'||rail)}
 setInterval(tickClock,15000);document.addEventListener('visibilitychange',tickClock);
 const appIcon=()=>{try{return +(localStorage.getItem('vb-appicon')||1)}catch(e){return 1}};
 function setAppIcon(i){try{localStorage.setItem('vb-appicon',String(i))}catch(e){}const h='icons/app-'+i+'-180.png';const a=document.getElementById('appleIcon'),f=document.getElementById('favIcon');if(a)a.href=h;if(f)f.href=h}
