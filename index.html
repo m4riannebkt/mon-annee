@@ -1804,7 +1804,7 @@ body.ui2 .b2wall::after{content:"";position:absolute;inset:0;background:linear-g
 @keyframes p2in{from{opacity:0;transform:translateY(8px) scale(.97)}}
 .plus2 a,.plus2 button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#f6ece8;border:0;color:#3a2a2e;font:500 13px Poppins,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
 .plus2 a:active,.plus2 button:active{transform:scale(.96)}
-.plus2 img{width:30px;height:30px;object-fit:contain;flex:none}
+.plus2 img{width:30px;height:30px;object-fit:contain;flex:none}.plus2 a:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
 @media (max-width:1100px){.plus2{width:min(340px,calc(100% - 30px))}}
 
 
@@ -4445,7 +4445,7 @@ function b2on(k,r){const s=B2SP.find(x=>x[0]===k);return r===k||(s&&s[2].include
 function b2items(){const r=route();return B2SP.map(([k,t])=>{const nm=k==='etoile'?(ST().petName||'Lumi'):t;return`<a href="#${k}" class="${b2on(k,r)?'on':''}" aria-label="${esc(nm)}" title="${esc(nm)}"><img src="${iconSrc(icon(k))}" alt=""><span>${esc(nm)}</span><small>${esc(nm)}</small></a>`})}
 function railHTML(){const it=b2items();return it.slice(0,2).join('')+`<button class="r2plus" data-act="plus2" aria-label="Ajouter" title="Ajouter">+</button>`+it.slice(2).join('')+`<a href="#perso" class="r2me ${['perso','fond'].includes(route())?'on':''}" aria-label="Moi" title="Moi"><img src="img/profil-chat.webp" alt=""><span>Moi</span></a>`}
 function bnav2HTML(){const it=b2items();return it.slice(0,2).join('')+`<button class="r2plus" data-act="plus2" aria-label="Ajouter">+</button>`+it.slice(2).join('')}
-function plus2HTML(){const L=[['carnet:fait','Une étoile à ma Voie lactée','etoile-gemme-01'],['planning','Un moment au planning','planning'],['journal','Écrire mon journal','journal'],['focus','Lancer un focus','focus'],['epargne','Mettre de côté','epargne'],['objectifs','Une nouvelle fiche','objectifs'],['x:brain','Vider ma tête','bulle'],['x:calme','J’ai besoin de calme','nuage-irise']];const F=moFreq(),top=Math.max(0,...L.map(x=>F[x[0]]||0));L.sort((a,b)=>(F[b[0]]||0)-(F[a[0]]||0));
+function plus2HTML(){const L=[['carnet:fait','Une étoile à ma Voie lactée','etoile-gemme-01'],['planning','Un moment au planning','planning'],['journal','Écrire mon journal','journal'],['focus','Lancer un focus','focus'],['epargne','Mettre de côté','epargne'],['objectifs','Une nouvelle fiche','objectifs'],['x:calme','J’ai besoin de calme','nuage-irise']];const F=moFreq(),top=Math.max(0,...L.map(x=>F[x[0]]||0));L.sort((a,b)=>(F[b[0]]||0)-(F[a[0]]||0));
  return`<div class="plus2" id="plus2" role="menu">${L.map(([v,t,ic])=>`<a href="#" data-act="plus2go" data-go data-v="${v}" role="menuitem"${top>=3&&(F[v]||0)===top?' class="mo-top"':''}><img src="img/${ic}.webp" alt="">${t}</a>`).join('')}</div>`}
 /* Lumi assistante : voix + actions */
 const AS={on:false,rec:null,txt:'',ans:'',busy:false,last:''};
