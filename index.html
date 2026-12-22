@@ -2423,6 +2423,23 @@ body.guest main#view{padding-top:max(16px,env(safe-area-inset-top))}
 .prpages{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 10px}
 .prpages label{display:flex;gap:8px;align-items:center;font-size:14px}
 .prsteps{padding-left:20px;margin:6px 0}
+
+/* v198 Lot 2 */
+.corpsf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.corpsf label{display:flex;flex-direction:column;font-size:13px;gap:3px;color:var(--ink2,#74555c)}.corpsf input{width:100%}
+.cphead{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.cpring{--p:0;flex:0 0 96px;height:96px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card,#fffaf5) 78%,transparent 79%),conic-gradient(var(--a1,#e8799a) calc(var(--p)*1%),rgba(232,121,154,.18) 0)}.cpring b{font-size:18px;line-height:1.1}
+.cpmsg{margin:0;font-size:15px;line-height:1.4}.cpms{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.cpms span{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.05);color:#8a6b72}.cpms span.on{background:var(--a1,#e8799a);color:#fff}
+.corpsc{width:100%;height:auto;display:block;margin:4px 0}.cpdiffs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.cpdiff{font-size:12.5px;background:rgba(232,121,154,.1);padding:3px 8px;border-radius:8px}
+.cplist{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:200px;overflow:auto}.cplist button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:rgba(0,0,0,.03);border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;color:inherit;cursor:pointer}.cplist span{color:#8a6b72}
+.cpgoal{display:block;text-align:center;margin-top:10px}
+.cypred{margin:12px 0 8px;font-size:14.5px}.cystrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cy{display:grid;place-content:center;aspect-ratio:1;border-radius:10px;background:rgba(0,0,0,.04);font-size:12.5px}.cy.p{background:#f4a9be;color:#fff}.cy.pp{background:repeating-linear-gradient(45deg,#fbd3df 0 4px,#fde7ee 4px 8px)}.cy.low{background:#e6dcfa}.cy.now{outline:2px solid var(--a1,#e8799a);outline-offset:1px}
+.cyleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.cyleg span{display:flex;align-items:center;gap:5px}.cyleg i.cy{width:14px;height:14px;border-radius:4px;aspect-ratio:auto}
+.cyhist{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.cyhist span{font-size:12.5px;background:rgba(0,0,0,.04);border-radius:99px;padding:2px 4px 2px 10px;display:flex;align-items:center;gap:2px}
+.tristack{position:relative;height:210px;margin:6px auto 12px;max-width:320px}.tricard{position:absolute;inset:0;border-radius:20px;background:var(--card,#fffaf5);box-shadow:0 8px 24px rgba(116,85,92,.16);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;transition:transform .2s ease,opacity .2s}
+.tricard.back.b1{transform:translateY(8px) scale(.96);opacity:.7}.tricard.back.b2{transform:translateY(16px) scale(.92);opacity:.45}.tricard.top{touch-action:none;cursor:grab;user-select:none}.tricard b{font-size:20px;line-height:1.25}.tritime{font-size:13px;color:#8a6b72;margin-bottom:6px}
+.trihint{position:absolute;top:12px;font-style:normal;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;opacity:0;transition:opacity .12s}.trihint.l{left:12px;background:#ffe3c2}.trihint.r{right:12px;background:#d4f3dc}.trihint.u{left:50%;transform:translateX(-50%);background:#e6dcfa}.tricard.gl .l,.tricard.gr .r,.tricard.gu .u{opacity:1}
+.tribtns{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.trisum{text-align:center;font-size:15px}.linkb{background:none;border:0;text-decoration:underline;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.oftoday{margin-bottom:14px}.oftimgs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.oftimgs img{width:78px;height:98px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){.tricard{transition:none}}
 </style>
 </head>
 <body>
@@ -3240,7 +3257,7 @@ function ppDetail(p){const gifts=p.gifts||[];const tot=gifts.filter(g=>!g.got).r
  <label>Sa couleur</label><div class="row">${['#f6b8c8','#f9d27a','#a8d5a2','#9fd0ec','#c7b2ee','#f4a582','#e7e1d4','#9b2c3b'].map(c=>`<button class="sw ${p.color===c?'on':''}" data-act="ppcolor" data-v="${c}" style="background:${c}" aria-label="Couleur"></button>`).join('')}</div>
  ${f('likes','Ce qu’elle ou il aime','Ses animés, sa couleur préférée, ses passions…',1)}${f('nope','Ce qu’elle ou il n’aime pas','Allergies, trucs à éviter…',1)}${f('style','Son style','Pastel, gothique, sportif…')}${f('sizes','Tailles et pointure','M, 38…')}${f('notes','Petits souvenirs et notes','Ce qu’on a fait ensemble, ce qu’elle m’a dit…',1)}</section>
  <section class="card"><div class="row between"><h3>Idées de cadeaux</h3>${tot?`<b>${eur(tot)}</b>`:''}</div><div class="lst">${gifts.map(g=>`<div class="li it" style="grid-template-columns:auto minmax(0,1fr) 5.5em auto"><button class="check ${g.got?'done':''}" data-act="gfgot" data-id="${g.id}" aria-label="Offert"></button><input data-gf="t" data-gid="${g.id}" value="${esc(g.t)}" aria-label="Cadeau" class="${g.got?'done-t':''}"><input data-gf="prix" data-gid="${g.id}" type="number" value="${g.prix||''}" placeholder="€" aria-label="Prix"><button class="x" data-act="gfdel" data-id="${g.id}" aria-label="Supprimer">×</button><input data-gf="lien" data-gid="${g.id}" value="${esc(g.lien||'')}" placeholder="Lien (facultatif)" style="grid-column:2/-1" aria-label="Lien"></div>`).join('')}</div>
- <div class="row" style="margin-top:8px"><button class="chip" data-act="gfadd">+ Une idée</button><button class="chip" data-act="gfclaude">Demander des idées à Claude</button></div><p class="small muted">Coche quand c’est offert. L’anniversaire apparaît dans ton planning, dans tes notifications 7 jours avant, et dans l’export de ton calendrier.</p></section></div>`}
+ <div class="row" style="margin-top:8px"><button class="chip" data-act="gfadd">+ Une idée</button><button class="chip" data-act="gfclaude">Demander des idées à Claude</button></div>${p.bm&&bdIn(p)>14&&gifts.some(g=>!g.got)?`<p class="small" style="margin:6px 0 0">Je te rappellerai ces idées sur l’accueil 14 jours avant son anniversaire.</p>`:''}<p class="small muted">Coche quand c’est offert. L’anniversaire apparaît dans ton planning, dans tes notifications 7 jours avant, et dans l’export de ton calendrier.</p></section></div>`}
 
 /* ---------- comptes à rebours ---------- */
 function cdItems(){const st=ST(),t=TODAY();const l=(st.cds||[]).filter(c=>c.d>=t).map(c=>({...c,n:Math.round((pd(c.d)-pd(t))/864e5)}));people().filter(p=>bdIn(p)<=45).forEach(p=>l.push({id:'bd'+p.id,t:'Anniv de '+(p.name||'?'),n:bdIn(p),ic:p.photo?null:(p.av||'btn-heart'),bd:1}));return l.sort((a,b)=>a.n-b.n)}
@@ -3339,7 +3356,7 @@ const OSLOTS=[['haut','Haut'],['bas','Bas'],['chaussures','Chaussures'],['acc','
 const outfits=()=>Object.keys(D).filter(k=>k.startsWith('of-')&&D[k]).map(k=>Object.assign({k},D[k])).sort((a,b)=>(b.at||0)-(a.at||0));
 function ofSlot(o,s,n){const im=o.p&&o.p[s];return`<button class="ofs ofs-${s} ${im?'has':''}" data-act="ofimg" data-k="${o.k}" data-s="${s}" data-ctx="ofs:${o.k}:${s}" aria-label="${n}">${im?`<img src="${safeImg(im)}" alt="${n}">`:`<span>＋ ${n}</span>`}</button>`}
 function vOutfits(){const os=outfits();const f=state.ofTag||'';const tags=[...new Set(os.flatMap(o=>o.tags||[]))];const list=f?os.filter(o=>(o.tags||[]).includes(f)):os;
- return`<div class="row between page-title"><h2>Mes outfits</h2><div class="row"><a class="chip" href="#board">Vision board</a><button class="btn" data-act="ofnew">+ Nouvel outfit</button></div></div>
+ return`<div class="row between page-title"><h2>Mes outfits</h2><div class="row"><a class="chip" href="#board">Vision board</a><button class="btn" data-act="ofnew">+ Nouvel outfit</button></div></div>${ofTodayHTML()}
  ${tags.length?`<div class="row" style="margin-bottom:12px"><button class="chip ${f?'':'on'}" data-act="oftag" data-v="">Tous</button>${tags.map(t=>`<button class="chip ${f===t?'on':''}" data-act="oftag" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
  ${list.length?`<div class="ofgrid">${list.map(o=>`<article class="ofc" data-ctx="of:${o.k}"><input class="oft" data-oft="${o.k}" value="${esc(o.t||'')}" placeholder="Nom de l’outfit"><div class="ofb">${OSLOTS.map(([s,n])=>ofSlot(o,s,n)).join('')}</div>
   <input class="small" data-oftags="${o.k}" value="${esc((o.tags||[]).join(', '))}" placeholder="Étiquettes : été, cours, soirée…"><textarea class="ta small" data-ofnote="${o.k}" rows="1" placeholder="Petite note, lien Pinterest…">${esc(o.note||'')}</textarea>
@@ -4891,7 +4908,7 @@ function asJrAnswer(raw){const n=asNorm(raw);const Q=asJrQs();const step=Q[AS.jr
 const OV={k:'',d:{}};
 function ovOpen(k,d){if(k!=='lock'&&lkNeed('ov:'+k)){lkAsk('open',k,d);return}if(guestOn()&&k!=='lock')return;OV.k=k;OV.d=d||{};ovUp()}
 function ovClose(){OV.k='';clearInterval(OV.t);OV.t=null;try{speechSynthesis.cancel()}catch(e){}ovUp()}
-function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
+function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive,corps:ovCorps,cycle:ovCycle,tri:ovTri})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
 const ovTimer=(sec,el)=>{clearInterval(OV.t);OV.end=Date.now()+sec*1000;OV.t=setInterval(()=>{const r=Math.max(0,Math.round((OV.end-Date.now())/1000));const x=document.getElementById(el);if(x)x.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');if(!r){clearInterval(OV.t);OV.t=null;if(OV.k==='start'){OV.d.over=1;ovUp();asSay('Bravo ! Cinq minutes, c’est fait. Tu continues ou tu t’arrêtes là, les deux sont très bien.')}}},500)};
 /* 80 : par où commencer */
 function startPick(skip){const t=TODAY();const now=new Date().getHours()*60+new Date().getMinutes();const c=[];
@@ -5165,7 +5182,7 @@ function vHomeBento(){const st=ST(),t=TODAY(),gs=goals(),stars=gs.filter(g=>g.st
  const hid=(C.hid||[]);
  const anim=state.b2seen!==1;state.b2seen=1;return`${state.b2edit?b2panelHTML():`<div class="b2tools"><a class="b2edbtn" href="#tdb" data-go="1" style="text-decoration:none">Mode bureau</a><button class="b2edbtn" data-act="b2edit"><img src="img/palette.webp" alt="">Personnaliser</button></div>`}<div class="b2g ${anim&&!state.b2edit?'b2anim':''}" data-cc="${esc(C.cc||'creme')}" style="--gap:${+C.gap||16}px">${ord.filter(k=>!hid.includes(k)&&T[k]).map(tile).map((h,i)=>h.replace('style="--w:','style="--i:'+i+';--w:')).join('')}</div>`}
 
-function vHome(){if(UI2())return shiftHTML()+evoNudgeHTML()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
+function vHome(){if(UI2())return shiftHTML()+cycNudge()+triNudge()+giftNudge()+evoNudgeHTML()+ofHomeHTML()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
 function vHomeScreen(){const st=ST(),gs=goals(),stars=gs.filter(g=>g.star);const totS=gs.reduce((a,g)=>a+saved(g),0),totT=gs.reduce((a,g)=>a+target(g),0);
  const tiles=['objectifs','board','carnet','planning','epargne','journal','focus','petales'];
  const S={
@@ -5235,7 +5252,9 @@ function carnetSecs(){const n=(a,one,many)=>a?a+' '+(a>1?many:one):'';const fait
   {id:'discord',href:'#discord',t:'Mon serveur Discord',d:'Emojis, merch et idées',img:'ic-discord-fraise',c:'#e3e4ff',n:n(((D.dsc||{}).it||[]).length,'idée','idées')}]],
  ['vie','Ma vie pratique','Les choses sérieuses, rangées',[
   {id:'permis',href:'#permis',t:'Permis',d:'Code et heures de conduite',img:'rosette',c:'#fff0bf',n:''},
-  {id:'vie',href:'#vie',t:'Vie pratique',d:'Santé, papiers, abonnements',img:'coeur-verre',c:'#ffe0e8',n:''}]]]}
+  {id:'vie',href:'#vie',t:'Vie pratique',d:'Santé, papiers, abonnements',img:'coeur-verre',c:'#ffe0e8',n:''},
+  {id:'corps',act:'corpsopen',t:'Mon chemin',d:'Suivi doux, une fois par mois',img:'rosette',c:'#ffe6ef',n:''},
+  {id:'cycle',act:'cycopen',t:'Mon énergie',d:'Cycle et journées douces',img:'nuage-irise',c:'#eee6ff',n:''}]]]}
 function carnetHome(S){S=S.map(([k,t,sub,items])=>[k,t,sub,items.filter(x=>pgShown(x.id))]).filter(x=>x[3].length);const sug=pgSuggest();let last='';try{last=localStorage.getItem('vb-carnet-last')||''}catch(e){}const L=S.flatMap(x=>x[3]).find(x=>x.id===last&&!x.href);let i=0;
  return`<div class="row between page-title"><h2>Mon carnet</h2><button class="chip" data-act="menage">Ranger mes pages</button></div>${sug.length?`<button class="cbsug" data-act="menage">Tu n’as jamais ouvert ${sug.slice(0,3).map(x=>esc(x[1])).join(', ')}${sug.length>3?'…':''} depuis trois semaines. Les ranger ?</button>`:''}
  ${L?`<button class="cbresume" data-act="ctab" data-v="${L.id}" style="--cc:${L.c}"><img src="img/${L.img}.webp" alt=""><span><span class="small">Reprendre là où tu étais</span><b>${esc(L.t)}</b></span><span class="cbgo" aria-hidden="true">›</span></button>`:''}
@@ -5293,7 +5312,7 @@ function vPlan(){const d=state.pDay;const m=d.slice(0,7);const ev=events(m).filt
  const wk=Array.from({length:7},(_,i)=>addDays(start,i));
  let cal='';if(state.pMonth){const f=pd(m+'-01');const off=(f.getDay()+6)%7;const first=addDays(m+'-01',-off);cal=`<div class="month" style="margin-top:12px">${['L','M','M','J','V','S','D'].map(x=>`<div class="small muted" style="font-weight:800">${x}</div>`).join('')}${Array.from({length:42},(_,i)=>{const x=addDays(first,i);const has=events(x.slice(0,7)).some(e=>e.d===x)||goals().some(g=>g.due===x)||bdOn(x).length;return`<button class="${x===d?'on':''} ${has?'has':''} ${x.slice(0,7)!==m?'out':''}" data-act="pday" data-d="${x}">${pd(x).getDate()}</button>`}).join('')}</div>`}
  const dues=goals().filter(g=>g.due===d);
- return shiftHTML()+`<div class="row between page-title"><h2>Mon planning</h2><a class="chip" href="#revisions">Mode révisions</a><button class="chip" data-act="weekgo">${esc(ST().petName||'Lumi')} prépare ma semaine</button><button class="chip" data-act="edtopen">Importer mon emploi du temps</button><button class="chip" data-act="rdvscan">${state.rdvBusy?'Je lis ta capture…':'Ajouter depuis une capture'}</button><div class="row"><button class="btn sm ghost" data-act="pmove" data-n="-7" aria-label="Semaine précédente">‹</button><b>${MOIS[pd(d).getMonth()]} ${pd(d).getFullYear()}</b><button class="btn sm ghost" data-act="pmove" data-n="7" aria-label="Semaine suivante">›</button><button class="chip ${state.pMonth?'on':''}" data-act="pmonth">Mois</button></div></div>
+ return shiftHTML()+`<div class="row between page-title"><h2>Mon planning</h2><button class="chip" data-act="triopen">Trier ma journée</button><a class="chip" href="#revisions">Mode révisions</a><button class="chip" data-act="weekgo">${esc(ST().petName||'Lumi')} prépare ma semaine</button><button class="chip" data-act="edtopen">Importer mon emploi du temps</button><button class="chip" data-act="rdvscan">${state.rdvBusy?'Je lis ta capture…':'Ajouter depuis une capture'}</button><div class="row"><button class="btn sm ghost" data-act="pmove" data-n="-7" aria-label="Semaine précédente">‹</button><b>${MOIS[pd(d).getMonth()]} ${pd(d).getFullYear()}</b><button class="btn sm ghost" data-act="pmove" data-n="7" aria-label="Semaine suivante">›</button><button class="chip ${state.pMonth?'on':''}" data-act="pmonth">Mois</button></div></div>
  ${plWeek(wk,d)}${cal}
  <section class="card askp"><div class="askrow"><img src="${iconSrc(icon('etoile'))}" alt=""><input id="askPl" placeholder="Dis à ${esc(ST().petName||'Lumi')} quoi ajouter… ex : sport jeudi 18h, révisions maths demain 14h pendant 1h" enterkeyhint="send" autocomplete="off"><button class="btn sm" data-act="askplan">Ajouter</button></div><div id="askOut">${askOutHTML()}</div></section>
  <div class="home"><section class="card today">${plHero(d,ev)}
@@ -5952,6 +5971,23 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'guestin':guestSet(true);break;
  case'guestout':if(lkOn())lkAsk('guest');else guestSet(false);break;
  case'bocalopen':ovOpen('bocal');break;
+ case'corpsopen':ovOpen('corps');break;
+ case'cpnew':OV.d.add='new';ovUp();break;
+ case'cpedit':OV.d.add=b.dataset.id;ovUp();break;
+ case'cpback':delete OV.d.add;ovUp();break;
+ case'cpsave':{const g=id=>{const e=document.getElementById(id);return e?e.value:''};const d=g('cpd')||TODAY();const e={id:b.dataset.id||uid(),d};const kg=num(g('cpkg'));if(kg)e.kg=Math.round(kg*10)/10;CORPS_M.forEach(([k])=>{const v=num(g('cp_'+k));if(v)e[k]=v});if(!e.kg&&!CORPS_M.some(([k])=>e[k])){toast('Note au moins une mesure');break}
+  const before=corpsLost();updc('corps',o=>{o.l=(o.l||[]).filter(x=>x.id!==e.id&&!(x.d===e.d&&!b.dataset.id));o.l.push(e)});delete OV.d.add;const after=corpsLost();const hit=CORPS_MS.find(m=>before<m&&after>=m);ovUp();if(hit){try{petals(12)}catch(x){}toast(hit+' kg ! Je suis tellement fière de toi ✦')}else toast('C’est noté, en douceur ✿');break}
+ case'cycopen':ovOpen('cycle');break;
+ case'cycadd':case'cycaddd':{const d=b.dataset.act==='cycadd'?TODAY():(document.getElementById('cycD')||{}).value;if(!d){toast('Choisis une date');break}if(cycList().some(x=>Math.abs((pd(x.d)-pd(d))/864e5)<10)){toast('Déjà noté autour de cette date');break}updc('cycle',o=>{o.l=(o.l||[]);o.l.push({id:uid(),d})});ovUp();toast('Noté. Prends soin de toi ✿');break}
+ case'cycdel':updc('cycle',o=>{o.l=(o.l||[]).filter(x=>x.id!==b.dataset.id)});ovUp();break;
+ case'cycno':try{localStorage.setItem('vb-cyc-no',TODAY())}catch(e){}render();break;
+ case'triopen':triStart();break;
+ case'triact':triDo(b.dataset.v);break;
+ case'triundo':triUndo();break;
+ case'trino':try{localStorage.setItem('vb-tri-day',TODAY())}catch(e){}render();break;
+ case'giftno':try{localStorage.setItem('vb-gift-'+b.dataset.id+'-'+TODAY().slice(0,4),'1')}catch(e){}render();break;
+ case'ofother':{const r=ofPick();if(r){state.ofSkip=(state.ofSkip||[]).concat(r.o.k)}render();break}
+ case'ofno':try{localStorage.setItem('vb-of-no',TODAY())}catch(e){}render();break;
  case'bocadd':{const t=($('#bocIn')||{}).value||'';if(!t.trim())break;updc('bocal',o=>{o.l=(o.l||[]).concat({id:uid(),t:t.trim().slice(0,400),d:TODAY(),at:Date.now()})});petals(3);toast('Glissé dans ton bocal ✿');ovUp();break}
  case'bocpick':OV.d={pick:1};ovUp();break;
  case'bocback':OV.d={};ovUp();break;
@@ -6819,6 +6855,91 @@ function ovEvo(){const d=OV.d;const L=evoList();const cur=TODAY().slice(0,7);
  <div class="evogrid">${[...Array(12)].map((_,i)=>cell(i)).join('')}</div>
  <div class="row" style="justify-content:center;gap:6px;margin-top:12px">${evoGet(cur)?'':`<button class="btn" data-act="evoadd" data-m="${cur}">Ma photo de ${MOIS[+cur.slice(5)-1]}</button>`}${has>=2?`<button class="btn ${evoGet(cur)?'':'ghost'}" data-act="evoplayo">Voir mon évolution</button><button class="btn ghost" data-act="evocmp">Comparer</button>`:''}</div>
  <label class="small evorem"><input type="checkbox" data-evorem="1" ${ST().evoRem===false?'':'checked'}> Me le rappeler au début de chaque mois</label>`}
+/* ===== v198 Lot 2 ===== */
+/* ---------- 103 : suivi doux du corps ---------- */
+const CORPS_M=[['t','Tour de taille'],['h','Hanches'],['p','Poitrine'],['c','Cuisse'],['b','Bras']];
+const CORPS_MS=[2,5,10,15,20,25,30];
+const corpsList=()=>(((D.corps||{}).l)||[]).filter(x=>x&&x.d).sort((a,b)=>a.d<b.d?-1:1);
+const corpsGoal=()=>num((D.corps||{}).goal)||30;
+function corpsLost(){const L=corpsList().filter(x=>num(x.kg));if(L.length<2)return 0;return Math.round((num(L[0].kg)-num(L[L.length-1].kg))*10)/10}
+function corpsCurve(){const L=corpsList().filter(x=>num(x.kg));if(L.length<2)return'';const v=L.map((x,i)=>{const a=L.slice(Math.max(0,i-1),i+2).map(y=>num(y.kg));return a.reduce((p,q)=>p+q,0)/a.length});
+ const mn=Math.min(...v)-1,mx=Math.max(...v)+1,W=300,H=90;const pts=v.map((y,i)=>[(i/(v.length-1))*W,H-((y-mn)/(mx-mn))*H]);
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ return`<svg class="corpsc" viewBox="-6 -6 312 102" aria-label="Ta tendance, lissée"><path d="${d}" fill="none" stroke="var(--a1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="var(--card)" stroke="var(--a1)" stroke-width="2"/>`).join('')}</svg>`}
+function corpsMsg(lost){const L=String(lost).replace('.',',');if(lost>=30)return'30 kg. Tu l’as fait. Prends le temps de mesurer tout ce chemin ✦';if(lost>=10)return L+' kg : c’est déjà une immense victoire. Tout le reste est du bonus ✿';if(lost>=5)return L+' kg, c’est énorme. Ton corps te remercie.';if(lost>=2)return L+' kg déjà ! Le plus dur, c’est de commencer, et tu l’as fait.';if(lost>0)return'Ça bouge doucement dans le bon sens. Continue à ton rythme.';if(lost<0)return'Le corps fluctue (eau, cycle, sommeil…). C’est la tendance sur plusieurs mois qui compte, pas un chiffre.';return'Chaque mesure est juste une info, jamais un jugement.'}
+function ovCorps(){const d=OV.d;const L=corpsList();const lost=corpsLost();const g=corpsGoal();const last=L[L.length-1];
+ if(d.add){const e=d.add==='new'?{d:TODAY()}:(L.find(x=>x.id===d.add)||{d:TODAY()});
+  return`<span class="lab">Suivi doux du corps</span><h2>${d.add==='new'?'Nouvelle mesure':'Modifier'}</h2><div class="corpsf"><label>Date<input type="date" id="cpd" value="${esc(e.d)}"></label><label>Poids (kg)<input type="number" step="0.1" inputmode="decimal" id="cpkg" value="${e.kg||''}" placeholder="facultatif"></label>${CORPS_M.map(([k,n])=>`<label>${n} (cm)<input type="number" step="0.5" inputmode="decimal" id="cp_${k}" value="${e[k]||''}" placeholder="facultatif"></label>`).join('')}</div>
+  <div class="row" style="justify-content:center;gap:6px;margin-top:12px"><button class="btn" data-act="cpsave" data-id="${e.id||''}">Enregistrer</button><button class="btn ghost" data-act="cpback">Annuler</button></div>`}
+ const ms=CORPS_MS.filter(m=>m<=g);const pct=Math.max(0,Math.min(100,Math.round(lost/g*100)));
+ const md=k=>{const a=L.filter(x=>num(x[k]));if(a.length<2)return'';const df=Math.round((num(a[a.length-1][k])-num(a[0][k]))*10)/10;return df?`<span class="cpdiff">${(CORPS_M.find(x=>x[0]===k)||[])[1]} : ${df>0?'+':''}${String(df).replace('.',',')} cm</span>`:''};
+ return`<span class="lab">Suivi doux du corps</span><h2>Mon chemin</h2><p class="small" style="margin:0 0 10px">Une mesure par mois suffit. Rien de tout ça n’apparaît sur l’accueil.</p>
+ ${L.length?`<div class="cphead"><div class="cpring" style="--p:${pct}"><b>${lost>0?String(lost).replace('.',',')+' kg':'—'}</b><span class="small">sur ${g} kg</span></div><p class="cpmsg">${esc(corpsMsg(lost))}</p></div>
+ <div class="cpms">${ms.map(m=>`<span class="${lost>=m?'on':''}">${m} kg</span>`).join('')}</div>${corpsCurve()}<div class="cpdiffs">${CORPS_M.map(([k])=>md(k)).join('')}</div>
+ <div class="cplist">${L.slice().reverse().map(x=>`<button data-act="cpedit" data-id="${x.id}"><b>${esc(fdate(x.d))}</b><span>${x.kg?String(x.kg).replace('.',',')+' kg':''}${CORPS_M.filter(([k])=>x[k]).map(([k,n])=>' · '+n.split(' ').pop().toLowerCase()+' '+x[k]).join('')}</span></button>`).join('')}</div>`:`<p class="small" style="text-align:center">Pas encore de mesure. La première sert juste de point de départ.</p>`}
+ <div class="row" style="justify-content:center;gap:6px;margin-top:12px"><button class="btn" data-act="cpnew">${L.length?'Ajouter une mesure':'Ma première mesure'}</button><button class="btn ghost" data-act="evoopen">Mes photos</button></div>
+ <label class="small cpgoal">Mon objectif : <input type="number" min="1" max="80" data-cpgoal="1" value="${g}" style="width:70px"> kg</label>`}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-cpgoal]')){updc('corps',o=>{o.goal=Math.max(1,Math.min(80,num(t.value)||30))});ovUp()}});
+
+/* ---------- 109 : suivi de cycle doux ---------- */
+const cycList=()=>(((D.cycle||{}).l)||[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)).sort((a,b)=>a.d<b.d?-1:1);
+function cycAvg(){const L=cycList();const g=[];for(let i=1;i<L.length;i++){const n=Math.round((pd(L[i].d)-pd(L[i-1].d))/864e5);if(n>=20&&n<=45)g.push(n)}const a=g.slice(-6);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):28}
+const cycLen=()=>num((D.cycle||{}).len)||5;
+function cycNext(){const L=cycList();if(!L.length)return'';let n=addDays(L[L.length-1].d,cycAvg());while(n<addDays(TODAY(),-3))n=addDays(n,cycAvg());return n}
+function cycDay(d){const L=cycList();if(!L.length)return'';const len=cycLen();for(const x of L){const k=Math.round((pd(d)-pd(x.d))/864e5);if(k>=0&&k<len)return'p'}const n=cycNext();if(!n)return'';const k=Math.round((pd(d)-pd(n))/864e5);if(k>=0&&k<len)return'pp';if(k>=-2&&k<0)return'low';return''}
+function ovCycle(){const L=cycList();const n=cycNext();const inN=n?Math.round((pd(n)-pd(TODAY()))/864e5):null;
+ const strip=[...Array(35)].map((_,i)=>{const d=addDays(TODAY(),i-3);const c=cycDay(d);return`<span class="cy ${c} ${d===TODAY()?'now':''}" title="${esc(fdate(d))}"><b>${pd(d).getDate()}</b></span>`}).join('');
+ return`<span class="lab">Mon cycle</span><h2>Écouter mon énergie</h2><p class="small" style="margin:0 0 10px">Note le premier jour de tes règles. L’app devine les prochaines et les jours où tu auras peut-être moins d’énergie, pour alléger ton planning. Tout reste privé.</p>
+ <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn" data-act="cycadd">Elles commencent aujourd’hui</button><input type="date" id="cycD" max="${TODAY()}" aria-label="Autre date"><button class="btn ghost sm" data-act="cycaddd">Ajouter cette date</button></div>
+ ${L.length?`<p class="cypred">${inN===null?'':inN<=0&&inN>-cycLen()?'C’est sans doute en ce moment. Prends soin de toi ✿':inN>0?`Prochaines règles prévues vers le <b>${esc(fdate(n))}</b> (dans ${inN} jour${inN>1?'s':''}).`:''} Cycle moyen : ${cycAvg()} jours.</p>
+ <div class="cystrip">${strip}</div><div class="cyleg small"><span><i class="cy p"></i>règles notées</span><span><i class="cy pp"></i>prévues</span><span><i class="cy low"></i>énergie peut-être plus basse</span></div>
+ <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" data-cycsoft="1" ${ST().cycSoft===false?'':'checked'}> Me proposer d’alléger mon planning ces jours-là</label>
+ <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px">Durée habituelle : <input type="number" min="2" max="10" data-cyclen="1" value="${cycLen()}" style="width:60px"> jours</label>
+ <div class="cyhist">${L.slice().reverse().slice(0,12).map(x=>`<span>${esc(fdate(x.d))}<button class="x" data-act="cycdel" data-id="${x.id}" aria-label="Retirer">×</button></span>`).join('')}</div>`:''}`}
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches)return;if(t.matches('[data-cycsoft]')){setS(s=>{s.cycSoft=t.checked})}if(t.matches('[data-cyclen]')){updc('cycle',o=>{o.len=Math.max(2,Math.min(10,num(t.value)||5))});ovUp()}});
+function cycNudge(){try{if(ST().cycSoft===false||!cycList().length)return'';const c=cycDay(TODAY());if(!c)return'';if(localStorage.getItem('vb-cyc-no')===TODAY())return'';
+ return`<section class="shift" aria-label="Journée douce"><img src="img/nuage-irise.webp" alt=""><div class="shb"><b>Journée douce prévue ✿ Ton énergie sera peut-être plus basse aujourd’hui.</b><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-act="triopen">Alléger ma journée</button><button class="btn sm ghost" data-act="cycno">Ça va</button></div></div></section>`}catch(e){return''}}
+
+/* ---------- 111 : trier ma journée en cartes ---------- */
+const TRI={ids:[],i:0,n:{k:0,l:0,d:0},undo:[]};
+function triEvents(){const t=TODAY();return events(t.slice(0,7)).filter(e=>e.d===t&&!e.done&&e.title).sort((a,b)=>(a.t||'')<(b.t||'')?-1:1)}
+function triStart(){TRI.ids=triEvents().map(e=>e.id);TRI.i=0;TRI.n={k:0,l:0,d:0};TRI.undo=[];try{localStorage.setItem('vb-tri-day',TODAY())}catch(e){}ovOpen('tri')}
+function ovTri(){const m=TODAY().slice(0,7);const all=events(m);const id=TRI.ids[TRI.i];const e=all.find(x=>x.id===id);
+ if(!TRI.ids.length)return`<span class="lab">Trier ma journée</span><h2>Rien à trier</h2><p class="small" style="text-align:center">Ton planning d’aujourd’hui est vide ou déjà fait. Profite ✿</p><div class="row" style="justify-content:center"><button class="btn" data-act="ovclose">Fermer</button></div>`;
+ if(!e||TRI.i>=TRI.ids.length)return`<span class="lab">Trier ma journée</span><h2>C’est trié ✦</h2><p class="trisum">${TRI.n.k} gardé${TRI.n.k>1?'s':''} · ${TRI.n.l} décalé${TRI.n.l>1?'s':''} à demain · ${TRI.n.d} retiré${TRI.n.d>1?'s':''}</p><div class="row" style="justify-content:center;gap:6px">${TRI.undo.length?'<button class="btn ghost" data-act="triundo">Annuler le dernier</button>':''}<a class="btn" href="#planning" data-act="ovclose">Voir ma journée</a></div>`;
+ const left=TRI.ids.length-TRI.i;
+ return`<span class="lab">Trier ma journée</span><h2>${left} carte${left>1?'s':''} à trier</h2><p class="small" style="text-align:center;margin:0 0 8px">Glisse à droite pour garder, à gauche pour demain, vers le haut si ce n’est plus utile.</p>
+ <div class="tristack">${TRI.ids.slice(TRI.i+1,TRI.i+3).map((x,j)=>`<div class="tricard back b${j+1}"></div>`).reverse().join('')}<div class="tricard top" id="triTop"><span class="tritime">${esc(e.t||'')}${e.dur?' · '+e.dur+' min':''}</span><b>${esc(e.title)}</b><i class="trihint l">Demain</i><i class="trihint r">Je garde</i><i class="trihint u">Plus besoin</i></div></div>
+ <div class="tribtns"><button class="btn ghost" data-act="triact" data-v="l" aria-label="Décaler à demain">← Demain</button><button class="btn ghost" data-act="triact" data-v="d" aria-label="Plus besoin">↑ Plus besoin</button><button class="btn" data-act="triact" data-v="k" aria-label="Je garde">Je garde →</button></div>${TRI.undo.length?'<p style="text-align:center;margin-top:6px"><button class="linkb" data-act="triundo">Annuler le dernier</button></p>':''}`}
+function triDo(v){const m=TODAY().slice(0,7);const id=TRI.ids[TRI.i];const P=D['p-'+m];if(!P||!P.ev)return;const e=P.ev.find(x=>x.id===id);if(!e){TRI.i++;ovUp();return}
+ if(v==='l'){evMove(id,m,{d:addDays(TODAY(),1)});TRI.undo.push({v,id});TRI.n.l++}
+ else if(v==='d'){const i=P.ev.findIndex(x=>x.id===id);const old=clone(P.ev[i]);P.ev.splice(i,1);save('p-'+m);TRI.undo.push({v,id,old});TRI.n.d++}
+ else{TRI.undo.push({v,id});TRI.n.k++}
+ try{sfx('pop')}catch(e){}TRI.i++;ovUp();render()}
+function triUndo(){const u=TRI.undo.pop();if(!u)return;const m=TODAY().slice(0,7);if(u.v==='l'){evMove(u.id,addDays(TODAY(),1).slice(0,7),{d:TODAY()});TRI.n.l--}else if(u.v==='d'){const k='p-'+m;D[k]=D[k]||{ev:[]};D[k].ev=D[k].ev||[];D[k].ev.push(u.old);save(k);TRI.n.d--}else TRI.n.k--;TRI.i=Math.max(0,TRI.i-1);ovUp();render()}
+let triDrag=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('#triTop');if(!c)return;triDrag={x:e.clientX,y:e.clientY,c};c.setPointerCapture&&c.setPointerCapture(e.pointerId);c.style.transition='none'});
+document.addEventListener('pointermove',e=>{if(!triDrag)return;const dx=e.clientX-triDrag.x,dy=e.clientY-triDrag.y;const c=triDrag.c;c.style.transform=`translate(${dx}px,${Math.min(0,dy)}px) rotate(${dx/18}deg)`;c.classList.toggle('gl',dx<-50&&Math.abs(dx)>-dy);c.classList.toggle('gr',dx>50&&dx>-dy);c.classList.toggle('gu',dy<-60&&-dy>Math.abs(dx))});
+document.addEventListener('pointerup',e=>{if(!triDrag)return;const dx=e.clientX-triDrag.x,dy=e.clientY-triDrag.y;const c=triDrag.c;triDrag=null;c.style.transition='';let v='';if(dy<-90&&-dy>Math.abs(dx))v='d';else if(dx>90)v='k';else if(dx<-90)v='l';
+ if(!v){c.style.transform='';c.classList.remove('gl','gr','gu');return}c.style.transform=v==='d'?'translateY(-140%)':`translateX(${v==='k'?140:-140}%) rotate(${v==='k'?14:-14}deg)`;c.style.opacity='0';setTimeout(()=>triDo(v),200)});
+function triNudge(){try{const h=new Date().getHours();if(h<5||h>=13)return'';if(localStorage.getItem('vb-tri-day')===TODAY())return'';const n=triEvents().length;if(n<3)return'';
+ return`<section class="shift" aria-label="Trier ma journée"><img src="img/cadre-polaroid-pois.webp" alt=""><div class="shb"><b>${n} moments prévus aujourd’hui. On les trie en 30 secondes ?</b><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-act="triopen">Trier ma journée</button><button class="btn sm ghost" data-act="trino">Pas besoin</button></div></div></section>`}catch(e){return''}}
+
+/* ---------- 112 : idées cadeaux, rappel ---------- */
+function giftNudge(){try{const Y=TODAY().slice(0,4);const p=people().find(x=>{const n=bdIn(x);return n>=0&&n<=14&&(x.gifts||[]).some(g=>!g.got&&g.t)&&localStorage.getItem('vb-gift-'+x.id+'-'+Y)!=='1'});if(!p)return'';const G=(p.gifts||[]).filter(g=>!g.got&&g.t);const tot=G.reduce((a,g)=>a+num(g.prix),0);const n=bdIn(p);
+ return`<section class="shift" aria-label="Anniversaire bientôt"><img src="${ppAv(p)}" alt=""><div class="shb"><b>${n===0?'C’est l’anniversaire de '+esc(p.name||'ton proche')+' aujourd’hui !':'Anniversaire de '+esc(p.name||'ton proche')+' dans '+n+' jour'+(n>1?'s':'')}</b><p class="small" style="margin:4px 0 0">Tu avais noté ${G.length} idée${G.length>1?'s':''} cadeau${tot?' (environ '+eur(tot)+')':''} : ${G.slice(0,3).map(g=>esc(g.t)).join(', ')}${G.length>3?'…':''}</p><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-act="ppsel" data-id="${p.id}">Voir mes idées</button><button class="btn sm ghost" data-act="giftno" data-id="${p.id}">Plus tard</button></div></div></section>`}catch(e){return''}}
+
+/* ---------- 113 : tenue selon la météo ---------- */
+const OFW={froid:['hiver','froid','pull','manteau','doudoune','écharpe','echarpe','cosy'],frais:['mi-saison','automne','frais','veste','gilet','trench'],doux:['printemps','doux','mi-saison','jean','léger','leger'],chaud:['été','ete','chaud','short','robe','soleil','plage','léger','leger'],pluie:['pluie','imperméable','impermeable','bottes','parapluie']};
+function ofWeather(){const m=MET();const c=m&&m.cur;if(!c)return null;const t=num(c.max!=null?c.max:c.t);const rain=(c.rain!=null&&c.rain>=50)||[51,53,55,61,63,65,80,81,82,95].includes(+c.code);const k=t<10?'froid':t<17?'frais':t<24?'doux':'chaud';return{k,rain,t:Math.round(t),min:Math.round(num(c.min)),lab:{froid:'Il fait froid',frais:'Il fait frais',doux:'Il fait doux',chaud:'Il fait chaud'}[k]+(rain?', avec de la pluie':'')}}
+function ofPick(){const os=outfits().filter(o=>o.p&&Object.values(o.p).some(Boolean));if(!os.length)return null;const w=ofWeather();const skip=state.ofSkip||[];
+ const tg=o=>(o.tags||[]).map(x=>String(x).toLowerCase());const sc=o=>{if(!w)return 0;let s=0;const T=tg(o);if(T.some(x=>OFW[w.k].some(k=>x.includes(k))))s+=2;if(w.rain&&T.some(x=>OFW.pluie.some(k=>x.includes(k))))s+=2;const opp={froid:'chaud',chaud:'froid'}[w.k];if(opp&&T.some(x=>OFW[opp].some(k=>x.includes(k))))s-=3;return s};
+ let c=os.filter(o=>!skip.includes(o.k));if(!c.length){state.ofSkip=[];c=os}const best=Math.max(...c.map(sc));const top=c.filter(o=>sc(o)===best);const seed=(+TODAY().replace(/-/g,''))+(skip.length*7);return{o:top[seed%top.length],w,matched:best>0}}
+function ofTodayHTML(){const r=ofPick();if(!r)return'';const{o,w,matched}=r;const im=Object.values(o.p||{}).filter(Boolean).slice(0,4);
+ return`<section class="card oftoday"><div class="row between"><div><span class="lab">Tenue du jour</span><h3 style="margin:2px 0">${esc(o.t||'Mon outfit')}</h3><p class="small" style="margin:0">${w?esc(w.lab)+` · ${w.min}° à ${w.t}°`:'Active la météo pour une tenue adaptée au temps.'}</p></div><button class="btn sm ghost" data-act="ofother">Une autre ?</button></div>
+ <div class="oftimgs">${im.map(x=>`<img src="${safeImg(x)}" alt="">`).join('')}</div>${w&&!matched?'<p class="small" style="margin:6px 0 0">Astuce : ajoute des étiquettes comme « froid », « pluie », « été » ou « mi-saison » à tes outfits pour des choix plus justes.</p>':''}${w?'':'<button class="chip" data-act="meteoon">Activer la météo</button>'}</section>`}
+function ofHomeHTML(){try{if(ST().ofHome===false)return'';const h=new Date().getHours();if(h<5||h>=12)return'';if(localStorage.getItem('vb-of-no')===TODAY())return'';const x=ofTodayHTML();return x?x.replace('<button class="btn sm ghost" data-act="ofother">Une autre ?</button>','<div class="row" style="gap:6px"><button class="btn sm ghost" data-act="ofother">Une autre ?</button><button class="btn sm ghost" data-act="ofno" aria-label="Masquer pour aujourd’hui">×</button></div>'):''}catch(e){return''}}
+
 function evoNudgeHTML(){try{if(!UI2()||ST().evoRem===false||!evoList().length)return'';const cur=TODAY().slice(0,7);if(evoGet(cur)||+TODAY().slice(8)>12)return'';if(localStorage.getItem('vb-evono')===cur)return'';
  return`<section class="shift evonudge" aria-label="Photo du mois"><img src="img/cadre-appareil-rose.webp" alt=""><div class="shb"><b>C’est le moment de ta photo de ${MOIS[+cur.slice(5)-1]} ✦</b><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-act="evoadd" data-m="${cur}">Ajouter ma photo</button><button class="btn sm ghost" data-act="evono">Plus tard</button></div></div></section>`}catch(e){return''}}
 document.addEventListener('input',e=>{const t=e.target;if(!t.matches)return;if(t.matches('[data-evoi]')&&OV.k==='evo'){OV.d.i=+t.value;const L=evoList();const imgs=document.querySelectorAll('#ovW .evobig img');imgs.forEach((im,j)=>im.classList.toggle('on',j===OV.d.i));const h=document.querySelector('#ovW h2');if(h&&L[OV.d.i])h.textContent=evoLab(L[OV.d.i].id)}});
