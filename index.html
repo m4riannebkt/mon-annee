@@ -2356,6 +2356,12 @@ body.lite #skyL .skdots,body.lite #skyL .sks{display:none}
 body.lite #ambL{display:none}
 body.lite .b2ban{isolation:isolate}
 
+
+/* v192 Chat plein écran fluide */
+.lchstage.max{isolation:isolate;transform:translateZ(0)}
+body.lite .lchstage,body.lite .lchstage[class*=lbg-]{animation:none!important}
+body.lite .lspk,body.lite .lchdeco{animation:none!important;text-shadow:none}
+.lchlist{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -6732,7 +6738,7 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
 function moShake(el){el=el||MO.el;if(!el||moRM())return;el.classList.remove('mo-shake');void el.offsetWidth;el.classList.add('mo-shake');setTimeout(()=>el.classList.remove('mo-shake'),450);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 document.addEventListener('invalid',e=>moShake(e.target),true);
 /* 3 : cascade sur chaque page */
-function moEnter(v){if(MO.r===v)return;const first=!MO.r;MO.r=v;if(!UI2()||moRM()||first||v==='accueil')return;const vw=document.getElementById('view');if(!vw||!vw.animate)return;const list=[];for(const k of vw.children){if(k.matches('.backbtn,.b2sub,style,script'))continue;const d=getComputedStyle(k).display;if((d.includes('grid')||d.includes('flex'))&&k.children.length>1&&k.children.length<=24&&!k.matches('.page-title,.row'))list.push(...k.children);else list.push(k);if(list.length>=14)break}list.slice(0,14).forEach((k,j)=>{try{k.animate([{opacity:0,transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],{duration:300,delay:j*40,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}catch(e){}})}
+function moEnter(v){if(MO.r===v)return;const first=!MO.r;MO.r=v;if(!UI2()||moRM()||first||v==='accueil')return;const vw=document.getElementById('view');if(!vw||!vw.animate||vw.querySelector('.lchstage.max'))return;const list=[];for(const k of vw.children){if(k.matches('.backbtn,.b2sub,style,script'))continue;const d=getComputedStyle(k).display;if((d.includes('grid')||d.includes('flex'))&&k.children.length>1&&k.children.length<=24&&!k.matches('.page-title,.row'))list.push(...k.children);else list.push(k);if(list.length>=14)break}list.slice(0,14).forEach((k,j)=>{try{k.animate([{opacity:0,transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],{duration:300,delay:j*40,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}catch(e){}})}
 /* 12 + 19 : arc du pétale vers le compteur, et petite fête à la fin */
 function moTarget(){for(const s of ['#lgPet','.bnav2 a[href="#petales"]','#b2me','.r2me']){const el=document.querySelector(s);if(el){const r=el.getBoundingClientRect();if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight)return el}}return null}
 function moBurst(x,y){const cols=['#e46f99','#e8b54a','#fff','#b0487a',CUR.gold,'#f7c6d9'];for(let i=0;i<18;i++){const d=document.createElement('i');d.className='moburst'+(i%3?'':' st');d.style.background=cols[i%cols.length];document.body.append(d);const a=i/18*Math.PI*2+Math.random()*.35,r=50+Math.random()*60;d.animate([{transform:`translate(${x}px,${y}px) scale(.4)`,opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:`translate(${x+Math.cos(a)*r*.8}px,${y+Math.sin(a)*r*.8}px) scale(1.15)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r+18}px) scale(.3)`,opacity:0}],{duration:780,delay:i%2*40}).onfinish=()=>d.remove()}}
