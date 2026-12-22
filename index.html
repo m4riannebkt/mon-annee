@@ -2478,6 +2478,27 @@ body.thf.pal .ptile.on{box-shadow:0 0 0 4px var(--pS)!important}
 .bklast{text-align:center;font-weight:600;margin:0 0 4px}.bklast.old{color:#b4476a}
 .bkcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}.bkcmp>div{background:rgba(0,0,0,.04);border-radius:14px;padding:10px}.bkcmp p{margin:4px 0 0;font-size:13px}
 .bkopt{display:flex;flex-direction:column;gap:8px}.bkopt button{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;border-radius:16px;background:rgba(0,0,0,.04);padding:12px 14px;font:inherit;color:inherit;cursor:pointer}.bkopt button span{font-size:13px;opacity:.8}.bkopt button.danger{background:#ffe1e6;color:#8f2343}
+
+/* v202 Chat plein écran sur téléphone, sans cadre */
+@media (max-width:700px){
+body:has(.lchstage.max) #petL,body:has(.lchstage.max) #asOrb{display:none!important}
+.lchstage.max{padding:0!important;background-image:none!important}
+.lchstage.max .lspk,.lchstage.max .lchdeco,.lchstage.max .lchmotto{display:none!important}
+.lchstage.max .lchwin{border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none;height:100%!important}
+.lchstage.max .lchtitle{padding:max(8px,env(safe-area-inset-top)) 10px 8px 14px!important;font-size:18px}
+.lchstage.max .lchtitle img{width:30px;height:30px}
+.lchstage.max .lchwb button{width:34px;height:34px;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.28)!important;color:#fff!important;font-size:17px}
+.lchstage.max .lchtool{flex-wrap:nowrap;border-bottom:0!important;padding:6px 8px!important;gap:2px;box-shadow:0 6px 10px -10px rgba(0,0,0,.35)}
+.lchstage.max .lchtool button{min-width:58px;padding:3px 4px;border-width:0!important;flex:0 0 auto}
+.lchstage.max .lchtool img{width:26px;height:26px}
+.lchstage.max .lchtool span{font-size:11px!important;white-space:nowrap}
+.lchstage.max .lchlist{margin:0!important;border:0!important;border-radius:0!important;padding:14px 12px!important;background:var(--lw)}
+.lchstage.max .lchbb{border:0!important;border-radius:18px!important;padding:9px 14px!important;box-shadow:0 2px 6px -3px rgba(0,0,0,.25);font-size:16px!important;line-height:1.45}
+.lchstage.max .lchav{width:34px!important;height:34px!important;border:0!important;border-radius:50%!important}
+.lchstage.max .lchin{padding:8px 10px max(8px,env(safe-area-inset-bottom))!important;background:var(--wbg)}
+.lchstage.max .lchbox{border-radius:20px!important;border-width:1.5px!important}
+.lchstage.max .lchsend{border-radius:20px!important}
+}
 </style>
 </head>
 <body>
