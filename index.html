@@ -7311,7 +7311,7 @@ async function boot(){try{await IDB.open();const v=await IDB.get('D');if(v&&v.se
  if(!D.settings){D=seeds();SEEDED=true}
  try{SHADOW=snapS(D.settings)}catch(e){}
  render();if(!/[?&]wprender=1/.test(location.search))initFirebase();spBack().then(()=>spPoll());try{stepsFromUrl()}catch(e){}try{notesFromUrl()}catch(e){}try{doFromUrl()}catch(e){}try{if(/[?&]ceremonie=1/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>cerOpen(true),700)}}catch(e){}
- try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+ try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')(()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>{try{reg.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});window.addEventListener('focus',up);setInterval(up,30*60e3)}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||window.__swR)return;window.__swR=1;const busy=()=>{const a=document.activeElement;return a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value};if(busy()){toast('Nouvelle version de Lumiii prête : elle s’affichera au prochain lancement')}else{toast('Nouvelle version de Lumiii, je recharge ✦');setTimeout(()=>location.reload(),1200)}})})()}catch(e){}}
 boot();
 }
 </script>
