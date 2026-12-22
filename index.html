@@ -2362,6 +2362,26 @@ body.lite .b2ban{isolation:isolate}
 body.lite .lchstage,body.lite .lchstage[class*=lbg-]{animation:none!important}
 body.lite .lspk,body.lite .lchdeco{animation:none!important;text-shadow:none}
 .lchlist{overscroll-behavior:contain}
+
+/* v195 Mon évolution */
+.evogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:420px){.evogrid{grid-template-columns:repeat(3,1fr)}}
+.evoc{position:relative;aspect-ratio:3/4;border-radius:14px;border:2px dashed color-mix(in srgb,var(--a1) 45%,transparent);background:color-mix(in srgb,var(--pink) 18%,var(--card));display:grid;place-items:center;overflow:hidden;padding:0;cursor:pointer;color:var(--a1)}
+.evoc.has{border-style:solid;border-color:color-mix(in srgb,var(--a1) 35%,transparent)}
+.evoc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evoc .evop{font-size:26px;font-weight:600;opacity:.75}
+.evoc b{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:99px;background:rgba(255,250,245,.92);color:#3b2328;font:600 11.5px Poppins,sans-serif;text-transform:capitalize}
+.evoc i{position:absolute;top:6px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:99px;background:var(--a1);color:#fff;font:600 10.5px Poppins,sans-serif;font-style:normal}
+.evoc.now{border-color:var(--a1)}
+.evoc.fut{opacity:.4;cursor:default}
+.evobig{position:relative;width:100%;aspect-ratio:3/4;max-height:60vh;border-radius:22px;overflow:hidden;background:#f3e6e8}
+.evobig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evobig img:not(.on):not(:only-child){opacity:0}
+.evobig img{transition:opacity .35s ease}
+.evorange{width:100%;margin-top:12px;accent-color:var(--a1)}
+.evodots{display:flex;justify-content:space-between;font-size:11.5px;opacity:.75;text-transform:capitalize}
+.evorem{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+.ovv.ov-evo h2{text-transform:none}
 </style>
 </head>
 <body>
@@ -4830,7 +4850,7 @@ function asJrAnswer(raw){const n=asNorm(raw);const Q=asJrQs();const step=Q[AS.jr
 const OV={k:'',d:{}};
 function ovOpen(k,d){OV.k=k;OV.d=d||{};ovUp()}
 function ovClose(){OV.k='';clearInterval(OV.t);OV.t=null;try{speechSynthesis.cancel()}catch(e){}ovUp()}
-function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
+function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
 const ovTimer=(sec,el)=>{clearInterval(OV.t);OV.end=Date.now()+sec*1000;OV.t=setInterval(()=>{const r=Math.max(0,Math.round((OV.end-Date.now())/1000));const x=document.getElementById(el);if(x)x.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');if(!r){clearInterval(OV.t);OV.t=null;if(OV.k==='start'){OV.d.over=1;ovUp();asSay('Bravo ! Cinq minutes, c’est fait. Tu continues ou tu t’arrêtes là, les deux sont très bien.')}}},500)};
 /* 80 : par où commencer */
 function startPick(skip){const t=TODAY();const now=new Date().getHours()*60+new Date().getMinutes();const c=[];
@@ -5104,7 +5124,7 @@ function vHomeBento(){const st=ST(),t=TODAY(),gs=goals(),stars=gs.filter(g=>g.st
  const hid=(C.hid||[]);
  const anim=state.b2seen!==1;state.b2seen=1;return`${state.b2edit?b2panelHTML():`<div class="b2tools"><a class="b2edbtn" href="#tdb" data-go="1" style="text-decoration:none">Mode bureau</a><button class="b2edbtn" data-act="b2edit"><img src="img/palette.webp" alt="">Personnaliser</button></div>`}<div class="b2g ${anim&&!state.b2edit?'b2anim':''}" data-cc="${esc(C.cc||'creme')}" style="--gap:${+C.gap||16}px">${ord.filter(k=>!hid.includes(k)&&T[k]).map(tile).map((h,i)=>h.replace('style="--w:','style="--i:'+i+';--w:')).join('')}</div>`}
 
-function vHome(){if(UI2())return shiftHTML()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
+function vHome(){if(UI2())return shiftHTML()+evoNudgeHTML()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
 function vHomeScreen(){const st=ST(),gs=goals(),stars=gs.filter(g=>g.star);const totS=gs.reduce((a,g)=>a+saved(g),0),totT=gs.reduce((a,g)=>a+target(g),0);
  const tiles=['objectifs','board','carnet','planning','epargne','journal','focus','petales'];
  const S={
@@ -5156,7 +5176,7 @@ function carnetSecs(){const n=(a,one,many)=>a?a+' '+(a>1?many:one):'';const fait
  ['souv','Mes souvenirs','Ce que j’ai vécu et créé',[
   {id:'fait',t:'La Voie lactée',d:'Tes victoires, une étoile à la fois',img:'cadre-polaroid-etoiles',c:'#ffd6e4',n:n(faits,'souvenir','souvenirs')},
   {id:'croquis',t:'Croquis',d:'Tes dessins et tes progrès',img:'palette',c:'#e9ddff',n:n(sk.length,'croquis','croquis')},
-  {id:'avap',act:'aaopen',t:'Avant / après',d:'Compare tes progrès en glissant',img:'cadre-polaroid-etoiles',c:'#ffe3d6',n:n(aaList().length,'comparaison','comparaisons')},
+  {id:'evo',act:'evoopen',t:'Mon évolution',d:'Une photo par mois pour te voir changer',img:'cadre-appareil-rose',c:'#ffdce8',n:n(evoList().length,'photo','photos')},   {id:'avap',act:'aaopen',t:'Avant / après',d:'Compare tes progrès en glissant',img:'cadre-polaroid-etoiles',c:'#ffe3d6',n:n(aaList().length,'comparaison','comparaisons')},
   {id:'jardin',href:'#jardin',t:'Le jardin de mon année',d:'Tout ce que tu as fait pousser',img:'boule-fleurs',c:'#dff2df',n:''},
   {id:'mosaique',href:'#mosaique',t:'Mes mosaïques',d:'Ton année en petites cases',img:'f-carreaux',c:'#fde2e9',n:(()=>{const n=moList().length;return n?n+' tracker'+(n>1?'s':''):''})()},
   {id:'episodes',href:'#episodes',t:'Mes épisodes',d:'Chaque mois comme un épisode',img:'cadre-tele-rose',c:'#e6defa',n:''},
@@ -5650,7 +5670,7 @@ function addDep(g,a){a=num(a);if(!a)return;try{sfx('pieces')}catch(e){}upd('g-'+
 function setS(fn){if(!D.settings)D.settings=defaults();D.settings=Object.assign(defaults(),D.settings);fn(D.settings);save('settings')}
 async function shrink(file,max=1000,q=.72){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 let pickMode='';
-function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='edtics'?'.ics,text/calendar':mode==='lumipack'||mode==='icpack'||mode==='bkpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['vkcut','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg','ygbg','jcovimg','jpapimg','bkscan','recscan','rdvscan','aboscan','ascam','edtimg','edtics','aaA','aaB'].includes(mode);f.value='';f.click()}
+function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='edtics'?'.ics,text/calendar':mode==='lumipack'||mode==='icpack'||mode==='bkpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['evo','vkcut','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg','ygbg','jcovimg','jpapimg','bkscan','recscan','rdvscan','aboscan','ascam','edtimg','edtics','aaA','aaB'].includes(mode);f.value='';f.click()}
 let pickNote='';
 $('#dirPick').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;const TXT=/\.(txt|md|markdown|csv|tsv|json|html?|css|js|ts|py|java|c|cpp|h|xml|yml|yaml|ini|log|tex|srt|rtf)$/i;
  const path=f=>f.webkitRelativePath||f.name;const name=(path(fs[0]).split('/')[0])||'mes fichiers';const visible=fs.filter(f=>!path(f).split('/').some(p=>p.startsWith('.')));
@@ -5677,6 +5697,7 @@ $('#filePick').addEventListener('change',async e=>{pickNote='';if(['ascam','edti
   else{const data=await shrink(f,500,.8);upd(state.bkE,x=>{x.img=data;if(x.jk&&String(x.jk.src).startsWith('ref:')){D[x.jk.src.slice(4)]=null;save(x.jk.src.slice(4))}delete x.jk})}}
  else if(pickMode==='papimg'){const data=storePhoto(await shrink(f,1400,.8));const id=state.papId;updc(PA,x=>{const y=(x.l||[]).find(z=>z.id===id);if(y)y.img=data})}
  else if(pickMode==='aaA'||pickMode==='aaB'){const w=pickMode==='aaA'?'a':'b';const data=storePhoto(await shrink(f,1200,.8));state.aaNew=state.aaNew||{t:'',a:'',b:'',da:'',db:''};state.aaNew[w]=data;state.aaNew['d'+w]=TODAY();state.aaW=w==='a'?'b':'a';OV.k='aa';OV.d={edit:1};ovUp()}
+ else if(pickMode==='evo'){const m=state.evoM||TODAY().slice(0,7);const data=storePhoto(await shrink(f,1200,.8));const isNew=!evoGet(m);updc('evo',o=>{o.l=(o.l||[]).filter(x=>x.id!==m).concat({id:m,img:data,d:TODAY(),at:Date.now()})});if(isNew)petals(3);OV.k='evo';OV.d={view:m};ovUp();render()}
  else if(pickMode==='sketch'){const data=storePhoto(await shrink(f,1100,.78));const k='sk-'+uid();D[k]={img:data,d:TODAY(),t:state.skT||'',at:Date.now()};save(k)}
  else if(pickMode==='vyimg'){const data=storePhoto(await shrink(f,1100,.75));if(state.vy)updc(state.vy,x=>x.img=data)}
  else if(pickMode==='bkdeco'){let data;try{data=await bkRemoveBg(await shrinkPng(f,700))}catch(e){toast('Je n’arrive pas à lire cette image (essaie en JPG ou PNG)');continue}if(data.length>900000)data=await shrinkPng(await (await fetch(data)).blob(),480);const k='img-'+uid();D[k]={kind:'bkdeco',data,at:Date.now()};save(k)}
@@ -5879,6 +5900,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'menage':ovOpen('menage');break;
  case'b2do':b2doRun();break;
  case'aaopen':ovOpen('aa');break;
+ case'evoopen':ovOpen('evo');break;
+ case'evoy':OV.d={y:+b.dataset.y};ovUp();break;
+ case'evoview':clearInterval(OV.t);OV.t=null;OV.d={view:b.dataset.m};ovUp();break;
+ case'evoback':clearInterval(OV.t);OV.t=null;OV.d={};ovUp();break;
+ case'evoadd':state.evoM=b.dataset.m||TODAY().slice(0,7);pick('evo');break;
+ case'evono':try{localStorage.setItem('vb-evono',TODAY().slice(0,7))}catch(e){}render();break;
+ case'evodel':{const m=b.dataset.m,old=clone(D.evo||{});updc('evo',o=>{o.l=(o.l||[]).filter(x=>x.id!==m)});OV.d={};ovUp();toast('Photo retirée',()=>{D.evo=old;save('evo');ovUp()});break}
+ case'evoplayo':OV.d={play:1,i:0};ovUp();break;
+ case'evocmp':clearInterval(OV.t);OV.t=null;OV.d={cmp:1};ovUp();break;
+ case'evoplay':{if(OV.t){clearInterval(OV.t);OV.t=null;ovUp();break}const L=evoList();if((OV.d.i||0)>=L.length-1)OV.d.i=0;OV.t=setInterval(()=>{if(OV.k!=='evo'||!OV.d.play){clearInterval(OV.t);OV.t=null;return}const n=evoList().length;OV.d.i=(OV.d.i||0)+1;if(OV.d.i>=n-1){OV.d.i=n-1;clearInterval(OV.t);OV.t=null}ovUp()},900);ovUp();break}
  case'cernext':CER.s=Math.min(cerSteps().length-1,CER.s+1);cerUp();break;
  case'cerlt':CER.lt=true;try{sfx('ouvrir')}catch(e){}if(!CER.prev){const k='lt-'+(CER.y-1);if(D[k]&&!D[k].opened)upd(k,l=>l.opened=true)}cerUp();break;
  case'cerflip':{CER.flip[b.dataset.id]=1;b.classList.add('on');try{sfx('page')}catch(e){}const ids=[...document.querySelectorAll('#cerW .cercard')].map(x=>x.dataset.id);if(ids.every(i=>CER.flip[i]))setTimeout(()=>{if(CER.on){cerUp();const c=document.querySelectorAll('#cerW .cercard');c.forEach(x=>x.style.animation='none')}},850);break}
@@ -6629,6 +6660,38 @@ function ovPage(){const d=OV.d.d||TODAY(),x=pgData(d),R=pgRnd(d+'|'+(OV.d.sh||0)
  ${x.stars.length?`<div class="pglist"><b>Mes étoiles</b>${x.stars.slice(0,5).map(t=>`<span>✦ ${esc(t)}</span>`).join('')}</div>`:''}
  ${x.evd.length?`<div class="pglist"><b>Ce que j’ai fait</b>${x.evd.slice(0,6).map(t=>`<span>✓ ${esc(t)}</span>`).join('')}</div>`:''}</div>
  <div class="row" style="justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" data-act="pgshuf">Mélanger la mise en page</button><button class="btn sm ghost" data-act="pgjour">Ajouter des mots</button><button class="btn sm ghost" data-act="pgprev">‹ Veille</button>${d<TODAY()?`<button class="btn sm ghost" data-act="pgnext">Lendemain ›</button>`:''}</div>`}
+
+/* ---------- Mon évolution : une photo par mois ---------- */
+const evoList=()=>(((D.evo||{}).l)||[]).filter(x=>x&&x.img&&/^\d{4}-\d\d$/.test(x.id)).sort((a,b)=>a.id<b.id?-1:1);
+const evoGet=m=>evoList().find(x=>x.id===m);
+const evoLab=m=>{const[y,mo]=m.split('-');const t=MOIS[+mo-1];return t[0].toUpperCase()+t.slice(1)+' '+y};const EVOAB=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function ovEvo(){const d=OV.d;const L=evoList();const cur=TODAY().slice(0,7);
+ if(d.view){const x=evoGet(d.view);if(!x){d.view='';return ovEvo()}const i=L.indexOf(x);
+  return`<span class="lab">Mon évolution</span><h2>${esc(evoLab(x.id))}</h2><div class="evobig"><img src="${safeImg(x.img)}" alt="Ma photo de ${esc(evoLab(x.id))}"></div>${x.d?`<p class="small" style="text-align:center;margin:8px 0 0">Prise le ${esc(fdate(x.d))}</p>`:''}
+  <div class="row" style="justify-content:center;gap:6px;margin-top:12px">${i>0?`<button class="btn ghost sm" data-act="evoview" data-m="${L[i-1].id}" aria-label="Mois d’avant">‹ ${esc(MOIS[+L[i-1].id.slice(5)-1])}</button>`:''}${i<L.length-1?`<button class="btn ghost sm" data-act="evoview" data-m="${L[i+1].id}" aria-label="Mois d’après">${esc(MOIS[+L[i+1].id.slice(5)-1])} ›</button>`:''}</div>
+  <div class="row" style="justify-content:center;gap:6px;margin-top:8px"><button class="btn ghost" data-act="evoadd" data-m="${x.id}">Remplacer</button><button class="btn ghost" data-act="evodel" data-m="${x.id}">Supprimer</button><button class="btn ghost" data-act="evoback">Tous les mois</button></div>`}
+ if(d.play){if(L.length<2){d.play=0;return ovEvo()}const i=Math.min(L.length-1,Math.max(0,d.i||0));const x=L[i];
+  return`<span class="lab">Mon évolution</span><h2>${esc(evoLab(x.id))}</h2><div class="evobig">${L.map((y,j)=>`<img src="${safeImg(y.img)}" alt="" class="${j===i?'on':''}" loading="lazy">`).join('')}</div>
+  <input type="range" class="evorange" min="0" max="${L.length-1}" step="1" value="${i}" data-evoi="1" aria-label="Choisir le mois">
+  <div class="evodots"><span>${esc(evoLab(L[0].id))}</span><span>${esc(evoLab(L[L.length-1].id))}</span></div>
+  <p class="small" style="text-align:center;margin:6px 0 0">Fais glisser pour voir chaque mois, ou lance la lecture.</p>
+  <div class="row" style="justify-content:center;gap:6px;margin-top:10px"><button class="btn" data-act="evoplay">${OV.t?'Pause':'Lecture'}</button><button class="btn ghost" data-act="evocmp">Comparer deux mois</button><button class="btn ghost" data-act="evoback">Tous les mois</button></div>`}
+ if(d.cmp){if(L.length<2){d.cmp=0;return ovEvo()}const a=evoGet(d.a)||L[0],b=evoGet(d.b)||L[L.length-1];const opt=s=>L.map(y=>`<option value="${y.id}" ${y.id===s?'selected':''}>${esc(evoLab(y.id))}</option>`).join('');
+  const gap=Math.round((+b.id.slice(0,4)*12+ +b.id.slice(5))-(+a.id.slice(0,4)*12+ +a.id.slice(5)));
+  return`<span class="lab">Mon évolution</span><h2>Comparer deux mois</h2><div class="row" style="gap:8px;margin-bottom:10px"><select data-evocmp="a" aria-label="Premier mois">${opt(a.id)}</select><select data-evocmp="b" aria-label="Deuxième mois">${opt(b.id)}</select></div>
+  ${aaViewer({a:a.img,b:b.img}).replace('>Avant<','>'+esc(evoLab(a.id))+'<').replace('>Après<','>'+esc(evoLab(b.id))+'<')}${gap>0?`<p class="small" style="text-align:center;margin:8px 0 0">${gap} mois de chemin. Regarde tout ce que tu as fait ✦</p>`:''}
+  <div class="row" style="justify-content:center;gap:6px;margin-top:12px"><button class="btn ghost" data-act="evoplayo">Voir mois par mois</button><button class="btn ghost" data-act="evoback">Tous les mois</button></div>`}
+ const y=d.y||+cur.slice(0,4);const has=L.length;
+ const cell=i=>{const m=y+'-'+String(i+1).padStart(2,'0');const x=evoGet(m);const fut=m>cur;return`<button class="evoc ${x?'has':''} ${m===cur?'now':''} ${fut?'fut':''}" data-act="${x?'evoview':'evoadd'}" data-m="${m}" ${fut&&!x?'disabled':''} aria-label="${x?'Voir':'Ajouter'} la photo de ${MOIS[i]}">${x?`<img src="${safeImg(x.img)}" alt="" loading="lazy">`:`<span class="evop">+</span>`}<b>${EVOAB[i]}</b>${m===cur?'<i>Ce mois-ci</i>':''}</button>`};
+ return`<span class="lab">Mon évolution</span><h2>Une photo par mois</h2><p class="small" style="margin:0 0 10px">Chaque mois, ajoute une photo de toi (ou de ce que tu veux suivre). Au fil de l’année, tu verras tout ton chemin. Tes photos restent dans ton compte, rien n’est partagé.</p>
+ <div class="row" style="justify-content:center;gap:10px;margin-bottom:10px"><button class="btn ghost sm" data-act="evoy" data-y="${y-1}" aria-label="Année d’avant">‹</button><b style="font-size:18px">${y}</b><button class="btn ghost sm" data-act="evoy" data-y="${y+1}" aria-label="Année d’après" ${y>=+cur.slice(0,4)?'disabled':''}>›</button></div>
+ <div class="evogrid">${[...Array(12)].map((_,i)=>cell(i)).join('')}</div>
+ <div class="row" style="justify-content:center;gap:6px;margin-top:12px">${evoGet(cur)?'':`<button class="btn" data-act="evoadd" data-m="${cur}">Ma photo de ${MOIS[+cur.slice(5)-1]}</button>`}${has>=2?`<button class="btn ${evoGet(cur)?'':'ghost'}" data-act="evoplayo">Voir mon évolution</button><button class="btn ghost" data-act="evocmp">Comparer</button>`:''}</div>
+ <label class="small evorem"><input type="checkbox" data-evorem="1" ${ST().evoRem===false?'':'checked'}> Me le rappeler au début de chaque mois</label>`}
+function evoNudgeHTML(){try{if(!UI2()||ST().evoRem===false||!evoList().length)return'';const cur=TODAY().slice(0,7);if(evoGet(cur)||+TODAY().slice(8)>12)return'';if(localStorage.getItem('vb-evono')===cur)return'';
+ return`<section class="shift evonudge" aria-label="Photo du mois"><img src="img/cadre-appareil-rose.webp" alt=""><div class="shb"><b>C’est le moment de ta photo de ${MOIS[+cur.slice(5)-1]} ✦</b><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-act="evoadd" data-m="${cur}">Ajouter ma photo</button><button class="btn sm ghost" data-act="evono">Plus tard</button></div></div></section>`}catch(e){return''}}
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches)return;if(t.matches('[data-evoi]')&&OV.k==='evo'){OV.d.i=+t.value;const L=evoList();const imgs=document.querySelectorAll('#ovW .evobig img');imgs.forEach((im,j)=>im.classList.toggle('on',j===OV.d.i));const h=document.querySelector('#ovW h2');if(h&&L[OV.d.i])h.textContent=evoLab(L[OV.d.i].id)}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches)return;if(t.matches('[data-evocmp]')&&OV.k==='evo'){OV.d[t.dataset.evocmp]=t.value;ovUp()}if(t.matches('[data-evorem]')){setS(s=>{s.evoRem=t.checked});render()}});
 /* ---------- 99 : avant / après ---------- */
 const aaList=()=>((D.aa||{}).l)||[];
 function aaViewer(c){return`<div class="aav" style="--x:50%"><img src="${safeImg(c.a)}" alt="Avant"><div class="aatop"><img src="${safeImg(c.b)}" alt="Après"></div><i class="aabar" aria-hidden="true"><span>‹ ›</span></i><span class="aatag l">Avant${c.da?' · '+esc(fdate(c.da)):''}</span><span class="aatag r">Après${c.db?' · '+esc(fdate(c.db)):''}</span><input type="range" min="0" max="100" value="50" data-aax aria-label="Glisser pour comparer"></div>`}
