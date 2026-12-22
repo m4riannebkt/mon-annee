@@ -2475,6 +2475,9 @@ body.thf.pal .b2mood button.on{background:var(--pS)!important;box-shadow:0 0 0 2
 body.thf.pal .ptile.on{box-shadow:0 0 0 4px var(--pS)!important}
 .cvchk label{justify-content:flex-start!important;text-align:left!important;flex-direction:row!important}.cvchk label span{text-align:left;font-weight:500}.cvchk input{flex:0 0 auto;width:20px!important}
 .palck{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px;margin-top:10px;text-align:left}.palck input{width:20px!important;height:20px;flex:0 0 auto;accent-color:var(--a1)}
+.bklast{text-align:center;font-weight:600;margin:0 0 4px}.bklast.old{color:#b4476a}
+.bkcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}.bkcmp>div{background:rgba(0,0,0,.04);border-radius:14px;padding:10px}.bkcmp p{margin:4px 0 0;font-size:13px}
+.bkopt{display:flex;flex-direction:column;gap:8px}.bkopt button{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;border-radius:16px;background:rgba(0,0,0,.04);padding:12px 14px;font:inherit;color:inherit;cursor:pointer}.bkopt button span{font-size:13px;opacity:.8}.bkopt button.danger{background:#ffe1e6;color:#8f2343}
 </style>
 </head>
 <body>
@@ -4943,7 +4946,7 @@ function asJrAnswer(raw){const n=asNorm(raw);const Q=asJrQs();const step=Q[AS.jr
 const OV={k:'',d:{}};
 function ovOpen(k,d){if(k!=='lock'&&lkNeed('ov:'+k)){lkAsk('open',k,d);return}if(guestOn()&&k!=='lock')return;OV.k=k;OV.d=d||{};ovUp()}
 function ovClose(){OV.k='';clearInterval(OV.t);OV.t=null;try{speechSynthesis.cancel()}catch(e){}ovUp()}
-function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive,corps:ovCorps,cycle:ovCycle,tri:ovTri,stk:ovStk,conv:ovConv,pal:ovPal})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
+function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive,corps:ovCorps,cycle:ovCycle,tri:ovTri,stk:ovStk,conv:ovConv,pal:ovPal,sauve:ovSauve})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
 const ovTimer=(sec,el)=>{clearInterval(OV.t);OV.end=Date.now()+sec*1000;OV.t=setInterval(()=>{const r=Math.max(0,Math.round((OV.end-Date.now())/1000));const x=document.getElementById(el);if(x)x.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');if(!r){clearInterval(OV.t);OV.t=null;if(OV.k==='start'){OV.d.over=1;ovUp();asSay('Bravo ! Cinq minutes, c’est fait. Tu continues ou tu t’arrêtes là, les deux sont très bien.')}}},500)};
 /* 80 : par où commencer */
 function startPick(skip){const t=TODAY();const now=new Date().getHours()*60+new Date().getMinutes();const c=[];
@@ -5217,7 +5220,7 @@ function vHomeBento(){const st=ST(),t=TODAY(),gs=goals(),stars=gs.filter(g=>g.st
  const hid=(C.hid||[]);
  const anim=state.b2seen!==1;state.b2seen=1;return`${state.b2edit?b2panelHTML():`<div class="b2tools"><a class="b2edbtn" href="#tdb" data-go="1" style="text-decoration:none">Mode bureau</a><button class="b2edbtn" data-act="b2edit"><img src="img/palette.webp" alt="">Personnaliser</button></div>`}<div class="b2g ${anim&&!state.b2edit?'b2anim':''}" data-cc="${esc(C.cc||'creme')}" style="--gap:${+C.gap||16}px">${ord.filter(k=>!hid.includes(k)&&T[k]).map(tile).map((h,i)=>h.replace('style="--w:','style="--i:'+i+';--w:')).join('')}</div>`}
 
-function vHome(){if(UI2())return momentHTML()+shiftHTML()+convNudge()+cycNudge()+triNudge()+giftNudge()+evoNudgeHTML()+ofHomeHTML()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
+function vHome(){if(UI2())return momentHTML()+shiftHTML()+bkNudge()+convNudge()+cycNudge()+triNudge()+giftNudge()+evoNudgeHTML()+ofHomeHTML()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
 function vHomeScreen(){const st=ST(),gs=goals(),stars=gs.filter(g=>g.star);const totS=gs.reduce((a,g)=>a+saved(g),0),totT=gs.reduce((a,g)=>a+target(g),0);
  const tiles=['objectifs','board','carnet','planning','epargne','journal','focus','petales'];
  const S={
@@ -5702,7 +5705,7 @@ function vPerso(){const st=ST();const mine=w=>Object.keys(D).filter(k=>/^(loc-)?
  <p class="small muted">${provKey(pv)?`Clé ${n} enregistrée sur cet appareil.`:'Aucune clé : les boutons ouvrent Claude.'}</p>`})()}</section>
  ${(()=>{const sz=k=>{try{return new Blob([JSON.stringify(D[k])]).size}catch(e){return 0}};const g={img:0,lumi:0,txt:0};Object.keys(D).forEach(k=>{const n=sz(k);if(/^(ac|dc|av)-/.test(k))g.lumi+=n;else if(JSON.stringify(D[k]||'').includes('data:image'))g.img+=n;else g.txt+=n});const tot=g.img+g.lumi+g.txt;const mo=n=>(n/1048576).toFixed(n<1048576?2:1).replace('.',',')+' Mo';const pc=Math.max(.5,tot/1073741824*100);return`<section class="card"><h3>Place utilisée</h3><p class="small">${mo(tot)} sur 1 Go gratuits (${(tot/1073741824*100).toFixed(2).replace('.',',')} %)</p><div class="pxp"><i style="width:${Math.min(100,pc)}%"></i></div><p class="small muted" style="margin-top:6px">${ST().petName||'Lumi'} (décors, accessoires, avatars) : ${mo(g.lumi)} · Photos et images : ${mo(g.img)} · Textes et suivis : ${mo(g.txt)}</p><p class="small muted">Tu es large 💖 Les images sont déjà réduites à l’import.</p></section>`})()}
  <section class="card"><h3>Installer l'app sur mes appareils</h3><p class="small"><b>iPhone, iPad :</b> ouvre l'app dans Safari, touche Partager, puis « Sur l'écran d'accueil ».<br><b>Android :</b> dans Chrome, menu ⋮, puis « Installer l'application ».<br><b>Ordinateur :</b> dans Chrome ou Edge, clique sur l'icône d'installation à droite de la barre d'adresse.</p></section>
- <section class="card"><h3>Sauvegarde</h3><div class="row"><button class="btn sm ghost" data-act="dlexport">Télécharger une sauvegarde</button><button class="btn sm ghost" data-act="export">Copier toutes mes données</button><button class="btn sm ghost" data-act="import">Importer des données</button></div><div id="impBox"></div></section></div>`;return persoWrap(html)}
+ <section class="card"><h3>Sauvegarde</h3><div class="row"><button class="btn sm" data-act="sauveopen">Ma sauvegarde complète</button><button class="btn sm ghost" data-act="dlexport">Télécharger une sauvegarde</button><button class="btn sm ghost" data-act="export">Copier toutes mes données</button><button class="btn sm ghost" data-act="import">Importer des données</button></div><div id="impBox"></div></section></div>`;return persoWrap(html)}
 const PSECS=[['look','p-look','Apparence','Couleurs, polices, fonds, bannière, logo'],['accueil','p-accueil','Accueil et onglets','Disposition, icônes, noms, tri des images'],['mots','p-mots','Mots et récompenses','Petits mots doux, idées, récompenses'],['univers','p-univers','Univers et musique','Liens, Spotify, lecteur, widgets iPhone'],['rappels','p-rappels','Rappels','Notifications et ce que l’app te rappelle'],['compte','p-compte','Compte et données','Synchro, IA, place utilisée, sauvegarde']];
 const PMAP=[['look',['Mes looks','Ambiance de saison','Mon logo','Icône de l','Clair ou sombre','Mes encadrés','Fond d','Bannière']],['accueil',['Disposition','Noms de mes onglets','Mes icônes','Trier mes images']],['mots',['Mes petits mots','Quand je m','Mes récompenses']],['univers',['Mon univers','Widgets']],['rappels',['Notifications sur','Rappels','Ce que l’app']],['compte',['Synchro','L’IA','Place utilisée','Installer','Sauvegarde']]];
 function persoGroup(h){h=(h||'').trim();for(const[g,l]of PMAP)if(l.some(x=>h.startsWith(x)))return g;return'look'}
@@ -5767,7 +5770,7 @@ function addDep(g,a){a=num(a);if(!a)return;try{sfx('pieces')}catch(e){}upd('g-'+
 function setS(fn){if(!D.settings)D.settings=defaults();D.settings=Object.assign(defaults(),D.settings);fn(D.settings);save('settings')}
 async function shrink(file,max=1000,q=.72){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 let pickMode='';
-function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='edtics'?'.ics,text/calendar':mode==='lumipack'||mode==='icpack'||mode==='bkpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['evo','pal','vkcut','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg','ygbg','jcovimg','jpapimg','bkscan','recscan','rdvscan','aboscan','ascam','edtimg','edtics','aaA','aaB'].includes(mode);f.value='';f.click()}
+function pick(mode){pickMode=mode;const f=$('#filePick');f.accept=mode==='bkfile'?'.json,application/json':mode==='edtics'?'.ics,text/calendar':mode==='lumipack'||mode==='icpack'||mode==='bkpack'?'image/*,.zip,application/zip':mode==='tvcsv'?'.csv,text/csv,text/plain':'image/*';f.multiple=!['evo','pal','bkfile','vkcut','lchbg','tvimg','tvcsv','banner','recipe','fait','tel','ordi','garden','proche','outfit','mm','book','potimg','ticket','cpimg1','dscimg','capimg','ygbg','jcovimg','jpapimg','bkscan','recscan','rdvscan','aboscan','ascam','edtimg','edtics','aaA','aaB'].includes(mode);f.value='';f.click()}
 let pickNote='';
 $('#dirPick').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;const TXT=/\.(txt|md|markdown|csv|tsv|json|html?|css|js|ts|py|java|c|cpp|h|xml|yml|yaml|ini|log|tex|srt|rtf)$/i;
  const path=f=>f.webkitRelativePath||f.name;const name=(path(fs[0]).split('/')[0])||'mes fichiers';const visible=fs.filter(f=>!path(f).split('/').some(p=>p.startsWith('.')));
@@ -5775,7 +5778,7 @@ $('#dirPick').addEventListener('change',async e=>{const fs=[...e.target.files];i
  for(const f of visible){if(TXT.test(f.name)&&f.size<400000&&budget>0){try{let t=await f.text();t=t.slice(0,Math.min(budget,30000));budget-=t.length;F.texts.push({p:path(f),t})}catch(err){}}
   else if(/\.pdf$/i.test(f.name)&&f.size<3500000&&F.pdfs.length<3){try{const b=await f.arrayBuffer();let bin='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));F.pdfs.push({p:path(f),data:btoa(bin)})}catch(err){}}}
  state.lchFiles=F;toast(`Dossier « ${name} » ouvert : ${F.count} fichiers`);render()});
-$('#filePick').addEventListener('change',async e=>{pickNote='';if(['ascam','edtimg','edtics'].includes(pickMode)){const f=e.target.files[0];e.target.value='';if(f)await asPicked(pickMode,f);return}if(pickMode==='tvcsv'){const f=e.target.files[0];if(f)await tvImportCsv(f);return}if(pickMode==='lumipack'){await lumiPackFiles([...e.target.files]);return}if(pickMode==='icpack'){await icPackFiles([...e.target.files]);return}if(pickMode==='bkpack'){await bkPackFiles([...e.target.files]);return}if(pickMode==='lumione'){for(const f of [...e.target.files].slice(0,12)){try{await lumiOne(f)}catch(err){}}toast('Image ajoutée 🌟');render();return}const files=[...e.target.files].slice(0,12);let n=0;for(const f of files){try{
+$('#filePick').addEventListener('change',async e=>{pickNote='';if(pickMode==='bkfile'){const f=e.target.files[0];e.target.value='';if(f)await bkRead(f);return}if(['ascam','edtimg','edtics'].includes(pickMode)){const f=e.target.files[0];e.target.value='';if(f)await asPicked(pickMode,f);return}if(pickMode==='tvcsv'){const f=e.target.files[0];if(f)await tvImportCsv(f);return}if(pickMode==='lumipack'){await lumiPackFiles([...e.target.files]);return}if(pickMode==='icpack'){await icPackFiles([...e.target.files]);return}if(pickMode==='bkpack'){await bkPackFiles([...e.target.files]);return}if(pickMode==='lumione'){for(const f of [...e.target.files].slice(0,12)){try{await lumiOne(f)}catch(err){}}toast('Image ajoutée 🌟');render();return}const files=[...e.target.files].slice(0,12);let n=0;for(const f of files){try{
  if(pickMode==='potimg'){const fo=state.imgFor;if(fo){const data=await shrinkPng(f,360);if(fo.k==='g')upd('g-'+fo.id,x=>x.potImg=data);else upd('w-'+fo.id,x=>x.img=data);state.imgFor=null}}
  else if(pickMode==='lchphoto'){const L=state.lchImgs=(state.lchImgs||[]);if(L.length<8){L.push(await shrink(f,1300,.82))}else toast('8 images maximum par message');render()}
  else if(pickMode==='lchbg'){const data=await shrinkFit(f,1600);const k='img-'+uid();D[k]={kind:'chatbg',data};save(k);setS(x=>{x.lchBg='ref:'+k})}
@@ -6011,6 +6014,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'bocalopen':ovOpen('bocal');break;
  case'corpsopen':ovOpen('corps');break;
  case'stkopen':ovOpen('stk');break;
+ case'sauveopen':ovOpen('sauve');break;
+ case'bkmake':bkMake();break;
+ case'bkpick':pick('bkfile');break;
+ case'bkback':OV.d={};ovUp();break;
+ case'bksure':OV.d.sure=1;ovUp();break;
+ case'bkmerge':bkRestore('merge');break;
+ case'bkall':bkRestore('all');break;
+ case'bkno':try{localStorage.setItem('vb-bk-no',TODAY().slice(0,7))}catch(e){}render();break;
  case'cstpack':cstPack();break;
  case'cstsel':OV.d={sel:b.dataset.v};ovUp();break;
  case'cstback':OV.d={};ovUp();break;
@@ -6922,6 +6933,36 @@ function ovEvo(){const d=OV.d;const L=evoList();const cur=TODAY().slice(0,7);
  <div class="evogrid">${[...Array(12)].map((_,i)=>cell(i)).join('')}</div>
  <div class="row" style="justify-content:center;gap:6px;margin-top:12px">${evoGet(cur)?'':`<button class="btn" data-act="evoadd" data-m="${cur}">Ma photo de ${MOIS[+cur.slice(5)-1]}</button>`}${has>=2?`<button class="btn ${evoGet(cur)?'':'ghost'}" data-act="evoplayo">Voir mon évolution</button><button class="btn ghost" data-act="evocmp">Comparer</button>`:''}</div>
  <label class="small evorem"><input type="checkbox" data-evorem="1" ${ST().evoRem===false?'':'checked'}> Me le rappeler au début de chaque mois</label>`}
+/* ===== v200 Sauvegarde ===== */
+/* ---------- 116 : sauvegarde complète ---------- */
+const bkKeys=()=>Object.keys(D).filter(k=>D[k]!=null&&!/^loc-/.test(k));
+function bkStats(o){const K=Object.keys(o||{}).filter(k=>o[k]!=null);const c=re=>K.filter(k=>re.test(k)).length;return{n:K.length,j:c(/^j-\d/),g:c(/^g-/),ph:c(/^img-/),p:c(/^p-\d/)}}
+const bkStatTxt=s=>`${s.j} jour${s.j>1?'s':''} de journal · ${s.g} objectif${s.g>1?'s':''} · ${s.ph} image${s.ph>1?'s':''} · ${s.n} éléments en tout`;
+async function bkMake(){const data={};bkKeys().forEach(k=>data[k]=D[k]);const o={app:'Lumiii',v:1,at:Date.now(),data};const txt=JSON.stringify(o);const name='lumiii-sauvegarde-'+TODAY()+'.json';
+ let done=false;try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:'Ma sauvegarde Lumiii'});done=true}}catch(e){if(e&&e.name==='AbortError')return}
+ if(!done)dlFile(name,txt,'application/json');setS(s=>{s.bkLast=Date.now()});try{localStorage.setItem('vb-bk-no',TODAY().slice(0,7))}catch(e){}toast('Sauvegarde créée ('+(txt.length>1048576?String(Math.round(txt.length/104857.6)/10).replace('.',',')+' Mo':Math.max(1,Math.round(txt.length/1024))+' Ko')+') ✦');ovUp();render()}
+async function bkRead(file){try{const t=await file.text();const o=JSON.parse(t);const data=o&&o.app==='Lumiii'&&o.data?o.data:o;if(!data||typeof data!=='object'||!data.settings)throw 0;OV.k='sauve';OV.d={rd:data,at:o.at||0,name:file.name};ovUp()}catch(e){toast('Ce fichier n’est pas une sauvegarde Lumiii')}}
+function bkRestore(mode){const R=OV.d.rd;if(!R)return;const snap={};Object.keys(D).forEach(k=>snap[k]=D[k]);let n=0;
+ if(mode==='all'){Object.keys(D).forEach(k=>{if(!/^loc-/.test(k)&&!(k in R)&&D[k]!=null){D[k]=null;save(k)}});Object.keys(R).forEach(k=>{if(/^loc-/.test(k))return;D[k]=R[k];save(k);n++})}
+ else{Object.keys(R).forEach(k=>{if(/^loc-/.test(k)||R[k]==null)return;if(D[k]==null){D[k]=R[k];save(k);n++}})}
+ OV.d={};ovClose();render();toast(mode==='all'?'Tout est remis comme dans ta sauvegarde':n+' élément'+(n>1?'s':'')+' retrouvé'+(n>1?'s':''),()=>{Object.keys(D).forEach(k=>{if(!(k in snap)){D[k]=null;save(k)}});Object.keys(snap).forEach(k=>{D[k]=snap[k];save(k)});render();toast('Annulé')})}
+function ovSauve(){const d=OV.d;const L=ST().bkLast;
+ if(d.rd){const s=bkStats(d.rd),c=bkStats(D);return`<span class="lab">Restaurer</span><h2>Ta sauvegarde</h2><p class="small" style="text-align:center;margin:0 0 6px">${d.at?'Faite le '+esc(fdate(new Date(d.at).toISOString().slice(0,10))):esc(d.name||'')}</p>
+  <div class="bkcmp"><div><span class="lab">Dans le fichier</span><p>${bkStatTxt(s)}</p></div><div><span class="lab">Dans l’app maintenant</span><p>${bkStatTxt(c)}</p></div></div>
+  <div class="bkopt"><button data-act="bkmerge"><b>Récupérer ce qui manque</b><span>Garde tout ce que tu as maintenant et ajoute seulement ce qui a disparu. Le choix le plus sûr.</span></button>
+  ${d.sure?`<button class="danger" data-act="bkall"><b>Oui, tout remplacer</b><span>Tout ce qui n’est pas dans le fichier sera effacé. Tu pourras annuler juste après.</span></button>`:`<button data-act="bksure"><b>Tout remplacer</b><span>Remet l’app exactement comme dans la sauvegarde.</span></button>`}</div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" data-act="bkback">Annuler</button></div>`}
+ const days=L?Math.floor((Date.now()-L)/864e5):null;
+ return`<span class="lab">Sauvegarde</span><h2>Mes données en sécurité</h2><p class="small" style="text-align:center;margin:0 0 12px">Un fichier avec tout ton contenu : journal, objectifs, photos, épargne, réglages. Garde-le dans Fichiers, sur iCloud Drive ou sur ton ordi. Si un jour la synchro a un souci, tu remets tout d’un coup.</p>
+ <p class="bklast ${days==null||days>35?'old':''}">${days==null?'Tu n’as encore jamais fait de sauvegarde.':days===0?'Dernière sauvegarde : aujourd’hui ✦':'Dernière sauvegarde : il y a '+days+' jour'+(days>1?'s':'')}</p>
+ <p class="small" style="text-align:center;margin:0 0 10px">${bkStatTxt(bkStats(D))}</p>
+ <div class="row" style="justify-content:center;gap:6px;flex-wrap:wrap"><button class="btn" data-act="bkmake">Créer ma sauvegarde</button><button class="btn ghost" data-act="bkpick">Restaurer depuis un fichier</button></div>
+ <label class="small palck"><input type="checkbox" data-bkrem="1" ${ST().bkRem===false?'':'checked'}><span>Me le rappeler chaque mois sur l’accueil</span></label>
+ <p class="small" style="text-align:center;margin-top:8px;opacity:.8">Sur iPhone : touche « Enregistrer dans Fichiers » puis choisis iCloud Drive.</p>`}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-bkrem]'))setS(s=>{s.bkRem=t.checked})});
+function bkNudge(){try{if(ST().bkRem===false)return'';const L=ST().bkLast||0;if(Date.now()-L<30*864e5)return'';if(+TODAY().slice(8)>10&&L)return'';if(localStorage.getItem('vb-bk-no')===TODAY().slice(0,7))return'';if(bkStats(D).j+bkStats(D).g<3)return'';
+ return`<section class="shift" aria-label="Sauvegarde du mois"><img src="img/coeur-verre.webp" alt=""><div class="shb"><b>${L?'C’est le moment de ta sauvegarde du mois':'Mets tes souvenirs en sécurité : fais ta première sauvegarde'}</b><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-act="bkmake">Sauvegarder</button><button class="btn sm ghost" data-act="bkno">Plus tard</button></div></div></section>`}catch(e){return''}}
+
 /* ===== v199 Lot 3 ===== */
 /* ---------- 105 : stickers à collectionner ---------- */
 const KST=[['fleur-01','Fleur rose',0],['fleur-03','Fleur douce',0],['fleur-05','Fleur des champs',0],['fleur-07','Petite fleur',0],['fleur-09','Fleur peinte',0],['papillon-rose','Papillon rose',0],['coeur-ceramique','Cœur en céramique',0],['soleil','Soleil',0],['noeud-rouge','Nœud rouge',0],['patch-fraise','Patch fraise',0],['punaise-coeur','Punaise cœur',0],['trefle-pois','Trèfle à pois',0],
