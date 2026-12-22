@@ -2479,8 +2479,8 @@ body.thf.pal .ptile.on{box-shadow:0 0 0 4px var(--pS)!important}
 .bkcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}.bkcmp>div{background:rgba(0,0,0,.04);border-radius:14px;padding:10px}.bkcmp p{margin:4px 0 0;font-size:13px}
 .bkopt{display:flex;flex-direction:column;gap:8px}.bkopt button{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;border-radius:16px;background:rgba(0,0,0,.04);padding:12px 14px;font:inherit;color:inherit;cursor:pointer}.bkopt button span{font-size:13px;opacity:.8}.bkopt button.danger{background:#ffe1e6;color:#8f2343}
 
-/* v202 Chat plein écran sur téléphone, sans cadre */
-@media (max-width:700px){
+/* v202 Chat plein écran sans cadre (téléphone, et ordi depuis v205) */
+@media all{
 body:has(.lchstage.max) #petL,body:has(.lchstage.max) #asOrb{display:none!important}
 .lchstage.max{padding:0!important;background-image:none!important}
 .lchstage.max .lspk,.lchstage.max .lchdeco,.lchstage.max .lchmotto{display:none!important}
@@ -2500,14 +2500,30 @@ body:has(.lchstage.max) #petL,body:has(.lchstage.max) #asOrb{display:none!import
 .lchstage.max .lchsend{border-radius:20px!important}
 }
 
-/* v203 Fenêtres plein écran sur téléphone */
-@media (max-width:700px){
+/* v203 Fenêtres plein écran (téléphone, et ordi depuis v205) */
+@media all{
 #ovW{padding:0!important;place-items:stretch!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(253,248,245,.98)!important}
 #ovW .ovv{width:100%!important;max-width:none!important;height:100dvh;max-height:none!important;border-radius:0!important;box-shadow:none!important;padding:calc(max(14px,env(safe-area-inset-top)) + 46px) 20px calc(max(20px,env(safe-area-inset-bottom)) + 10px)!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #ovW .ovx{position:fixed;top:max(10px,env(safe-area-inset-top));right:14px;z-index:5;width:42px;height:42px}
 #ovW .cplist,#ovW .cvchk{max-height:none}
 #ovW .ovv h2{font-size:28px}
 }
+
+/* v205 : plein écran sur ordi + recherche sans flou */
+@media (min-width:701px){
+.lchstage.max .lchlist{padding-left:max(16px,calc((100% - 860px)/2))!important;padding-right:max(16px,calc((100% - 860px)/2))!important}
+.lchstage.max .lchin{padding-left:max(12px,calc((100% - 880px)/2))!important;padding-right:max(12px,calc((100% - 880px)/2))!important}
+.lchstage.max .lchtool{justify-content:center}
+.lchstage.max .lchchips,.lchstage.max .aring{max-width:880px;margin-left:auto;margin-right:auto}
+#ovW .ovv{padding-left:max(24px,calc((100% - 720px)/2))!important;padding-right:max(24px,calc((100% - 720px)/2))!important}
+#ovW .ovx{right:24px}
+}
+.b2ban>*:not(.b2hd),.b2g>.t{transition:opacity .2s!important}
+.b2ban:has(.b2res:not(:empty))>*:not(.b2hd),.b2g:has(.b2res:not(:empty))>.t:not(.b2ban){filter:none!important;opacity:.45}
+.b2srch,.b2srch input,.b2res,.b2res *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.b2srch input{background:rgba(40,22,32,.38)!important}
+.b2dim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lite *,body.lite *::before,body.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
