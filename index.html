@@ -2499,6 +2499,15 @@ body:has(.lchstage.max) #petL,body:has(.lchstage.max) #asOrb{display:none!import
 .lchstage.max .lchbox{border-radius:20px!important;border-width:1.5px!important}
 .lchstage.max .lchsend{border-radius:20px!important}
 }
+
+/* v203 Fenêtres plein écran sur téléphone */
+@media (max-width:700px){
+#ovW{padding:0!important;place-items:stretch!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(253,248,245,.98)!important}
+#ovW .ovv{width:100%!important;max-width:none!important;height:100dvh;max-height:none!important;border-radius:0!important;box-shadow:none!important;padding:calc(max(14px,env(safe-area-inset-top)) + 46px) 20px calc(max(20px,env(safe-area-inset-bottom)) + 10px)!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#ovW .ovx{position:fixed;top:max(10px,env(safe-area-inset-top));right:14px;z-index:5;width:42px;height:42px}
+#ovW .cplist,#ovW .cvchk{max-height:none}
+#ovW .ovv h2{font-size:28px}
+}
 </style>
 </head>
 <body>
