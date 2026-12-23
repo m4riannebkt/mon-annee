@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lumiii">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Delius+Swash+Caps&family=Leckerli+One&family=Princess+Sofia&family=Baloo+2:wght@700&family=Sniglet:wght@800&family=Young+Serif&family=Poppins:wght@400;500;600;700&family=Lexend:wght@400;600;700&family=Josefin+Sans:wght@400;600;700&family=Crimson+Pro:wght@400;600;700&family=Dancing+Script:wght@600&family=Gochi+Hand&family=Satisfy&family=Homemade+Apple&family=Special+Elite&family=Pixelify+Sans:wght@400;600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Delius+Swash+Caps&family=Leckerli+One&family=Princess+Sofia&family=Baloo+2:wght@700&family=Sniglet:wght@800&family=Young+Serif&family=Poppins:wght@400;500;600;700&family=Lexend:wght@400;600;700&family=Josefin+Sans:wght@400;600;700&family=Crimson+Pro:wght@400;600;700&family=Dancing+Script:wght@600&family=Gochi+Hand&family=Satisfy&family=Homemade+Apple&family=Special+Elite&family=Pixelify+Sans:wght@400;600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Delius+Swash+Caps&family=Leckerli+One&family=Princess+Sofia&family=Baloo+2:wght@700&family=Sniglet:wght@800&family=Young+Serif&family=Poppins:wght@400;500;600;700&family=Lexend:wght@400;600;700&family=Josefin+Sans:wght@400;600;700&family=Crimson+Pro:wght@400;600;700&family=Dancing+Script:wght@600&family=Gochi+Hand&family=Satisfy&family=Homemade+Apple&family=Special+Elite&family=Pixelify+Sans:wght@400;600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE everyday, tendre et joyeux : un carnet de vie qui donne envie
    IDEA un jardin en céramique peinte : chaque objectif est une fleur qui pousse quand on avance
@@ -2551,6 +2551,54 @@ body.thf .ygw,body.thf section.ygw{border:0!important}
 .ygp img{width:calc(var(--sz)*var(--ygk));height:calc(var(--sz)*var(--ygk))}
 .ygbub{transform:translate(-50%,calc(-100% - var(--sz)*var(--ygk) - 14px))}.ygbub.lft{transform:translate(-14%,calc(-100% - var(--sz)*var(--ygk) - 14px))}.ygbub.rgt{transform:translate(-86%,calc(-100% - var(--sz)*var(--ygk) - 14px))}
 .ygbub.sk{transform:translate(-50%,46px)}.ygbub.sk.lft{transform:translate(-14%,46px)}.ygbub.sk.rgt{transform:translate(-86%,46px)}
+
+/* v207 pile de petits mots */
+.ndpile{margin:0 0 14px;border-radius:22px;background:#fffaf5;color:#5b3a40;box-shadow:0 10px 24px -18px rgba(60,30,40,.5)}
+.ndhead{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;border-radius:22px}
+.ndhead:focus-visible{outline:2px solid #e98a9c;outline-offset:2px}
+.ndcards{position:relative;width:38px;height:30px;flex:none}
+.ndcards i{position:absolute;inset:0;border-radius:8px;background:#f6d3da;box-shadow:0 2px 4px rgba(90,40,50,.18)}
+.ndcards i:nth-child(1){transform:rotate(-9deg) translate(-3px,2px);background:#f3e2c9}
+.ndcards i:nth-child(2){transform:rotate(6deg) translate(3px,1px);background:#d9ead0}
+.ndcards i:nth-child(3){background:#fbe3e8}
+.ndtxt{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}.ndtxt b{font-size:14.5px;color:#4a2b31}.ndtxt span{font-size:12.5px;color:#8a6a6f}
+.ndchev{font-size:22px;color:#c58e98;transition:transform .25s}.ndpile.open .ndchev{transform:rotate(90deg)}
+.ndcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.ndcar::-webkit-scrollbar{display:none}
+.ndsl{flex:0 0 calc(100% - 8px);scroll-snap-align:center;min-width:0}
+.ndsl>*{margin:0!important;height:100%}
+.nddots{display:flex;justify-content:center;gap:6px;padding:0 0 12px}.nddots i{width:6px;height:6px;border-radius:50%;background:#ecc9cf;transition:all .2s}.nddots i.on{width:16px;border-radius:4px;background:#e98a9c}
+@media(min-width:900px){.ndsl{flex-basis:calc(50% - 5px)}}
+
+/* v207 mode nuit doux */
+#nuitV{position:fixed;inset:0;pointer-events:none;z-index:2147480000;background:rgba(52,20,24,.17)}
+body.nuit .ndpile,body.nuit .ygbub{background:#f3e7df}
+@media print{#nuitV{display:none}}
+
+/* v207 recherche partout */
+.srov{display:flex;flex-direction:column;gap:12px;padding-top:8px}
+.srov h3{margin:0}
+#srq{font-size:17px;padding:14px 18px;border-radius:18px}
+.srres{position:static!important;width:auto!important;max-height:none!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+.srres p .chip{margin:4px 2px}
+.srkb{text-align:center}
+
+/* v207 pages oubliées */
+.cbtile.cbzz{opacity:.8}
+.cbtile.cbzz .cbimg img{filter:saturate(.7)}
+.cbzzt{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;color:#9a7f84;letter-spacing:.01em}
+
+/* v207 123 : tailles homogènes */
+body.ui2 #view .chip{min-height:36px;padding:6px 14px;font-size:13.5px;line-height:1.2}
+body.ui2 #view .chip img{max-height:22px}
+body.ui2 #view .btn{min-height:44px;font-size:15px}
+body.ui2 #view .btn.sm{min-height:38px;padding:7px 15px;font-size:13.5px}
+body.ui2 #view .card h3,body.ui2 #view .gl h3{font-size:clamp(17px,1.6vw,19px);line-height:1.25}
+body.ui2 #view .small{font-size:max(12.5px,.86em)}
+body.ui2 #view small{font-size:max(12px,.82em)}
+body.ui2 #view .lab{font-size:12px}
+body.ui2 .coutlv{font-size:12px!important}
+@media(max-width:700px){body.ui2 #view input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body.ui2 #view select,body.ui2 #view textarea,#ovW input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),#ovW select,#ovW textarea{font-size:16px}}
 </style>
 </head>
 <body>
@@ -3280,7 +3328,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='bmS')e.target.
 function bmoreHTML(){const pins=bnavPins();return`<div class="bmsheet" id="bmS"><div class="bmin"><div class="row between"><b>Tous mes onglets</b><button class="chip" data-act="bmclose">Fermer</button></div><div class="bmgrid">${VIEWS.map(([k,t])=>`<div class="bmit"><a href="#${k}" data-act="bmclose"><img src="${iconSrc(icon(k))}" alt=""><small>${esc(t)}</small></a>${k==='accueil'?'':`<button class="bmpin ${pins.includes(k)?'on':''}" data-act="bmpin" data-v="${k}" title="Épingler dans la barre">📌</button>`}</div>`).join('')}</div><p class="small muted">📌 = dans ta barre du bas (4 max, en plus d’Accueil).</p></div></div>`}
 function navHTML(lbl){const r=route();return VIEWS.map(([k,t])=>`<a href="#${k}" class="${k===r?'on':''}" aria-label="${t}" title="${t}"><img src="${iconSrc(icon(k))}" alt="">${lbl?`<span>${t}</span>`:''}</a>`).join('')}
 let state={carnet:'home',editRec:'',jDay:TODAY(),pDay:TODAY(),pMonth:false,board:'vb',fil:{type:'',cat:'',q:'',sort:'o'},focusG:'',focusMin:25,energy:'moyenne'};
-function render(){try{if(D.settings){migrateRw();migrateChat()}}catch(e){}syncStk();loadMyFonts();applyTheme();applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=bnavHTML();b2syncUI();if(UI2())requestAnimationFrame(()=>requestAnimationFrame(vkLayout));{const bm=$('#bmS');if(bm)bm.remove()}{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde"><img src="${iconSrc(icon('md-'+m))}" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></span></button>`).join('');
+function render(){try{if(D.settings){migrateRw();migrateChat()}}catch(e){}syncStk();loadMyFonts();applyTheme();try{nuitUp()}catch(e){}applyTabNames();$('#nav').innerHTML=navHTML(true);$('#bnav').innerHTML=bnavHTML();b2syncUI();if(UI2())requestAnimationFrame(()=>requestAnimationFrame(vkLayout));{const bm=$('#bmS');if(bm)bm.remove()}{const ai=ST().appIcon;if(ai&&ai!==appIcon())setAppIcon(ai)}$('#logoTxt').textContent='Lumiii';tickClock();$('#metw').innerHTML=state.metp?metPanel():'';$('#logo').className='logo lg-'+(ST().logoStyle||'patch');document.body.dataset.hd=ST().logoStyle||'patch';document.title='Lumiii';$('#bellw').innerHTML=bellHTML()+(state.bell?bellPanel():'');$('#modes').innerHTML=[['clair','Clair'],['auto','Auto'],['sombre','Sombre']].map(([m,n])=>`<button class="${(ST().mode||'auto')===m?'on':''}" data-act="mode" data-v="${m}" title="${n}"><span class="mdw">${n}</span><span class="mde"><img src="${iconSrc(icon('md-'+m))}" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></span></button>`).join('');
  const v=route();if(guestOn()&&v==='carnet')state.carnet='lib';document.body.classList.toggle('guest',guestOn());$('#view').innerHTML=(guestOn()?guestBar():'')+(guestOn()&&!GUEST_OK.includes(v)?vGuest():lkNeed(v)?lkScreen(v):({accueil:vHome,objectifs:vGoals,board:vBoard,carnet:vCarnet,planning:vPlan,epargne:vMoney,journal:vJournal,focus:vFocus,petales:vPetales,etoile:vEtoile,perso:vPerso,proches:vProches,bilan:vBilan,outfits:vOutfits,lettre:vLettre,fond:vFond,carte:vCarte,cosplay:vCosplay,revisions:vRevisions,permis:vPermis,voyage:vVoyage,vie:vVie,contenu:vContenu,jour:vJour,discord:vDiscord,capsule:vCapsule,jardin:vJardin,sorties:vSorties,mosaique:vMosaique,tdb:vTdb,episodes:vEpisodes}[v])());document.body.classList.toggle('tdbon',v==='tdb');clearInterval(tdbInt);if(v==='tdb')tdbInt=setInterval(()=>{if(route()!=='tdb'){clearInterval(tdbInt);return}const a=document.activeElement;if(!document.querySelector('#asW'))render()},30000);document.body.classList.toggle('dayon',v==='jour');petPill();if(!VIEWS.some(x=>x[0]===v)&&v!=='accueil'&&v!=='jour'){const bb=document.createElement('button');bb.className='backbtn';bb.dataset.act='goback';bb.setAttribute('aria-label','Retour');bb.innerHTML='<span>‹</span> Retour';$('#view').prepend(bb)}stripIcEmo($('#view'));$('#view').dataset.pg=v;b2subNav(v);asOrbBtn();if(AS.on)asUp();if(!AS.init&&D.settings){AS.init=1;asMaybeBrief()}document.querySelectorAll('body>.decobar').forEach(x=>x.remove());{const db=$('#view .decobar');if(db)document.body.appendChild(db)}petRender();widgetSync();if(route()==='etoile')petRoomDrag();{let m=$('#mmL');if(!m){m=document.createElement('div');m.id='mmL';document.body.append(m)}m.innerHTML=mmSheet()}
  after(v)}
 let pendingRender=false;
@@ -5025,7 +5073,7 @@ function asJrAnswer(raw){const n=asNorm(raw);const Q=asJrQs();const step=Q[AS.jr
 const OV={k:'',d:{}};
 function ovOpen(k,d){if(k!=='lock'&&lkNeed('ov:'+k)){lkAsk('open',k,d);return}if(guestOn()&&k!=='lock')return;OV.k=k;OV.d=d||{};ovUp()}
 function ovClose(){OV.k='';clearInterval(OV.t);OV.t=null;try{speechSynthesis.cancel()}catch(e){}ovUp()}
-function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive,corps:ovCorps,cycle:ovCycle,tri:ovTri,stk:ovStk,conv:ovConv,pal:ovPal,sauve:ovSauve})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
+function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive,corps:ovCorps,cycle:ovCycle,tri:ovTri,stk:ovStk,conv:ovConv,pal:ovPal,sauve:ovSauve,srch:ovSrch})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
 const ovTimer=(sec,el)=>{clearInterval(OV.t);OV.end=Date.now()+sec*1000;OV.t=setInterval(()=>{const r=Math.max(0,Math.round((OV.end-Date.now())/1000));const x=document.getElementById(el);if(x)x.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');if(!r){clearInterval(OV.t);OV.t=null;if(OV.k==='start'){OV.d.over=1;ovUp();asSay('Bravo ! Cinq minutes, c’est fait. Tu continues ou tu t’arrêtes là, les deux sont très bien.')}}},500)};
 /* 80 : par où commencer */
 function startPick(skip){const t=TODAY();const now=new Date().getHours()*60+new Date().getMinutes();const c=[];
@@ -5146,8 +5194,8 @@ function b2q(q){q=(q||'').trim().toLowerCase();if(q.length<2)return'';const R=[]
  goals().forEach(g=>{if(has(g.t))R.push([`#objectifs`,g.t,'Objectif · '+Math.round(prog(g)*100)+' %','img/'+(FOLDER[g.cat]||'f-etoiles')+'.webp','open',g.id])});
  Object.keys(D).filter(k=>k.startsWith('a-')&&D[k]).forEach(k=>{const f=D[k];if(has(f.t)||has(f.txt))R.push(['#carnet',f.t,'La Voie lactée · '+fdate(f.d),'img/etoile-gemme-01.webp','fait'])});
  Object.keys(D).filter(k=>k.startsWith('p-')&&D[k]).forEach(k=>(D[k].ev||[]).forEach(e=>{if(has(e.title))R.push(['#planning',e.title,'Planning · '+fdate(e.d)+(e.t?' · '+e.t:''),'img/planning.webp'])}));
- const cmd=b2cmdRow(q);if(!R.length)return cmd||`<p>Rien trouvé pour « ${esc(q)} ».</p>`;
- return cmd+R.slice(0,14).map(r=>r[4]==='open'?`<a href="#" data-act="open" data-id="${esc(r[5])}"><img src="${esc(r[3])}" alt=""><span>${esc(r[1])}<small>${esc(r[2])}</small></span></a>`:r[4]==='fait'?`<a href="#" data-act="sogo" data-v="carnet:fait" data-go><img src="${esc(r[3])}" alt=""><span>${esc(r[1])}<small>${esc(r[2])}</small></span></a>`:`<a href="${esc(r[0])}"><img src="${esc(r[3])}" alt=""><span>${esc(r[1])}<small>${esc(r[2])}</small></span></a>`).join('')}
+ const cmd=b2cmdRow(q);const fx=srFxHTML(q);if(!R.length&&!fx)return cmd||`<p>Rien trouvé pour « ${esc(q)} ».</p>`;
+ return cmd+fx+R.slice(0,14).map(r=>r[4]==='open'?`<a href="#" data-act="open" data-id="${esc(r[5])}"><img src="${esc(r[3])}" alt=""><span>${esc(r[1])}<small>${esc(r[2])}</small></span></a>`:r[4]==='fait'?`<a href="#" data-act="sogo" data-v="carnet:fait" data-go><img src="${esc(r[3])}" alt=""><span>${esc(r[1])}<small>${esc(r[2])}</small></span></a>`:`<a href="${esc(r[0])}"><img src="${esc(r[3])}" alt=""><span>${esc(r[1])}<small>${esc(r[2])}</small></span></a>`).join('')}
 
 /* ---------- Mes victoires : cartes façon keeuc + scrapbook (interface 2) ---------- */
 const VKPAP=[['#fffaf3','Crème'],['#ffe3ec','Rose'],['#e6f1dc','Sauge'],['#dfeefc','Ciel'],['#ece2fb','Lilas'],['#fff0c9','Vanille'],['#3b2328','Chocolat'],['#1f2a4a','Nuit']];
@@ -5263,7 +5311,7 @@ function b2order(){const o=(b2cfg().ord||[]).filter(k=>B2DEF[k]);Object.keys(B2D
 function b2set(f){setS(s=>{s.b2=Object.assign({},s.b2||{});f(s.b2)})}
 function b2panelHTML(){const C=b2cfg(),hid=C.hid||[];return`<div class="b2panel"><div><h4>Couleur des encadrés</h4><div class="b2sw">${B2CC.map(([k,c,n])=>`<button class="${(C.cc||'creme')===k?'on':''}" style="background:${c}" data-act="b2cc" data-v="${k}" title="${n}" aria-label="${n}"></button>`).join('')}</div></div>
  <div><h4>Petits stickers dans les encadrés</h4><div class="b2opt"><button class="${C.stk!==false?'on':''}" data-act="b2stk" data-v="1">Oui</button><button class="${C.stk===false?'on':''}" data-act="b2stk" data-v="0">Non</button></div></div>
- <div><h4>Petits sons doux</h4><div class="b2opt"><button class="${ST().sndUi!==false?'on':''}" data-act="sndui" data-v="1">Oui</button><button class="${ST().sndUi===false?'on':''}" data-act="sndui" data-v="0">Non</button></div></div>  <div><h4>Style</h4><div class="b2opt"><button class="${C.th!=='verre'?'on':''}" data-act="b2th" data-v="fraise">Carnet fraise</button><button class="${C.th==='verre'?'on':''}" data-act="b2th" data-v="verre">Verre</button></div></div>  <div><h4>Animations</h4><div class="b2opt">${[['auto','Auto (légères sur ordi)'],['on','Légères'],['off','Complètes']].map(([k,n])=>`<button class="${(ST().lite||'auto')===k?'on':''}" data-act="litem" data-v="${k}">${n}</button>`).join('')}</div></div>  <div><h4>Accueil selon le moment</h4><div class="b2opt"><button class="${C.mom!==false?'on':''}" data-act="b2mom" data-v="1">Oui</button><button class="${C.mom===false?'on':''}" data-act="b2mom" data-v="0">Non</button></div></div>  <div><h4>Stickers et couleurs</h4><div class="b2opt"><button data-act="stkopen">Mes stickers à collectionner</button><button data-act="palopen">Palette depuis une image</button></div></div>  <div><h4>Ciel qui suit ma journée</h4><div class="b2opt"><button class="${C.sky!==false?'on':''}" data-act="b2sky" data-v="1">Oui · ${SKYN[skyPhase()]} en ce moment</button><button class="${C.sky===false?'on':''}" data-act="b2sky" data-v="0">Non</button></div></div>  <div><h4>Fond derrière</h4><div class="b2opt"><button class="${C.bg!=='fond'?'on':''}" data-act="b2bg" data-v="flou">Bannière floutée</button><button class="${C.bg==='fond'?'on':''}" data-act="b2bg" data-v="fond">Mon fond d’écran</button><a class="b2opt" href="#perso" style="text-decoration:none"><button>Changer bannière et fond ›</button></a></div></div>
+ <div><h4>Petits sons doux</h4><div class="b2opt"><button class="${ST().sndUi!==false?'on':''}" data-act="sndui" data-v="1">Oui</button><button class="${ST().sndUi===false?'on':''}" data-act="sndui" data-v="0">Non</button></div></div>  <div><h4>Style</h4><div class="b2opt"><button class="${C.th!=='verre'?'on':''}" data-act="b2th" data-v="fraise">Carnet fraise</button><button class="${C.th==='verre'?'on':''}" data-act="b2th" data-v="verre">Verre</button></div></div>  <div><h4>Animations</h4><div class="b2opt">${[['auto','Auto (légères sur ordi)'],['on','Légères'],['off','Complètes']].map(([k,n])=>`<button class="${(ST().lite||'auto')===k?'on':''}" data-act="litem" data-v="${k}">${n}</button>`).join('')}</div></div>  <div><h4>Mode nuit doux (22 h à 6 h)</h4><div class="b2opt"><button class="${ST().nuit!==false?'on':''}" data-act="nuitm" data-v="1">Oui</button><button class="${ST().nuit===false?'on':''}" data-act="nuitm" data-v="0">Non</button></div></div>  <div><h4>Accueil selon le moment</h4><div class="b2opt"><button class="${C.mom!==false?'on':''}" data-act="b2mom" data-v="1">Oui</button><button class="${C.mom===false?'on':''}" data-act="b2mom" data-v="0">Non</button></div></div>  <div><h4>Stickers et couleurs</h4><div class="b2opt"><button data-act="stkopen">Mes stickers à collectionner</button><button data-act="palopen">Palette depuis une image</button></div></div>  <div><h4>Ciel qui suit ma journée</h4><div class="b2opt"><button class="${C.sky!==false?'on':''}" data-act="b2sky" data-v="1">Oui · ${SKYN[skyPhase()]} en ce moment</button><button class="${C.sky===false?'on':''}" data-act="b2sky" data-v="0">Non</button></div></div>  <div><h4>Fond derrière</h4><div class="b2opt"><button class="${C.bg!=='fond'?'on':''}" data-act="b2bg" data-v="flou">Bannière floutée</button><button class="${C.bg==='fond'?'on':''}" data-act="b2bg" data-v="fond">Mon fond d’écran</button><a class="b2opt" href="#perso" style="text-decoration:none"><button>Changer bannière et fond ›</button></a></div></div>
  <div><h4>Espacement · ${+C.gap||16} px</h4><input type="range" min="6" max="32" step="2" value="${+C.gap||16}" id="b2gap" aria-label="Espacement"></div>
  <div><h4>Widgets masqués</h4><div class="b2hid">${hid.length?hid.map(k=>`<div class="b2opt"><button data-act="b2show" data-k="${k}">+ ${B2NM[k]}</button></div>`).join(''):'<span class="small muted">Aucun : tout est affiché.</span>'}</div></div>
  <div style="display:flex;gap:8px;align-items:flex-end;justify-content:flex-end"><button class="btn sm ghost" data-act="b2reset">Par défaut</button><button class="btn sm" data-act="b2edit">Terminé</button></div></div>`}
@@ -5299,7 +5347,7 @@ function vHomeBento(){const st=ST(),t=TODAY(),gs=goals(),stars=gs.filter(g=>g.st
  const hid=(C.hid||[]);
  const anim=state.b2seen!==1;state.b2seen=1;return`${state.b2edit?b2panelHTML():`<div class="b2tools"><a class="b2edbtn" href="#tdb" data-go="1" style="text-decoration:none">Mode bureau</a><button class="b2edbtn" data-act="b2edit"><img src="img/palette.webp" alt="">Personnaliser</button></div>`}<div class="b2g ${anim&&!state.b2edit?'b2anim':''}" data-cc="${esc(C.cc||'creme')}" style="--gap:${+C.gap||16}px">${ord.filter(k=>!hid.includes(k)&&T[k]).map(tile).map((h,i)=>h.replace('style="--w:','style="--i:'+i+';--w:')).join('')}</div>`}
 
-function vHome(){if(UI2())return momentHTML()+shiftHTML()+bkNudge()+convNudge()+cycNudge()+triNudge()+giftNudge()+evoNudgeHTML()+ofHomeHTML()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
+function vHome(){if(UI2())return ndStack()+vHomeBento();const L=ST().layout||'ecran';return L==='ecran'?vHomeScreen():vHomeTab(L==='carnet')}
 function vHomeScreen(){const st=ST(),gs=goals(),stars=gs.filter(g=>g.star);const totS=gs.reduce((a,g)=>a+saved(g),0),totT=gs.reduce((a,g)=>a+target(g),0);
  const tiles=['objectifs','board','carnet','planning','epargne','journal','focus','petales'];
  const S={
@@ -5373,10 +5421,10 @@ function carnetSecs(){const n=(a,one,many)=>a?a+' '+(a>1?many:one):'';const fait
   {id:'vie',href:'#vie',t:'Vie pratique',d:'Santé, papiers, abonnements',img:'coeur-verre',c:'#ffe0e8',n:''},
   {id:'corps',act:'corpsopen',t:'Mon chemin',d:'Suivi doux, une fois par mois',img:'rosette',c:'#ffe6ef',n:''},
   {id:'cycle',act:'cycopen',t:'Mon énergie',d:'Cycle et journées douces',img:'nuage-irise',c:'#eee6ff',n:''}]]]}
-function carnetHome(S){S=S.map(([k,t,sub,items])=>[k,t,sub,items.filter(x=>pgShown(x.id))]).filter(x=>x[3].length);const sug=pgSuggest();let last='';try{last=localStorage.getItem('vb-carnet-last')||''}catch(e){}const L=S.flatMap(x=>x[3]).find(x=>x.id===last&&!x.href);let i=0;
+function carnetHome(S){S=S.map(([k,t,sub,items])=>[k,t,sub,pgSortZz(items.filter(x=>pgShown(x.id)))]).filter(x=>x[3].length);const sug=pgSuggest();let last='';try{last=localStorage.getItem('vb-carnet-last')||''}catch(e){}const L=S.flatMap(x=>x[3]).find(x=>x.id===last&&!x.href);let i=0;
  return`<div class="row between page-title"><h2>Mon carnet</h2><button class="chip" data-act="menage">Ranger mes pages</button></div>${sug.length?`<button class="cbsug" data-act="menage">Tu n’as jamais ouvert ${sug.slice(0,3).map(x=>esc(x[1])).join(', ')}${sug.length>3?'…':''} depuis trois semaines. Les ranger ?</button>`:''}
  ${L?`<button class="cbresume" data-act="ctab" data-v="${L.id}" style="--cc:${L.c}"><img src="img/${L.img}.webp" alt=""><span><span class="small">Reprendre là où tu étais</span><b>${esc(L.t)}</b></span><span class="cbgo" aria-hidden="true">›</span></button>`:''}
- ${S.map(([k,t,sub,items])=>`<section class="cbsec"><div class="cbsh"><h3>${esc(t)}</h3><span class="small muted">${esc(sub)}</span></div><div class="cbgrid">${items.map(x=>{const inner=`<span class="cbimg"><img src="img/${x.img}.webp" alt=""></span><span class="cbtx"><b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span>${x.n?`<span class="cbn">${esc(x.n)}</span>`:''}</span>`;const st=`style="--cc:${x.c};--i:${i++}"`;return x.href?`<a class="cbtile" href="${x.href}" ${st}>${inner}</a>`:x.act?`<button class="cbtile" data-act="${x.act}" ${st}>${inner}</button>`:`<button class="cbtile" data-act="ctab" data-v="${x.id}" ${st}>${inner}</button>`}).join('')}</div></section>`).join('')}`}
+ ${S.map(([k,t,sub,items])=>`<section class="cbsec"><div class="cbsh"><h3>${esc(t)}</h3><span class="small muted">${esc(sub)}</span></div><div class="cbgrid">${items.map(x=>{const inner=`<span class="cbimg"><img src="img/${x.img}.webp" alt=""></span><span class="cbtx"><b>${esc(x.t)}</b><span class="small">${esc(x.d)}</span>${x.n?`<span class="cbn">${esc(x.n)}</span>`:''}</span>`;const st=`style="--cc:${x.c};--i:${i++}" data-pg="${esc(x.id)}"`;const zc=x._zz?' cbzz':'';const inner2=x._zz?inner.replace('</span></span>','</span><span class="cbzzt">Un peu oubliée</span></span>'):inner;return x.href?`<a class="cbtile${zc}" href="${x.href}" ${st}>${inner2}</a>`:x.act?`<button class="cbtile${zc}" data-act="${x.act}" ${st}>${inner2}</button>`:`<button class="cbtile${zc}" data-act="ctab" data-v="${x.id}" ${st}>${inner2}</button>`}).join('')}</div></section>`).join('')}`}
 function vCarnet(){const tab=state.carnet;const recs=Object.keys(D).filter(k=>k.startsWith('r-')&&D[k]).map(k=>Object.assign({k},D[k])).sort((a,b)=>(b.at||0)-(a.at||0));
  const faits=Object.keys(D).filter(k=>k.startsWith('a-')&&D[k]).map(k=>Object.assign({k},D[k])).sort(faitSort);
  const CBK=carnetSecs();const cur=CBK.flatMap(x=>x[3]).find(x=>x.id===tab);
@@ -6527,6 +6575,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'stper':state.stPer=b.dataset.v;render();break;
  case'ygsel':{const i=+b.dataset.i;if(!ygShow(state.ygSel===i?null:i)){state.ygSel=i;render()}break}
  case'ygoff':ygShow(null);break;
+ case'nuitm':setS(x=>{x.nuit=b.dataset.v==='1'});nuitUp();render();break;
+ case'srgo':e&&e.preventDefault&&e.preventDefault();srGo(b.dataset.v);break;
+ case'srtry':{state.srq=b.dataset.v;const x=document.getElementById('srq');if(x){x.value=state.srq;x.focus()}const r=document.getElementById('srres');if(r)r.innerHTML=b2q(state.srq);break}
+ case'ndpile':state.ndOpen=!state.ndOpen;render();break;
  case'ygy':state.ygY=+b.dataset.v;state.ygSel=null;render();break;
  case'sdpick':{const S=sdNow(),id=b.dataset.v;D[S.key]=D[S.key]||{pick:{},done:{}};const x=D[S.key];x.pick=x.pick||{};if(x.pick[id]!=null){if(!num(x.pick[id]))delete x.pick[id]}else x.pick[id]=0;state.sdAll=Object.keys(x.pick).length>0;save(S.key);render();break}
  case'sdall':state.sdAll=!state.sdAll;render();break;
@@ -7151,6 +7203,79 @@ function ovPal(){const d=OV.d;const P=ST().pal||{};const saved=ST().pals||[];
  <div class="row" style="justify-content:center;gap:6px;flex-wrap:wrap"><button class="btn" data-act="palpick">Choisir une image</button>${P.on?'<button class="btn ghost" data-act="paloff">Revenir aux couleurs Lumiii</button>':''}</div>
  ${saved.length?`<h4 style="margin:16px 0 6px">Mes palettes enregistrées</h4><div class="pallist">${saved.map(x=>`<div class="${P.on&&P.id===x.id?'on':''}"><button data-act="paluse" data-id="${x.id}">${sw(x.c)}<span>${esc(x.n||'Palette')}</span></button><button class="x" data-act="paldel" data-id="${x.id}" aria-label="Supprimer">×</button></div>`).join('')}</div>`:''}`}
 
+
+
+
+
+/* ===== v207 125 : pages peu ouvertes rangées en douceur ===== */
+function pgZz(id){const v=pgVisits();if(!v._since)return false;const t=pd(TODAY());if((t-pd(v._since))/864e5<30)return false;const l=v['_l'+id];return !l||(t-pd(l))/864e5>=30}
+function pgSortZz(items){if(ST().pgZz===false)return items;const a=[],z=[];items.forEach(x=>{if(pgZz(x.id))z.push(Object.assign({},x,{_zz:1}));else a.push(x)});return a.concat(z)}
+document.addEventListener('click',e=>{const t=e.target.closest('.cbtile[data-pg]');if(t)pgSeen(t.dataset.pg)},true);
+/* ===== v207 121 : tout retrouver depuis la recherche ===== */
+const SRFX=[
+ [['valise','convention','conv','salon'],'Kit convention','Valise, budget, jour J, photos','etoile-or','ov:conv'],
+ [['cycle','regles','energie'],'Mon énergie','Suivi doux du cycle','nuage-irise','ov:cycle'],
+ [['poids','corps','chemin','kilo','kg','mesure'],'Mon chemin','Suivi doux du corps','rosette','ov:corps'],
+ [['sticker','autocollant','pochette'],'Mes stickers','Stickers à collectionner','strass-01','ov:stk'],
+ [['palette','couleur'],'Palette depuis une image','Les couleurs de l’app','papillon-pastel','ov:pal'],
+ [['sauvegarde','backup','restaurer','exporter'],'Ma sauvegarde complète','Tout garder dans un fichier','enveloppe','ov:sauve'],
+ [['evolution','photo du mois'],'Mon évolution','Une photo chaque mois','coeur-verre','ov:evo'],
+ [['bocal','bons moments','souvenir doux'],'Bocal des bons moments','Relire un joli souvenir','boule-fleurs','ov:bocal'],
+ [['trier','tri','ma journee'],'Trier ma journée','Garder, demain ou supprimer','etoile-gemme-01','tri'],
+ [['calme','respirer','respiration','stress','angoisse'],'J’ai besoin de calme','Respiration douce','nuage-irise','calm'],
+ [['commencer','par ou'],'Par où commencer ?','Lumi choisit un petit pas','etoile-irisee-01','ov:start'],
+ [['prive','code','secret','verrou'],'Vie privée','Code secret, pages cachées','sceau-noeud','ov:prive'],
+ [['arrondi','monnaie'],'Arrondi épargne','Mettre de côté la petite monnaie','hibiscus','ov:arrondi'],
+ [['ranger','menage','cacher'],'Ranger mes pages','Montrer ou cacher des pages','noeud-rouge','ov:menage'],
+ [['avant','apres','progres'],'Avant / après','Voir mes progrès','papillon-rose','ov:aa'],
+ [['page du jour','scrapbook'],'La page du jour','Mon scrapbook d’aujourd’hui','fleur-06','page'],
+ [['quiz','reviser','revision','examen'],'Mode révisions','Quiz et examens','lys-bijou','#revisions'],
+ [['outfit','tenue','habits','vetement'],'Mes outfits','Quoi porter aujourd’hui','fleur-02','#outfits'],
+ [['lettre','scellee'],'Lettre scellée','À ouvrir plus tard','enveloppe','#lettre'],
+ [['fond','fond d ecran','wallpaper'],'Fond d’écran iPhone','Ma photo du jour','etoile-irisee-06','#fond'],
+ [['carte','reves','voyage'],'Carte des rêves','Mes lieux rêvés','punaise-coeur','#carte'],
+ [['cosplay','couture','patron'],'Cosplay','Patrons, pièces, tissus','lys-bijou','#cosplay'],
+ [['proche','ami','anniv','cadeau','famille'],'Mes proches','Anniversaires et idées cadeaux','cadeau','#proches'],
+ [['bilan','recap'],'Mon bilan','Le mois en un coup d’œil','rosette','#bilan'],
+ [['permis','code de la route'],'Permis','Code et conduite','etoile-or','#permis'],
+ [['discord','serveur','emoji'],'Mon serveur Discord','Emojis, merch, avancement','coeur-verre','#discord'],
+ [['tiktok','contenu','video','idee'],'Mes idées de contenu','Studio TikTok','etoile-gemme-01','#contenu'],
+ [['episode','anime du mois'],'Mon mois en épisode','Le mois façon animé','etoile-irisee-01','#episodes'],
+ [['jardin','fleur'],'Le jardin de mon année','Toutes mes fleurs','fleurs-jaunes','#jardin'],
+ [['mosaique','tracker','annee en pixels'],'Mes mosaïques','Mon année en cases','trefle-pois','#mosaique'],
+ [['sortie','tome','prochain episode'],'Mes sorties','Épisodes et tomes à venir','etoile-or','#sorties'],
+ [['capsule','dans un an'],'Capsule','Moi dans un an','sceau-noeud','#capsule'],
+ [['sport','seance','muscu'],'Sport','Séances au planning','fleurs-jaunes','#planning'],
+ [['bureau','tableau de bord'],'Mode bureau','Tableau de bord iPad','etoile-gemme-01','#tdb'],
+ [['reglage','parametre','compte','synchro','cle','api'],'Perso et réglages','Compte, synchro, look','noeud-rouge','#perso'],
+ [['personnaliser','widget','accueil'],'Personnaliser l’accueil','Couleurs, stickers, cartes','papillon-pastel','#accueil']];
+const srNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ');
+function srFx(q){const n=srNorm(q).trim();if(n.length<2)return[];return SRFX.filter(([k,t])=>k.some(w=>w.startsWith(n)||n.startsWith(w)||(n.length>=3&&w.includes(n)))||srNorm(t).includes(n)).slice(0,5)}
+function srFxHTML(q){return srFx(q).map(([k,t,sub,img,go])=>go[0]==='#'?`<a href="${go}" data-srfx><img src="img/${img}.webp" alt=""><span>${esc(t)}<small>${esc(sub)}</small></span></a>`:`<a href="#" data-act="srgo" data-v="${go}" data-go><img src="img/${img}.webp" alt=""><span>${esc(t)}<small>${esc(sub)}</small></span></a>`).join('')}
+function srClear(){state.b2q='';const i=document.getElementById('b2q');if(i){i.value='';i.blur()}const r=document.getElementById('b2res');if(r)r.innerHTML=''}
+function srGo(v){srClear();if(OV.k==='srch'){OV.k=null;ovUp()}if(v==='tri')return triStart();if(v==='calm')return crOpen();if(v==='page')return ovOpen('page',{d:TODAY()});if(v.startsWith('ov:'))setTimeout(()=>ovOpen(v.slice(3)),OV.k?0:30)}
+function ovSrch(){const q=state.srq||'';return`<div class="srov"><h3>Chercher dans Lumiii</h3><input id="srq" type="search" autocomplete="off" placeholder="Une page, un objectif, « valise », « sauvegarde »…" value="${esc(q)}" aria-label="Chercher"><div id="srres" class="b2res srres">${q?b2q(q):srHint()}</div><p class="small muted srkb">${matchMedia('(pointer:fine)').matches?'Entrée pour ouvrir le premier résultat · Échap pour fermer':''}</p></div>`}
+function srHint(){return`<p>Essaie : ${['valise','cycle','stickers','sauvegarde','jardin'].map(w=>`<button class="chip" data-act="srtry" data-v="${w}">${w}</button>`).join(' ')}</p>`}
+document.addEventListener('input',e=>{if(e.target.id==='srq'){state.srq=e.target.value;const r=document.getElementById('srres');if(r)r.innerHTML=state.srq.trim()?b2q(state.srq):srHint()}});
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();const i=document.getElementById('b2q');if(i&&i.offsetParent&&!OV.k){i.focus();i.select();return}state.srq='';ovOpen('srch');setTimeout(()=>{const x=document.getElementById('srq');if(x)x.focus()},60);return}
+ if(e.key==='Enter'&&e.target.id==='srq'){e.preventDefault();const a=document.querySelector('#srres a, #srres .b2do');if(a)a.click()}});
+document.addEventListener('click',e=>{const a=e.target.closest('#srres a[href^="#"]:not([href="#"]), #b2res a[data-srfx]');if(!a)return;if(OV.k==='srch'){OV.k=null;ovUp()}setTimeout(srClear,0)},true);
+/* ===== v207 120 : mode nuit doux ===== */
+function nuitOn(){if(ST().nuit===false)return false;if(/[?&]nuit=1/.test(location.search))return true;const h=new Date().getHours();return h>=22||h<6}
+function nuitUp(){const on=nuitOn();document.body.classList.toggle('nuit',on);let v=document.getElementById('nuitV');if(on&&!v){v=document.createElement('div');v.id='nuitV';v.setAttribute('aria-hidden','true');document.body.appendChild(v)}else if(!on&&v)v.remove();
+ const m=document.querySelector('meta[name=theme-color]');if(m){if(on){if(!m.dataset.day)m.dataset.day=m.content;m.content='#2a1726'}else if(m.dataset.day)m.content=m.dataset.day}}
+setInterval(nuitUp,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nuitUp()});
+/* ===== v207 118 : 2 cartes max à l'accueil ===== */
+function ndStack(){const T=(f,k)=>{try{const h=f();return h&&h.trim()?{k,h}:null}catch(e){return null}};
+ const mom=T(momentHTML,'mom');
+ const L=[T(convNudge,'conv'),T(triNudge,'tri'),T(shiftHTML,'shift'),T(giftNudge,'gift'),T(cycNudge,'cyc'),T(ofHomeHTML,'of'),T(evoNudgeHTML,'evo'),T(bkNudge,'bk')].filter(Boolean);
+ const top=[];if(mom)top.push(mom);while(top.length<2&&L.length)top.push(L.shift());
+ let out=top.map(x=>x.h).join('');
+ if(L.length){const n=L.length;const open=!!state.ndOpen;
+  out+=`<section class="ndpile ${open?'open':''}" aria-label="Autres petits mots"><button class="ndhead" data-act="ndpile" aria-expanded="${open}"><span class="ndcards" aria-hidden="true"><i></i><i></i><i></i></span><span class="ndtxt"><b>${n} ${n>1?'autres petits mots':'autre petit mot'}</b><span>${open?'Glisse pour voir · touche pour ranger':'Touche pour les voir'}</span></span><span class="ndchev" aria-hidden="true">›</span></button>${open?`<div class="ndcar">${L.map(x=>`<div class="ndsl" data-k="${x.k}">${x.h}</div>`).join('')}</div>${n>1?`<div class="nddots" aria-hidden="true">${L.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}`:''}</section>`}
+ return out}
+document.addEventListener('scroll',e=>{const c=e.target;if(!c||!c.classList||!c.classList.contains('ndcar'))return;const i=Math.round(c.scrollLeft/Math.max(1,c.firstElementChild.offsetWidth+10));c.parentNode.querySelectorAll('.nddots i').forEach((d,j)=>d.classList.toggle('on',j===i))},true);
 /* ===== v198 Lot 2 ===== */
 /* ---------- 103 : suivi doux du corps ---------- */
 const CORPS_M=[['t','Tour de taille'],['h','Hanches'],['p','Poitrine'],['c','Cuisse'],['b','Bras']];
@@ -7314,7 +7439,7 @@ function pgSeen(id){if(!id)return;const v=pgVisits();if(!v._since)v._since=TODAY
 addEventListener('hashchange',()=>pgSeen(route()));
 function pgSuggest(){const v=pgVisits();if(!v._since||Math.round((pd(TODAY())-pd(v._since))/864e5)<21)return[];const h=pgHidden();return pgGroups().flatMap(g=>g[1]).filter(([id])=>!h.has(id)&&!v[id]&&!v['_l'+id])}
 function ovMenage(){const h=pgHidden(),v=pgVisits(),sug=pgSuggest();const days=v._since?Math.max(1,Math.round((pd(TODAY())-pd(v._since))/864e5)+1):0;
- return`<span class="lab">Ranger mes pages</span><h2>Garde seulement ce qui te sert</h2><p class="small" style="margin:0 0 10px">Une page rangée disparaît du sommaire des Carnets et des petits menus. Rien n’est effacé : tu la retrouves avec la recherche, et tu peux la remettre ici quand tu veux.</p>
+ return`<span class="lab">Ranger mes pages</span><h2>Garde seulement ce qui te sert</h2><p class="small" style="margin:0 0 10px">Une page rangée disparaît du sommaire des Carnets et des petits menus. Rien n’est effacé : tu la retrouves avec la recherche, et tu peux la remettre ici quand tu veux. Sans rien faire, une page que tu n’as pas ouverte depuis un mois descend toute seule en bas de sa partie, sans disparaître.</p>
  ${sug.length?`<button class="btn" data-act="pghidesug" style="margin-bottom:8px">Ranger les ${sug.length} pages que je n’ouvre jamais</button>`:''}
  <div class="pgl">${pgGroups().map(([t,items])=>`<div class="pgg"><b>${esc(t)}</b>${items.map(([id,n])=>{const c=v[id]||0;return`<button class="pgi ${h.has(id)?'off':''}" data-act="pgtog" data-id="${id}" aria-pressed="${!h.has(id)}"><span>${esc(n)}<small>${c?'ouverte '+c+' fois':days?'pas encore ouverte':''}</small></span><i class="pgsw" aria-hidden="true"></i></button>`}).join('')}</div>`).join('')}</div>
  <p class="small muted" style="margin-top:10px">${days?`Je compte les visites sur cet appareil depuis ${days} jour${days>1?'s':''}. `:''}Dans trois semaines, je te dirai lesquelles tu n’ouvres jamais.</p><button class="btn ghost" data-act="ovclose">C’est rangé</button>`}
