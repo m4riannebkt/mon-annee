@@ -2600,6 +2600,12 @@ body.ui2 #view .lab{font-size:12px}
 body.ui2 .coutlv{font-size:12px!important}
 @media(max-width:700px){body.ui2 #view input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body.ui2 #view select,body.ui2 #view textarea,#ovW input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),#ovW select,#ovW textarea{font-size:16px}}
 
+/* v209 export de l'emploi du temps */
+.ov-edx .edxr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:0 0 10px}
+.ov-edx .edxl{display:block;font-size:12px;font-weight:600;color:#74555c;margin:0 0 5px}
+.ov-edx canvas{display:block;margin:4px auto 14px;max-width:100%;max-height:52vh;width:auto;height:auto;border-radius:14px;box-shadow:0 8px 24px -12px rgba(90,40,50,.45)}
+.ov-edx .edxi{background:#fff;border-radius:18px;padding:12px 14px;margin:4px 0 14px;text-align:left}
+.ov-edx .edxi p{margin:0 0 6px}.ov-edx .edxi p:last-child{margin:0}
 /* v208 fêtes */
 .plfete{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 12px 6px 6px;border-radius:99px;background:#fdeaf0;color:#7a3a4c;font-size:13.5px;width:fit-content}
 .plfete img{width:24px;height:24px;object-fit:contain}
@@ -4993,6 +4999,7 @@ function asRun(orig){const raw=String(orig||'').trim();if(!raw)return;if(/^(mesu
  if(/(vider? ma tete|vide[- ]tete|trop de choses dans (ma|la) tete|brain ?dump)/.test(n)){AS.on=false;asUp();ovOpen('brain');return true}
  if(/(fais[- ]moi reciter|reciter|recitation|interroge[- ]moi|quiz)/.test(n)){AS.on=false;asUp();ovOpen('quiz');return true}
  if(/(regarde (ma|cette|la|une) photo|montrer? une photo|prends? (une )?photo|camera|regarde ce que je (te )?montre)/.test(n)){AS.card='cam';AS.camQ='';return say('Montre-moi ! Touche le bouton pour prendre ou choisir la photo.')}
+ if(/(export|imprim|telecharg|partag|envo[iy]).*(emploi du temps|edt|planning|semaine|calendrier)|(emploi du temps|edt|planning|semaine).*(pdf|en image)/.test(n)){AS.on=false;asUp();edxOpen();return true}
  if(/(emploi du temps|edt|mes cours de la semaine)/.test(n)){AS.on=false;asUp();ovOpen('edt');return true}
  if(/(mes episodes|episode du mois|mon mois en episode)/.test(n)){location.hash='#episodes';AS.on=false;asUp();return true}
  if(/(mon elan|mon score|mon elan)/.test(n))return say('Ton élan est à '+elan()+' sur 100. '+elanTxt(elan()));
@@ -5083,7 +5090,7 @@ function asJrAnswer(raw){const n=asNorm(raw);const Q=asJrQs();const step=Q[AS.jr
 const OV={k:'',d:{}};
 function ovOpen(k,d){if(k!=='lock'&&lkNeed('ov:'+k)){lkAsk('open',k,d);return}if(guestOn()&&k!=='lock')return;OV.k=k;OV.d=d||{};ovUp()}
 function ovClose(){OV.k='';clearInterval(OV.t);OV.t=null;try{speechSynthesis.cancel()}catch(e){}ovUp()}
-function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive,corps:ovCorps,cycle:ovCycle,tri:ovTri,stk:ovStk,conv:ovConv,pal:ovPal,sauve:ovSauve,srch:ovSrch})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
+function ovUp(){let w=document.getElementById('ovW');if(w&&w.classList.contains('mo-out')){w.remove();w=null}if(!OV.k){if(w){if(moRM())w.remove();else{w.classList.add('mo-out');setTimeout(()=>w.remove(),210)}}document.body.classList.remove('ovon');return}if(!w){w=document.createElement('div');w.id='ovW';document.body.append(w)}document.body.classList.add('ovon');const v=(document.getElementById('ovIn')||{}).value;w.innerHTML=`<div class="ovv ov-${OV.k}"><button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>${({start:ovStart,crise:ovCrise,brain:ovBrain,quiz:ovQuiz,edt:ovEdt,menage:ovMenage,aa:ovAA,page:ovPage,evo:ovEvo,lock:ovLock,bocal:ovBocal,arrondi:ovArrondi,prive:ovPrive,corps:ovCorps,cycle:ovCycle,tri:ovTri,stk:ovStk,conv:ovConv,pal:ovPal,sauve:ovSauve,srch:ovSrch,edx:ovEdx})[OV.k]()}</div>`;const i=document.getElementById('ovIn');if(i&&v)i.value=v}
 const ovTimer=(sec,el)=>{clearInterval(OV.t);OV.end=Date.now()+sec*1000;OV.t=setInterval(()=>{const r=Math.max(0,Math.round((OV.end-Date.now())/1000));const x=document.getElementById(el);if(x)x.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');if(!r){clearInterval(OV.t);OV.t=null;if(OV.k==='start'){OV.d.over=1;ovUp();asSay('Bravo ! Cinq minutes, c’est fait. Tu continues ou tu t’arrêtes là, les deux sont très bien.')}}},500)};
 /* 80 : par où commencer */
 function startPick(skip){const t=TODAY();const now=new Date().getHours()*60+new Date().getMinutes();const c=[];
@@ -5488,7 +5495,7 @@ function vPlan(){const d=state.pDay;const m=d.slice(0,7);const ev=events(m).filt
  const wk=Array.from({length:7},(_,i)=>addDays(start,i));
  let cal='';if(state.pMonth){const f=pd(m+'-01');const off=(f.getDay()+6)%7;const first=addDays(m+'-01',-off);cal=`<div class="month" style="margin-top:12px">${['L','M','M','J','V','S','D'].map(x=>`<div class="small muted" style="font-weight:800">${x}</div>`).join('')}${Array.from({length:42},(_,i)=>{const x=addDays(first,i);const has=events(x.slice(0,7)).some(e=>e.d===x)||goals().some(g=>g.due===x)||bdOn(x).length;const fe=fetes(x).filter(f=>f[1]!=='info');return`<button class="${x===d?'on':''} ${has?'has':''} ${fe.length?'fete':''} ${x.slice(0,7)!==m?'out':''}" ${fe.length?`title="${esc(fe.map(f=>f[0]).join(', '))}"`:''} data-act="pday" data-d="${x}">${pd(x).getDate()}</button>`}).join('')}</div>`}
  const dues=goals().filter(g=>g.due===d);
- return shiftHTML()+`<div class="row between page-title"><h2>Mon planning</h2><button class="chip" data-act="triopen">Trier ma journée</button><a class="chip" href="#revisions">Mode révisions</a><button class="chip" data-act="weekgo">${esc(ST().petName||'Lumi')} prépare ma semaine</button><button class="chip" data-act="edtopen">Importer mon emploi du temps</button><button class="chip" data-act="rdvscan">${state.rdvBusy?'Je lis ta capture…':'Ajouter depuis une capture'}</button><div class="row"><button class="btn sm ghost" data-act="pmove" data-n="-7" aria-label="Semaine précédente">‹</button><b>${MOIS[pd(d).getMonth()]} ${pd(d).getFullYear()}</b><button class="btn sm ghost" data-act="pmove" data-n="7" aria-label="Semaine suivante">›</button><button class="chip ${state.pMonth?'on':''}" data-act="pmonth">Mois</button></div></div>
+ return shiftHTML()+`<div class="row between page-title"><h2>Mon planning</h2><button class="chip" data-act="triopen">Trier ma journée</button><a class="chip" href="#revisions">Mode révisions</a><button class="chip" data-act="weekgo">${esc(ST().petName||'Lumi')} prépare ma semaine</button><button class="chip" data-act="edtopen">Importer mon emploi du temps</button><button class="chip" data-act="edxopen">Exporter mon emploi du temps</button><button class="chip" data-act="rdvscan">${state.rdvBusy?'Je lis ta capture…':'Ajouter depuis une capture'}</button><div class="row"><button class="btn sm ghost" data-act="pmove" data-n="-7" aria-label="Semaine précédente">‹</button><b>${MOIS[pd(d).getMonth()]} ${pd(d).getFullYear()}</b><button class="btn sm ghost" data-act="pmove" data-n="7" aria-label="Semaine suivante">›</button><button class="chip ${state.pMonth?'on':''}" data-act="pmonth">Mois</button></div></div>
  ${plWeek(wk,d)}${cal}
  <section class="card askp"><div class="askrow"><img src="${iconSrc(icon('etoile'))}" alt=""><input id="askPl" placeholder="Dis à ${esc(ST().petName||'Lumi')} quoi ajouter… ex : sport jeudi 18h, révisions maths demain 14h pendant 1h" enterkeyhint="send" autocomplete="off"><button class="btn sm" data-act="askplan">Ajouter</button></div><div id="askOut">${askOutHTML()}</div></section>
  <div class="home"><section class="card today">${plHero(d,ev)}
@@ -5496,7 +5503,7 @@ function vPlan(){const d=state.pDay;const m=d.slice(0,7);const ev=events(m).filt
  ${plTimeline(d,ev,m)}<div class="row" style="margin-top:10px"><button class="btn sm" data-act="suggest">Propose-moi ma journée</button></div>
  <div id="sugg"></div></section>
  <section class="card"><h3>Ajouter un moment</h3><form id="evform"><label for="evt">Quoi</label><input id="evt" required placeholder="Réviser, dessiner, sport…"><div class="grid2"><div><label for="evh">Heure</label><input id="evh" type="time" value="18:00"></div><div><label for="evd">Durée (min)</label><input id="evd" type="number" min="5" step="5" value="25"></div></div><div class="grid2"><div><label for="evk">Type</label><select id="evk">${Object.entries(EVK).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('')}</select></div><div><label for="evr">Répéter</label><select id="evr"><option value="0">Une fois</option><option value="4">Chaque semaine, 1 mois</option><option value="13">Chaque semaine, 3 mois</option><option value="26">Chaque semaine, 6 mois</option></select></div></div><label for="evg">Lié à</label><select id="evg"><option value="">Rien de spécial</option>${goals().map(g=>`<option value="${g.id}">${esc(g.t)}</option>`).join('')}</select><button class="btn" style="margin-top:12px">Ajouter</button></form>
- <div class="row" style="margin-top:14px"><button class="btn sm ghost" data-act="copyweek">Copier ma semaine</button><button class="btn sm ghost" data-act="ics">Exporter mon calendrier</button><a class="btn sm ghost" href="#proches">Mes proches</a></div><p class="small muted">Pour partager ton planning, copie ta semaine et envoie-la, ou partage la page depuis le bouton Partager.</p></section></div>`}
+ <div class="row" style="margin-top:14px"><button class="btn sm ghost" data-act="copyweek">Copier ma semaine</button><button class="btn sm ghost" data-act="ics">Exporter rappels et anniversaires</button><a class="btn sm ghost" href="#proches">Mes proches</a></div><p class="small muted">Pour partager ton planning, touche « Exporter mon emploi du temps » en haut : image, PDF ou fichier pour ton agenda.</p></section></div>`}
 function potSrc(v){if(!v)return'';if(v.startsWith('ic:'))return iconSrc(v.slice(3));return /^data:image\//.test(v)?v:''}
 function potSheet(){const f=state.imgFor;if(!f)return'';const lib=ICONLIB.map(x=>x[0]);return`<div class="veil open" data-act="potclose"></div><aside class="sheet open" role="dialog" aria-label="Choisir une image"><div class="row between"><h3>Choisis son image</h3><button class="x" data-act="potclose" aria-label="Fermer">×</button></div><div class="row"><button class="btn" data-act="potup">Importer mon image</button><button class="btn ghost" data-act="potset" data-v="">Enlever l’image</button></div><p class="small muted">Une photo de l’article, ou un de tes stickers. Les images détourées (PNG) sont les plus jolies.</p><div class="petimgs">${lib.map(k=>`<button class="petim" data-act="potset" data-v="ic:${esc(k)}"><img src="${iconSrc(k)}" alt="" loading="lazy"></button>`).join('')}</div></aside>`}
 const BDK=m=>'bud-'+(m||TODAY().slice(0,7));
@@ -6072,6 +6079,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'qzold':{const z=quizzes().find(x=>x.id===b.dataset.id);if(z)qzStart(z.q,z.t);break}
  case'quizopen':ovOpen('quiz');break;
  case'edtopen':ovOpen('edt');break;
+ case'edxopen':edxOpen();break;
+ case'edxset':{const k=b.dataset.k,v=b.dataset.v;OV.d[k]=k==='n'?+v:k==='cours'?v==='1':v;ovUp();break}
+ case'edxwk':OV.d.w=addDays(OV.d.w,7*+b.dataset.n);ovUp();break;
+ case'edxgo':await edxGo();break;
  case'edtics':pick('edtics');break;
  case'edtimg':if(!apiKey()){toast(ST().aiOff?'L’IA est en pause (Perso › L’IA).':'Il faut ta clé Claude (Perso › L’IA).');break}pick('edtimg');break;
  case'edtok':edtSave();break;
@@ -7220,6 +7231,85 @@ function ovPal(){const d=OV.d;const P=ST().pal||{};const saved=ST().pals||[];
 
 
 
+/* ===== v209 : exporter mon emploi du temps (image, PDF, agenda) ===== */
+const EDX_F={img:'Image',pdf:'PDF',ics:'Agenda'};
+const edxMon=d=>addDays(d,-((pd(d).getDay()+6)%7));
+function edxOpen(){const d=OV.k==='edx'?OV.d:{};ovOpen('edx',Object.assign({f:'img',o:innerWidth<=700?'p':'l',n:1,cours:false,w:edxMon(location.hash==='#planning'&&state.pDay?state.pDay:TODAY())},d))}
+function edxDay(x,cours){return events(x.slice(0,7)).filter(e=>e&&e.d===x&&(!cours||e.cours)).sort((a,b)=>String(a.t).localeCompare(String(b.t)))}
+const edxWeek=(w,cours)=>Array.from({length:7},(_,i)=>addDays(w,i)).map(x=>({x,ev:edxDay(x,cours)}));
+/* un cours importé s'écrit « Matière · salle » */
+function edxName(e){const t=String(e.title||'Moment');const i=e.cours?t.lastIndexOf(' · '):-1;return i>0?[t.slice(0,i),t.slice(i+3)]:[t,'']}
+function edxRange(w){const a=pd(w),b=pd(addDays(w,6));const m=x=>MOIS[x.getMonth()];return a.getMonth()===b.getMonth()?`${a.getDate()} au ${b.getDate()} ${m(b)} ${b.getFullYear()}`:`${a.getDate()} ${m(a)}${a.getFullYear()!==b.getFullYear()?' '+a.getFullYear():''} au ${b.getDate()} ${m(b)} ${b.getFullYear()}`}
+/* tous les moments concernés par le fichier agenda */
+function edxAll(d){const end=d.n?addDays(d.w,7*d.n):'9999';const from=d.n?d.w:TODAY();return Object.keys(D).filter(k=>/^p-\d{4}-\d\d$/.test(k)&&D[k]&&D[k].ev).flatMap(k=>D[k].ev).filter(e=>e&&e.d>=from&&e.d<end&&(!d.cours||e.cours)).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t))}
+function ovEdx(){const d=OV.d;const ics=d.f==='ics';if(!ics&&!d.n)d.n=1;if(d.f==='img')d.n=1;
+ const ch=(k,v,t,on)=>`<button class="chip ${on?'on':''}" aria-pressed="${!!on}" data-act="edxset" data-k="${k}" data-v="${v}">${t}</button>`;
+ const hasC=Object.keys(D).some(k=>/^p-\d{4}-\d\d$/.test(k)&&D[k]&&(D[k].ev||[]).some(e=>e&&e.cours));if(!hasC)d.cours=false;
+ const all=ics?edxAll(d):[];const nb=ics?all.length:[...Array(d.n)].reduce((a,_,i)=>a+edxWeek(addDays(d.w,7*i),d.cours).reduce((p,q)=>p+q.ev.length,0),0);
+ if(!ics)setTimeout(edxPrev,0);
+ return`<span class="lab">Mon planning</span><h2>Exporter mon emploi du temps</h2>
+ <div class="edxr" role="group" aria-label="Format">${Object.entries(EDX_F).map(([k,t])=>ch('f',k,t,d.f===k)).join('')}</div>
+ ${hasC?`<div class="edxr" role="group" aria-label="Contenu">${ch('cours','0','Tout mon planning',!d.cours)}${ch('cours','1','Seulement mes cours',d.cours)}</div>`:''}
+ ${d.f==='img'?'':`<div class="edxr" role="group" aria-label="Période">${ch('n',1,'1 semaine',d.n===1)}${ch('n',4,'4 semaines',d.n===4)}${ics?ch('n',0,'Tout ce qui est à venir',d.n===0):''}</div>`}
+ ${d.n?`<div class="edxr"><button class="btn sm ghost" data-act="edxwk" data-n="-1" aria-label="Semaine précédente">‹</button><b>${d.n>1?'À partir du '+esc(fdate(d.w)):esc(edxRange(d.w))}</b><button class="btn sm ghost" data-act="edxwk" data-n="1" aria-label="Semaine suivante">›</button></div>`:''}
+ ${ics?`<div class="edxi"><p><b>${nb} moment${nb>1?'s':''}</b>${nb?` du ${esc(fdate(all[0].d))} au ${esc(fdate(all[nb-1].d))}`:' sur cette période'}</p><p class="small">Le fichier s’ouvre dans Calendrier (iPhone, Mac), Google Agenda ou Outlook, avec les bonnes heures, les durées et les salles.</p><p class="small">C’est une copie du moment : si ton planning change, exporte-le à nouveau.</p></div>
+ <label class="edtck" style="margin-bottom:14px"><input type="checkbox" data-edxal="1" ${d.al?'checked':''}> Ajouter une alerte 10 min avant</label>`
+ :`<div class="edxr" role="group" aria-label="Sens de la page">${ch('o','p','En hauteur',d.o==='p')}${ch('o','l','En largeur',d.o==='l')}</div><canvas id="edxC" role="img" aria-label="Aperçu de l’emploi du temps"></canvas>`}
+ ${nb?'':'<p class="small">Rien de prévu ici : change de semaine, ou ajoute d’abord des moments à ton planning.</p>'}
+ <button class="btn" data-act="edxgo" ${nb?'':'disabled'}>${ics?'Créer le fichier agenda':d.f==='pdf'?'Créer le PDF':'Enregistrer l’image'}</button>`}
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-edxal]')&&OV.k==='edx')OV.d.al=e.target.checked});
+let edxN=0;
+async function edxPrev(){const n=++edxN;const d=OV.d;const cv=await edxCanvas(d.w,d);const el=document.getElementById('edxC');if(n!==edxN||!el)return;el.width=cv.width;el.height=cv.height;el.getContext('2d').drawImage(cv,0,0)}
+/* place côte à côte les moments qui se chevauchent */
+function edxCols(ev,min){const L=ev.map(e=>{const s=Math.min(hm(e.t),1439);const f=Math.min(1440,s+(num(e.dur)||30));return{e,s,f,v:Math.max(f,s+min)}}).sort((a,b)=>a.s-b.s||b.f-a.f);
+ let g=[],end=-1;const close=()=>{const n=Math.max(0,...g.map(x=>x.c+1));g.forEach(x=>x.n=n);g=[]};
+ L.forEach(x=>{if(x.s>=end){close();end=-1}let c=0;while(g.some(y=>y.c===c&&y.v>x.s))c++;x.c=c;g.push(x);end=Math.max(end,x.v)});close();return L}
+async function edxCanvas(w,o){const land=o.o==='l';const W=land?2400:1697,H=land?1697:2400;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const st=ST();const disp=(TFONTS[st.font]||TFONTS.fraunces)[0],body=(BFONTS[st.body]||BFONTS.poppins)[0];const A=getComputedStyle(document.documentElement).getPropertyValue('--a1').trim()||'#c2547e',INK='#3b2328',SOFT='#74555c';
+ try{await Promise.all([`700 70px ${disp}`,`500 26px ${body}`,`700 26px ${body}`].map(f=>document.fonts.load(f)))}catch(e){}
+ const deco=await ldImg('img/patch-fraise.webp');
+ const fit=(t,max)=>{t=String(t);if(c.measureText(t).width<=max)return t;while(t.length>1&&c.measureText(t+'…').width>max)t=t.slice(0,-1);return t.trimEnd()+'…'};
+ c.fillStyle='#fffaf5';c.fillRect(0,0,W,H);c.strokeStyle='#f7e6e4';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=48){c.moveTo(x,0);c.lineTo(x,H)}for(let y=0;y<=H;y+=48){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+ const P=70;c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=A;c.font=`700 ${land?74:82}px ${disp}`;c.fillText(o.cours?'Mes cours':'Mon emploi du temps',P,150);c.fillStyle=SOFT;c.font=`500 34px ${body}`;c.fillText('Semaine du '+edxRange(w),P,206);
+ if(deco){const h=150,dw=h*deco.width/deco.height;c.drawImage(deco,W-P-dw,60,dw,h)}
+ let days=edxWeek(w,o.cours);if(!days[6].ev.length){days.pop();if(!days[5].ev.length)days.pop()}
+ const evs=days.flatMap(x=>x.ev);let h0=8,h1=18;if(evs.length){h0=Math.min(...evs.map(e=>Math.floor(hm(e.t)/60)));h1=Math.max(...evs.map(e=>Math.ceil(Math.min(1440,hm(e.t)+(num(e.dur)||30))/60)));h0=Math.min(h0,9);h1=Math.min(24,Math.max(h1,h0+8))}
+ const gx=P+92,gy=360,gw=W-P-gx,gh=H-gy-100,cw=gw/days.length,ph=gh/(h1-h0);
+ c.fillStyle='rgba(255,255,255,.82)';rrect(c,gx,gy,gw,gh,26);c.fill();
+ for(let h=h0;h<=h1;h++){const y=gy+(h-h0)*ph;if(h>h0&&h<h1){c.strokeStyle='#efd9d8';c.lineWidth=2;c.beginPath();c.moveTo(gx,y);c.lineTo(gx+gw,y);c.stroke()}c.fillStyle=SOFT;c.textAlign='right';c.font=`500 25px ${body}`;c.fillText(h+' h',gx-16,y+9)}
+ days.forEach(({x,ev},i)=>{const X=gx+i*cw;if(i){c.strokeStyle='#efd9d8';c.lineWidth=2;c.beginPath();c.moveTo(X,gy);c.lineTo(X,gy+gh);c.stroke()}
+  const dt=pd(x);const jn=JOURS[dt.getDay()];c.textAlign='center';c.fillStyle=INK;c.font=`700 29px ${body}`;c.fillText(fit(jn[0].toUpperCase()+jn.slice(1)+' '+dt.getDate(),cw-10),X+cw/2,gy-46);
+  const fe=fetes(x).find(f=>f[1]!=='info');if(fe){c.fillStyle=A;c.font=`500 21px ${body}`;c.fillText(fit(fe[0],cw-12),X+cw/2,gy-16)}
+  c.textAlign='left';edxCols(ev,Math.ceil(46/ph*60)).forEach(z=>{const bw=(cw-12)/z.n,bx=X+6+z.c*bw,by=gy+(z.s/60-h0)*ph+3;const bh=Math.min(Math.max(42,(z.f-z.s)/60*ph-6),gy+gh-by);const w0=bw-6;
+   c.fillStyle=EVC[z.e.kind]||EVC[''];rrect(c,bx+1,by,w0,bh,Math.min(16,bh/2));c.fill();c.save();c.clip();
+   const pd0=w0<140?8:15,tx=bx+pd0,tw=w0-pd0*2+2,sm=w0<140;const[nm,loc]=edxName(z.e);const T=z.e.t+' – '+hhmm(hm(z.e.t)+(num(z.e.dur)||30));c.fillStyle=INK;
+   if(bh<78){const t=z.e.t+' '+nm;c.font=`600 23px ${body}`;if(!sm&&c.measureText(t).width<=tw)c.fillText(t,tx,by+bh/2+8);else{c.font=`600 18px ${body}`;let ls=wrapTxt(c,t,tw);const mx=Math.max(2,Math.floor((bh-2)/20));if(ls.length>mx)ls=ls.slice(0,mx-1).concat(ls.slice(mx-1).join(' '));ls.forEach((l,j)=>c.fillText(fit(l,tw),tx,by+bh/2+6+(j-(ls.length-1)/2)*20))}}
+   else{let y=by+33;c.font=`500 21px ${body}`;c.fillStyle=SOFT;c.fillText(c.measureText(T).width<=tw?T:z.e.t,tx,y);c.fillStyle=INK;c.font=`700 ${sm?18:25}px ${body}`;const room=Math.max(1,Math.floor((bh-44)/31));let ls=wrapTxt(c,nm,tw);const keep=loc&&room>1?room-1:room;if(ls.length>keep)ls=ls.slice(0,keep-1).concat(ls.slice(keep-1).join(' '));ls.forEach(l=>{y+=31;c.fillText(fit(l,tw),tx,y)});if(loc&&room>1){y+=30;c.font=`500 ${sm?17:21}px ${body}`;c.fillStyle=SOFT;c.fillText(fit(loc,tw),tx,y)}}
+   c.restore()})});
+ c.textAlign='center';c.fillStyle=A;c.font=`700 30px ${disp}`;c.fillText('Lumiii',W/2,H-36);return cv}
+/* PDF A4 minimal : une page par semaine, chaque page est une image JPEG */
+function edxPdf(cvs){const enc=new TextEncoder();const parts=[],off=[];let len=0;const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};const obj=(n,f)=>{off[n]=len;put(n+' 0 obj\n');f();put('\nendobj\n')};
+ put('%PDF-1.4\n');obj(1,()=>put('<</Type/Catalog/Pages 2 0 R>>'));obj(2,()=>put(`<</Type/Pages/Count ${cvs.length}/Kids[${cvs.map((_,i)=>(3+i*3)+' 0 R').join(' ')}]>>`));
+ cvs.forEach((cv,i)=>{const n=3+i*3,l=cv.width>cv.height,w=l?841.89:595.28,h=l?595.28:841.89;const bin=atob(cv.toDataURL('image/jpeg',.93).split(',')[1]);const jpg=Uint8Array.from(bin,x=>x.charCodeAt(0));const cs=`q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+  obj(n,()=>put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`));
+  obj(n+1,()=>put(`<</Length ${cs.length}>>stream\n${cs}\nendstream`));
+  obj(n+2,()=>{put(`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n`);put(jpg);put('\nendstream')})});
+ const N=3+cvs.length*3,x=len;put(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');put(`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+/* une ligne .ics fait 75 octets max */
+function icsFold(l){const enc=new TextEncoder();const out=[];let cur='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>74){out.push(cur);cur=' ';n=1}cur+=ch;n+=b}out.push(cur);return out.join('\r\n')}
+function edxIcs(ev,al){const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lumiii//Emploi du temps//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Mon emploi du temps'];
+ const at=(d,t)=>d.replace(/-/g,'')+'T'+hhmm(hm(t)).replace(':','')+'00';
+ ev.forEach(e=>{const[nm,loc]=edxName(e);L.push('BEGIN:VEVENT','UID:ev-'+e.id+'@monannee2027','DTSTAMP:'+stamp,'DTSTART:'+at(e.d,e.t),'DURATION:PT'+Math.round(num(e.dur)||30)+'M','SUMMARY:'+icsEsc(nm));if(loc)L.push('LOCATION:'+icsEsc(loc));if(al)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(nm),'TRIGGER:-PT10M','END:VALARM');L.push('END:VEVENT')});
+ L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n'}
+async function edxOut(blob,name){const f=new File([blob],name,{type:blob.type});const mob=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
+ if(mob&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e&&e.name==='AbortError')return false}}
+ dlFile(name,blob,blob.type);return true}
+let edxBusy=false;
+async function edxGo(){if(edxBusy||OV.k!=='edx')return;edxBusy=true;const d=Object.assign({},OV.d);const nm='emploi-du-temps-'+(d.n?d.w:TODAY());
+ try{if(d.f==='ics'){const ev=edxAll(d);if(!ev.length)return;if(await edxOut(new Blob([edxIcs(ev,d.al)],{type:'text/calendar'}),nm+'.ics'))toast('Ouvre le fichier pour l’ajouter à ton agenda')}
+  else if(d.f==='pdf'){const cvs=[];for(let i=0;i<d.n;i++)cvs.push(await edxCanvas(addDays(d.w,7*i),d));if(await edxOut(edxPdf(cvs),nm+'.pdf'))toast('Ton PDF est prêt')}
+  else{const cv=await edxCanvas(d.w,d);const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(!b)throw 0;if(await edxOut(b,nm+'.png'))toast('Ton image est prête')}}
+ catch(e){toast('L’export n’a pas marché, réessaie')}finally{edxBusy=false}}
 /* ===== v208 fêtes et jours fériés ===== */
 const NACN={2026:'02-17',2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03'};
 const FTC={};
@@ -7246,6 +7336,7 @@ const SRFX=[
  [['poids','corps','chemin','kilo','kg','mesure'],'Mon chemin','Suivi doux du corps','rosette','ov:corps'],
  [['sticker','autocollant','pochette'],'Mes stickers','Stickers à collectionner','strass-01','ov:stk'],
  [['palette','couleur'],'Palette depuis une image','Les couleurs de l’app','papillon-pastel','ov:pal'],
+ [['exporter','export','emploi du temps','edt','pdf','imprimer','agenda','ics','partager'],'Exporter mon emploi du temps','Image, PDF ou fichier agenda','planning','edx'],
  [['sauvegarde','backup','restaurer','exporter'],'Ma sauvegarde complète','Tout garder dans un fichier','enveloppe','ov:sauve'],
  [['evolution','photo du mois'],'Mon évolution','Une photo chaque mois','coeur-verre','ov:evo'],
  [['bocal','bons moments','souvenir doux'],'Bocal des bons moments','Relire un joli souvenir','boule-fleurs','ov:bocal'],
@@ -7281,7 +7372,7 @@ const srNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u
 function srFx(q){const n=srNorm(q).trim();if(n.length<2)return[];return SRFX.filter(([k,t])=>k.some(w=>w.startsWith(n)||n.startsWith(w)||(n.length>=3&&w.includes(n)))||srNorm(t).includes(n)).slice(0,5)}
 function srFxHTML(q){return srFx(q).map(([k,t,sub,img,go])=>go[0]==='#'?`<a href="${go}" data-srfx><img src="img/${img}.webp" alt=""><span>${esc(t)}<small>${esc(sub)}</small></span></a>`:`<a href="#" data-act="srgo" data-v="${go}" data-go><img src="img/${img}.webp" alt=""><span>${esc(t)}<small>${esc(sub)}</small></span></a>`).join('')}
 function srClear(){state.b2q='';const i=document.getElementById('b2q');if(i){i.value='';i.blur()}const r=document.getElementById('b2res');if(r)r.innerHTML=''}
-function srGo(v){srClear();if(OV.k==='srch'){OV.k=null;ovUp()}if(v==='tri')return triStart();if(v==='calm')return crOpen();if(v==='page')return ovOpen('page',{d:TODAY()});if(v.startsWith('ov:'))setTimeout(()=>ovOpen(v.slice(3)),OV.k?0:30)}
+function srGo(v){srClear();if(OV.k==='srch'){OV.k=null;ovUp()}if(v==='tri')return triStart();if(v==='edx')return edxOpen();if(v==='calm')return crOpen();if(v==='page')return ovOpen('page',{d:TODAY()});if(v.startsWith('ov:'))setTimeout(()=>ovOpen(v.slice(3)),OV.k?0:30)}
 function ovSrch(){const q=state.srq||'';return`<div class="srov"><h3>Chercher dans Lumiii</h3><input id="srq" type="search" autocomplete="off" placeholder="Une page, un objectif, « valise », « sauvegarde »…" value="${esc(q)}" aria-label="Chercher"><div id="srres" class="b2res srres">${q?b2q(q):srHint()}</div><p class="small muted srkb">${matchMedia('(pointer:fine)').matches?'Entrée pour ouvrir le premier résultat · Échap pour fermer':''}</p></div>`}
 function srHint(){return`<p>Essaie : ${['valise','cycle','stickers','sauvegarde','jardin'].map(w=>`<button class="chip" data-act="srtry" data-v="${w}">${w}</button>`).join(' ')}</p>`}
 document.addEventListener('input',e=>{if(e.target.id==='srq'){state.srq=e.target.value;const r=document.getElementById('srres');if(r)r.innerHTML=state.srq.trim()?b2q(state.srq):srHint()}});
